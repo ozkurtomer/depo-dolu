@@ -1,1 +1,165 @@
-[]
+[
+  {
+    "Id": "8286916d753d489eb2ca4a04a2cd6515",
+    "Changes": [
+      {
+        "Slug": "istanbul-avrupa",
+        "CityName": "\u0130stanbul (Avrupa)",
+        "Fuel": 0,
+        "OldPrice": 72.60,
+        "NewPrice": 72.70,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1377410468319559228650137700,
+        "Topic": "istanbul-avrupa_benzin"
+      },
+      {
+        "Slug": "ankara",
+        "CityName": "Ankara",
+        "Fuel": 0,
+        "OldPrice": 73.60,
+        "NewPrice": 73.70,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1358695652173913043478260900,
+        "Topic": "ankara_benzin"
+      },
+      {
+        "Slug": "balikesir",
+        "CityName": "Bal\u0131kesir",
+        "Fuel": 0,
+        "OldPrice": 74.20,
+        "NewPrice": 74.30,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1347708894878706199460916400,
+        "Topic": "balikesir_benzin"
+      },
+      {
+        "Slug": "batman",
+        "CityName": "Batman",
+        "Fuel": 0,
+        "OldPrice": 75.10,
+        "NewPrice": 75.20,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1331557922769640479360852200,
+        "Topic": "batman_benzin"
+      },
+      {
+        "Slug": "bingol",
+        "CityName": "Bing\u00F6l",
+        "Fuel": 0,
+        "OldPrice": 75.20,
+        "NewPrice": 75.30,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1329787234042553191489361700,
+        "Topic": "bingol_benzin"
+      },
+      {
+        "Slug": "diyarbakir",
+        "CityName": "Diyarbak\u0131r",
+        "Fuel": 0,
+        "OldPrice": 75.10,
+        "NewPrice": 75.20,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1331557922769640479360852200,
+        "Topic": "diyarbakir_benzin"
+      },
+      {
+        "Slug": "kayseri",
+        "CityName": "Kayseri",
+        "Fuel": 0,
+        "OldPrice": 74.60,
+        "NewPrice": 74.70,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1340482573726541554959785500,
+        "Topic": "kayseri_benzin"
+      },
+      {
+        "Slug": "malatya",
+        "CityName": "Malatya",
+        "Fuel": 0,
+        "OldPrice": 74.80,
+        "NewPrice": 74.90,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1336898395721925133689839600,
+        "Topic": "malatya_benzin"
+      },
+      {
+        "Slug": "mardin",
+        "CityName": "Mardin",
+        "Fuel": 0,
+        "OldPrice": 75.10,
+        "NewPrice": 75.20,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1331557922769640479360852200,
+        "Topic": "mardin_benzin"
+      },
+      {
+        "Slug": "nevsehir",
+        "CityName": "Nev\u015Fehir",
+        "Fuel": 0,
+        "OldPrice": 74.50,
+        "NewPrice": 74.60,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1342281879194630872483221500,
+        "Topic": "nevsehir_benzin"
+      },
+      {
+        "Slug": "siirt",
+        "CityName": "Siirt",
+        "Fuel": 0,
+        "OldPrice": 75.10,
+        "NewPrice": 75.20,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1331557922769640479360852200,
+        "Topic": "siirt_benzin"
+      },
+      {
+        "Slug": "sinop",
+        "CityName": "Sinop",
+        "Fuel": 0,
+        "OldPrice": 74.30,
+        "NewPrice": 74.40,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1345895020188425302826379500,
+        "Topic": "sinop_benzin"
+      },
+      {
+        "Slug": "sinop",
+        "CityName": "Sinop",
+        "Fuel": 1,
+        "OldPrice": 90.00,
+        "NewPrice": 90.10,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1111111111111111111111111100,
+        "Topic": "sinop_motorin"
+      },
+      {
+        "Slug": "sirnak",
+        "CityName": "\u015E\u0131rnak",
+        "Fuel": 0,
+        "OldPrice": 75.20,
+        "NewPrice": 75.30,
+        "Delta": 0.10,
+        "IsIncrease": true,
+        "Percent": 0.1329787234042553191489361700,
+        "Topic": "sirnak_benzin"
+      }
+    ],
+    "FcmDelivered": [],
+    "TelegramDelivered": false,
+    "BotDelivered": false,
+    "XDelivered": false
+  }
+]
