@@ -77,9 +77,9 @@ This table is maintained by the collector. Its date is the last stored update, n
 <!-- FIYATLAR:BASLA -->
 | Province | Gasoline | Diesel | LPG |
 |:---|---:|---:|---:|
-| **İstanbul (Avrupa)** | 🔺 72.60 | 🔺 88.30 | 50.70 |
+| **İstanbul (Avrupa)** | 🔺 72.70 | 🔺 88.30 | 50.70 |
 | **İstanbul (Anadolu)** | 🔺 72.50 | 🔺 88.20 | 50.10 |
-| **Ankara** | 🔺 73.60 | 🔺 89.40 | 50.79 |
+| **Ankara** | 🔺 73.70 | 🔺 89.40 | 50.79 |
 | **İzmir** | 🔺 73.90 | 🔺 89.70 | 50.70 |
 | **Bursa** | 🔺 73.80 | 🔺 89.30 | 50.10 |
 | **Antalya** | 🔺 74.90 | 🔺 90.80 | 50.90 |
@@ -88,15 +88,15 @@ This table is maintained by the collector. Its date is the last stored update, n
 | **Gaziantep** | 🔺 74.60 | 🔺 90.40 | 50.91 |
 | **Kocaeli** | 🔺 73.10 | 🔺 88.70 | 49.90 |
 
-<sub>Price per liter in Turkish lira (₺), VAT included. 🔺 increase / 🔻 decrease in the last 36 hours. Last update: Dec 1, 2026, 02:02 (Turkey time). [All 81 provinces](data/latest.json)</sub>
+<sub>Price per liter in Turkish lira (₺), VAT included. 🔺 increase / 🔻 decrease in the last 36 hours. Last update: Dec 2, 2026, 12:56 (Turkey time). [All 81 provinces](data/latest.json)</sub>
 
 **Latest price changes**
 
-- 🔺 Dec 1, 2026, 02:02: **İstanbul (Avrupa)** gasoline 68.40 → 72.60 ₺ (+4.20)
-- 🔺 Dec 1, 2026, 02:02: **İstanbul (Avrupa)** diesel 84.60 → 88.30 ₺ (+3.70)
-- 🔺 Dec 1, 2026, 02:02: **İstanbul (Anadolu)** gasoline 68.30 → 72.50 ₺ (+4.20)
-- 🔺 Dec 1, 2026, 02:02: **İstanbul (Anadolu)** diesel 84.50 → 88.20 ₺ (+3.70)
-- 🔺 Dec 1, 2026, 02:02: **Ankara** gasoline 69.40 → 73.60 ₺ (+4.20)
+- 🔺 Dec 2, 2026, 12:56: **İstanbul (Avrupa)** gasoline 72.60 → 72.70 ₺ (+0.10)
+- 🔺 Dec 2, 2026, 12:56: **Ankara** gasoline 73.60 → 73.70 ₺ (+0.10)
+- 🔺 Dec 2, 2026, 12:56: **Balıkesir** gasoline 74.20 → 74.30 ₺ (+0.10)
+- 🔺 Dec 2, 2026, 12:56: **Batman** gasoline 75.10 → 75.20 ₺ (+0.10)
+- 🔺 Dec 2, 2026, 12:56: **Bingöl** gasoline 75.20 → 75.30 ₺ (+0.10)
 <!-- FIYATLAR:BITIR -->
 
 ## Build with the data

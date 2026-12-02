@@ -1,5 +1,117 @@
 [
   {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "istanbul-avrupa",
+    "name": "İstanbul (Avrupa)",
+    "fuel": "benzin",
+    "old": 72.60,
+    "new": 72.70
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "ankara",
+    "name": "Ankara",
+    "fuel": "benzin",
+    "old": 73.60,
+    "new": 73.70
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "balikesir",
+    "name": "Balıkesir",
+    "fuel": "benzin",
+    "old": 74.20,
+    "new": 74.30
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "batman",
+    "name": "Batman",
+    "fuel": "benzin",
+    "old": 75.10,
+    "new": 75.20
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "bingol",
+    "name": "Bingöl",
+    "fuel": "benzin",
+    "old": 75.20,
+    "new": 75.30
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "diyarbakir",
+    "name": "Diyarbakır",
+    "fuel": "benzin",
+    "old": 75.10,
+    "new": 75.20
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "kayseri",
+    "name": "Kayseri",
+    "fuel": "benzin",
+    "old": 74.60,
+    "new": 74.70
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "malatya",
+    "name": "Malatya",
+    "fuel": "benzin",
+    "old": 74.80,
+    "new": 74.90
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "mardin",
+    "name": "Mardin",
+    "fuel": "benzin",
+    "old": 75.10,
+    "new": 75.20
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "nevsehir",
+    "name": "Nevşehir",
+    "fuel": "benzin",
+    "old": 74.50,
+    "new": 74.60
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "siirt",
+    "name": "Siirt",
+    "fuel": "benzin",
+    "old": 75.10,
+    "new": 75.20
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "sinop",
+    "name": "Sinop",
+    "fuel": "benzin",
+    "old": 74.30,
+    "new": 74.40
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "sinop",
+    "name": "Sinop",
+    "fuel": "motorin",
+    "old": 90.00,
+    "new": 90.10
+  },
+  {
+    "at": "2026-12-02T09:56:23+00:00",
+    "city": "sirnak",
+    "name": "Şırnak",
+    "fuel": "benzin",
+    "old": 75.20,
+    "new": 75.30
+  },
+  {
     "at": "2026-11-30T23:02:27+00:00",
     "city": "istanbul-avrupa",
     "name": "İstanbul (Avrupa)",
@@ -2286,117 +2398,5 @@
     "fuel": "benzin",
     "old": 70.40,
     "new": 70.50
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "sivas",
-    "name": "Sivas",
-    "fuel": "motorin",
-    "old": 91.00,
-    "new": 86.80
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "tekirdag",
-    "name": "Tekirdağ",
-    "fuel": "benzin",
-    "old": 69.10,
-    "new": 69.20
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "tekirdag",
-    "name": "Tekirdağ",
-    "fuel": "motorin",
-    "old": 89.80,
-    "new": 85.50
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "tokat",
-    "name": "Tokat",
-    "fuel": "motorin",
-    "old": 90.60,
-    "new": 86.30
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "trabzon",
-    "name": "Trabzon",
-    "fuel": "benzin",
-    "old": 70.10,
-    "new": 70.20
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "trabzon",
-    "name": "Trabzon",
-    "fuel": "motorin",
-    "old": 90.70,
-    "new": 86.50
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "tunceli",
-    "name": "Tunceli",
-    "fuel": "benzin",
-    "old": 71.00,
-    "new": 71.10
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "tunceli",
-    "name": "Tunceli",
-    "fuel": "motorin",
-    "old": 91.60,
-    "new": 87.40
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "usak",
-    "name": "Uşak",
-    "fuel": "benzin",
-    "old": 70.20,
-    "new": 70.30
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "usak",
-    "name": "Uşak",
-    "fuel": "motorin",
-    "old": 90.80,
-    "new": 86.60
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "van",
-    "name": "Van",
-    "fuel": "benzin",
-    "old": 71.00,
-    "new": 71.10
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "van",
-    "name": "Van",
-    "fuel": "motorin",
-    "old": 91.60,
-    "new": 87.40
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "yalova",
-    "name": "Yalova",
-    "fuel": "motorin",
-    "old": 89.50,
-    "new": 85.30
-  },
-  {
-    "at": "2026-11-25T23:04:26+00:00",
-    "city": "yozgat",
-    "name": "Yozgat",
-    "fuel": "benzin",
-    "old": 70.00,
-    "new": 70.10
   }
 ]

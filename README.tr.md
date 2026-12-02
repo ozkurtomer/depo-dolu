@@ -77,9 +77,9 @@ Bu tabloyu toplayıcı günceller. Tarih, son veri güncellemesini gösterir; so
 <!-- FIYATLAR:BASLA -->
 | İl | Benzin | Motorin | LPG |
 |:---|---:|---:|---:|
-| **İstanbul (Avrupa)** | 🔺 72,60 | 🔺 88,30 | 50,70 |
+| **İstanbul (Avrupa)** | 🔺 72,70 | 🔺 88,30 | 50,70 |
 | **İstanbul (Anadolu)** | 🔺 72,50 | 🔺 88,20 | 50,10 |
-| **Ankara** | 🔺 73,60 | 🔺 89,40 | 50,79 |
+| **Ankara** | 🔺 73,70 | 🔺 89,40 | 50,79 |
 | **İzmir** | 🔺 73,90 | 🔺 89,70 | 50,70 |
 | **Bursa** | 🔺 73,80 | 🔺 89,30 | 50,10 |
 | **Antalya** | 🔺 74,90 | 🔺 90,80 | 50,90 |
@@ -88,15 +88,15 @@ Bu tabloyu toplayıcı günceller. Tarih, son veri güncellemesini gösterir; so
 | **Gaziantep** | 🔺 74,60 | 🔺 90,40 | 50,91 |
 | **Kocaeli** | 🔺 73,10 | 🔺 88,70 | 49,90 |
 
-<sub>Litre fiyatı, KDV dahil, ₺. 🔺 zam / 🔻 indirim: son 36 saat. Son güncelleme: 1 Aralık 2026, 02:02. [81 ilin tamamı](data/latest.json)</sub>
+<sub>Litre fiyatı, KDV dahil, ₺. 🔺 zam / 🔻 indirim: son 36 saat. Son güncelleme: 2 Aralık 2026, 12:56. [81 ilin tamamı](data/latest.json)</sub>
 
 **Son fiyat değişiklikleri**
 
-- 🔺 1 Aralık 2026, 02:02: **İstanbul (Avrupa)** benzin 68,40 → 72,60 ₺ (+4,20)
-- 🔺 1 Aralık 2026, 02:02: **İstanbul (Avrupa)** motorin 84,60 → 88,30 ₺ (+3,70)
-- 🔺 1 Aralık 2026, 02:02: **İstanbul (Anadolu)** benzin 68,30 → 72,50 ₺ (+4,20)
-- 🔺 1 Aralık 2026, 02:02: **İstanbul (Anadolu)** motorin 84,50 → 88,20 ₺ (+3,70)
-- 🔺 1 Aralık 2026, 02:02: **Ankara** benzin 69,40 → 73,60 ₺ (+4,20)
+- 🔺 2 Aralık 2026, 12:56: **İstanbul (Avrupa)** benzin 72,60 → 72,70 ₺ (+0,10)
+- 🔺 2 Aralık 2026, 12:56: **Ankara** benzin 73,60 → 73,70 ₺ (+0,10)
+- 🔺 2 Aralık 2026, 12:56: **Balıkesir** benzin 74,20 → 74,30 ₺ (+0,10)
+- 🔺 2 Aralık 2026, 12:56: **Batman** benzin 75,10 → 75,20 ₺ (+0,10)
+- 🔺 2 Aralık 2026, 12:56: **Bingöl** benzin 75,20 → 75,30 ₺ (+0,10)
 <!-- FIYATLAR:BITIR -->
 
 ## Veriyi kendi projende kullan
