@@ -77,26 +77,26 @@ Bu tabloyu toplayıcı günceller. Tarih, son veri güncellemesini gösterir; so
 <!-- FIYATLAR:BASLA -->
 | İl | Benzin | Motorin | LPG |
 |:---|---:|---:|---:|
-| **İstanbul (Avrupa)** | 🔺 72,70 | 🔺 88,30 | 50,70 |
-| **İstanbul (Anadolu)** | 🔺 72,50 | 🔺 88,20 | 50,10 |
-| **Ankara** | 🔺 73,70 | 🔺 89,40 | 50,79 |
-| **İzmir** | 🔺 73,90 | 🔺 89,70 | 50,70 |
-| **Bursa** | 🔺 73,80 | 🔺 89,30 | 50,10 |
-| **Antalya** | 🔺 74,90 | 🔺 90,80 | 50,90 |
-| **Adana** | 🔺 74,50 | 🔺 90,30 | 51,11 |
-| **Konya** | 🔺 74,80 | 🔺 90,60 | 50,79 |
-| **Gaziantep** | 🔺 74,60 | 🔺 90,40 | 50,91 |
-| **Kocaeli** | 🔺 73,10 | 🔺 88,70 | 49,90 |
+| **İstanbul (Avrupa)** | 🔺 72,70 | 🔺 91,50 | 🔻 46,50 |
+| **İstanbul (Anadolu)** | 72,50 | 🔺 91,30 | 🔻 45,90 |
+| **Ankara** | 🔺 73,70 | 🔺 92,60 | 🔻 46,59 |
+| **İzmir** | 🔺 74,00 | 🔺 92,80 | 🔻 46,50 |
+| **Bursa** | 73,80 | 🔺 92,40 | 🔻 45,90 |
+| **Antalya** | 74,90 | 🔺 93,90 | 🔻 46,70 |
+| **Adana** | 74,50 | 🔺 93,40 | 🔻 46,91 |
+| **Konya** | 74,80 | 🔺 93,70 | 🔻 46,59 |
+| **Gaziantep** | 74,60 | 🔺 93,50 | 🔻 46,71 |
+| **Kocaeli** | 73,10 | 🔺 91,80 | 🔻 45,70 |
 
-<sub>Litre fiyatı, KDV dahil, ₺. 🔺 zam / 🔻 indirim: son 36 saat. Son güncelleme: 2 Aralık 2026, 12:56. [81 ilin tamamı](data/latest.json)</sub>
+<sub>Litre fiyatı, KDV dahil, ₺. 🔺 zam / 🔻 indirim: son 36 saat. Son güncelleme: 3 Aralık 2026, 15:14. [81 ilin tamamı](data/latest.json)</sub>
 
 **Son fiyat değişiklikleri**
 
-- 🔺 2 Aralık 2026, 12:56: **İstanbul (Avrupa)** benzin 72,60 → 72,70 ₺ (+0,10)
-- 🔺 2 Aralık 2026, 12:56: **Ankara** benzin 73,60 → 73,70 ₺ (+0,10)
-- 🔺 2 Aralık 2026, 12:56: **Balıkesir** benzin 74,20 → 74,30 ₺ (+0,10)
-- 🔺 2 Aralık 2026, 12:56: **Batman** benzin 75,10 → 75,20 ₺ (+0,10)
-- 🔺 2 Aralık 2026, 12:56: **Bingöl** benzin 75,20 → 75,30 ₺ (+0,10)
+- 🔺 3 Aralık 2026, 15:14: **İstanbul (Avrupa)** motorin 88,30 → 91,50 ₺ (+3,20)
+- 🔻 3 Aralık 2026, 15:14: **İstanbul (Avrupa)** LPG 50,70 → 46,50 ₺ (−4,20)
+- 🔺 3 Aralık 2026, 15:14: **İstanbul (Anadolu)** motorin 88,20 → 91,30 ₺ (+3,10)
+- 🔻 3 Aralık 2026, 15:14: **İstanbul (Anadolu)** LPG 50,10 → 45,90 ₺ (−4,20)
+- 🔺 3 Aralık 2026, 15:14: **Ankara** motorin 89,40 → 92,60 ₺ (+3,20)
 <!-- FIYATLAR:BITIR -->
 
 ## Veriyi kendi projende kullan
