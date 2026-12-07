@@ -1,5 +1,1005 @@
 [
   {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "istanbul-avrupa",
+    "name": "İstanbul (Avrupa)",
+    "fuel": "benzin",
+    "old": 72.70,
+    "new": 72.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "istanbul-avrupa",
+    "name": "İstanbul (Avrupa)",
+    "fuel": "motorin",
+    "old": 91.50,
+    "new": 85.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "istanbul-anadolu",
+    "name": "İstanbul (Anadolu)",
+    "fuel": "benzin",
+    "old": 72.50,
+    "new": 72.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "istanbul-anadolu",
+    "name": "İstanbul (Anadolu)",
+    "fuel": "motorin",
+    "old": 91.30,
+    "new": 85.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "ankara",
+    "name": "Ankara",
+    "fuel": "benzin",
+    "old": 73.70,
+    "new": 73.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "ankara",
+    "name": "Ankara",
+    "fuel": "motorin",
+    "old": 92.60,
+    "new": 87.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "izmir",
+    "name": "İzmir",
+    "fuel": "motorin",
+    "old": 92.80,
+    "new": 87.20
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "adana",
+    "name": "Adana",
+    "fuel": "benzin",
+    "old": 74.50,
+    "new": 74.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "adana",
+    "name": "Adana",
+    "fuel": "motorin",
+    "old": 93.40,
+    "new": 87.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "adiyaman",
+    "name": "Adıyaman",
+    "fuel": "benzin",
+    "old": 74.90,
+    "new": 75.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "adiyaman",
+    "name": "Adıyaman",
+    "fuel": "motorin",
+    "old": 93.80,
+    "new": 88.20
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "afyon",
+    "name": "Afyonkarahisar",
+    "fuel": "motorin",
+    "old": 93.80,
+    "new": 88.20
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "agri",
+    "name": "Ağrı",
+    "fuel": "motorin",
+    "old": 94.20,
+    "new": 88.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "aksaray",
+    "name": "Aksaray",
+    "fuel": "benzin",
+    "old": 74.60,
+    "new": 74.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "aksaray",
+    "name": "Aksaray",
+    "fuel": "motorin",
+    "old": 93.50,
+    "new": 87.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "amasya",
+    "name": "Amasya",
+    "fuel": "motorin",
+    "old": 93.10,
+    "new": 87.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "antalya",
+    "name": "Antalya",
+    "fuel": "benzin",
+    "old": 74.90,
+    "new": 75.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "antalya",
+    "name": "Antalya",
+    "fuel": "motorin",
+    "old": 93.90,
+    "new": 88.30
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "ardahan",
+    "name": "Ardahan",
+    "fuel": "motorin",
+    "old": 93.70,
+    "new": 88.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "artvin",
+    "name": "Artvin",
+    "fuel": "motorin",
+    "old": 93.50,
+    "new": 87.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "aydin",
+    "name": "Aydın",
+    "fuel": "motorin",
+    "old": 93.10,
+    "new": 87.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "balikesir",
+    "name": "Balıkesir",
+    "fuel": "motorin",
+    "old": 93.20,
+    "new": 87.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "bartin",
+    "name": "Bartın",
+    "fuel": "benzin",
+    "old": 74.00,
+    "new": 74.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "bartin",
+    "name": "Bartın",
+    "fuel": "motorin",
+    "old": 92.70,
+    "new": 87.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "batman",
+    "name": "Batman",
+    "fuel": "motorin",
+    "old": 94.10,
+    "new": 88.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "bayburt",
+    "name": "Bayburt",
+    "fuel": "motorin",
+    "old": 93.50,
+    "new": 87.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "bilecik",
+    "name": "Bilecik",
+    "fuel": "motorin",
+    "old": 92.30,
+    "new": 86.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "bingol",
+    "name": "Bingöl",
+    "fuel": "motorin",
+    "old": 94.20,
+    "new": 88.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "bitlis",
+    "name": "Bitlis",
+    "fuel": "motorin",
+    "old": 94.30,
+    "new": 88.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "bolu",
+    "name": "Bolu",
+    "fuel": "motorin",
+    "old": 92.40,
+    "new": 86.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "burdur",
+    "name": "Burdur",
+    "fuel": "benzin",
+    "old": 74.70,
+    "new": 74.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "burdur",
+    "name": "Burdur",
+    "fuel": "motorin",
+    "old": 93.70,
+    "new": 88.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "bursa",
+    "name": "Bursa",
+    "fuel": "motorin",
+    "old": 92.40,
+    "new": 86.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "canakkale",
+    "name": "Çanakkale",
+    "fuel": "motorin",
+    "old": 93.20,
+    "new": 87.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "cankiri",
+    "name": "Çankırı",
+    "fuel": "benzin",
+    "old": 74.10,
+    "new": 74.20
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "cankiri",
+    "name": "Çankırı",
+    "fuel": "motorin",
+    "old": 93.00,
+    "new": 87.40
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "corum",
+    "name": "Çorum",
+    "fuel": "benzin",
+    "old": 74.30,
+    "new": 74.40
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "corum",
+    "name": "Çorum",
+    "fuel": "motorin",
+    "old": 93.20,
+    "new": 87.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "denizli",
+    "name": "Denizli",
+    "fuel": "motorin",
+    "old": 93.40,
+    "new": 87.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "diyarbakir",
+    "name": "Diyarbakır",
+    "fuel": "motorin",
+    "old": 94.10,
+    "new": 88.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "duzce",
+    "name": "Düzce",
+    "fuel": "benzin",
+    "old": 73.60,
+    "new": 73.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "duzce",
+    "name": "Düzce",
+    "fuel": "motorin",
+    "old": 92.30,
+    "new": 86.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "edirne",
+    "name": "Edirne",
+    "fuel": "benzin",
+    "old": 73.80,
+    "new": 73.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "edirne",
+    "name": "Edirne",
+    "fuel": "motorin",
+    "old": 92.70,
+    "new": 87.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "elazig",
+    "name": "Elazığ",
+    "fuel": "benzin",
+    "old": 75.30,
+    "new": 75.40
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "elazig",
+    "name": "Elazığ",
+    "fuel": "motorin",
+    "old": 94.20,
+    "new": 88.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "erzincan",
+    "name": "Erzincan",
+    "fuel": "motorin",
+    "old": 93.60,
+    "new": 88.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "erzurum",
+    "name": "Erzurum",
+    "fuel": "benzin",
+    "old": 74.70,
+    "new": 74.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "erzurum",
+    "name": "Erzurum",
+    "fuel": "motorin",
+    "old": 93.60,
+    "new": 88.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "eskisehir",
+    "name": "Eskişehir",
+    "fuel": "benzin",
+    "old": 73.90,
+    "new": 74.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "eskisehir",
+    "name": "Eskişehir",
+    "fuel": "motorin",
+    "old": 92.60,
+    "new": 87.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "gaziantep",
+    "name": "Gaziantep",
+    "fuel": "benzin",
+    "old": 74.60,
+    "new": 74.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "gaziantep",
+    "name": "Gaziantep",
+    "fuel": "motorin",
+    "old": 93.50,
+    "new": 87.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "giresun",
+    "name": "Giresun",
+    "fuel": "benzin",
+    "old": 74.50,
+    "new": 74.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "giresun",
+    "name": "Giresun",
+    "fuel": "motorin",
+    "old": 93.40,
+    "new": 87.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "gumushane",
+    "name": "Gümüşhane",
+    "fuel": "benzin",
+    "old": 74.40,
+    "new": 74.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "gumushane",
+    "name": "Gümüşhane",
+    "fuel": "motorin",
+    "old": 93.30,
+    "new": 87.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "hakkari",
+    "name": "Hakkari",
+    "fuel": "motorin",
+    "old": 94.30,
+    "new": 88.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "hatay",
+    "name": "Hatay",
+    "fuel": "benzin",
+    "old": 74.40,
+    "new": 74.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "hatay",
+    "name": "Hatay",
+    "fuel": "motorin",
+    "old": 93.30,
+    "new": 87.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "igdir",
+    "name": "Iğdır",
+    "fuel": "motorin",
+    "old": 94.20,
+    "new": 88.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "isparta",
+    "name": "Isparta",
+    "fuel": "motorin",
+    "old": 93.80,
+    "new": 88.20
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kahramanmaras",
+    "name": "Kahramanmaraş",
+    "fuel": "benzin",
+    "old": 74.70,
+    "new": 74.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kahramanmaras",
+    "name": "Kahramanmaraş",
+    "fuel": "motorin",
+    "old": 93.60,
+    "new": 88.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "karabuk",
+    "name": "Karabük",
+    "fuel": "motorin",
+    "old": 92.70,
+    "new": 87.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "karaman",
+    "name": "Karaman",
+    "fuel": "benzin",
+    "old": 74.60,
+    "new": 74.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "karaman",
+    "name": "Karaman",
+    "fuel": "motorin",
+    "old": 93.50,
+    "new": 87.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kars",
+    "name": "Kars",
+    "fuel": "motorin",
+    "old": 93.70,
+    "new": 88.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kastamonu",
+    "name": "Kastamonu",
+    "fuel": "benzin",
+    "old": 74.40,
+    "new": 74.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kastamonu",
+    "name": "Kastamonu",
+    "fuel": "motorin",
+    "old": 93.30,
+    "new": 87.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kayseri",
+    "name": "Kayseri",
+    "fuel": "benzin",
+    "old": 74.70,
+    "new": 74.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kayseri",
+    "name": "Kayseri",
+    "fuel": "motorin",
+    "old": 93.60,
+    "new": 88.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kilis",
+    "name": "Kilis",
+    "fuel": "benzin",
+    "old": 74.40,
+    "new": 74.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kilis",
+    "name": "Kilis",
+    "fuel": "motorin",
+    "old": 93.30,
+    "new": 87.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kirikkale",
+    "name": "Kırıkkale",
+    "fuel": "benzin",
+    "old": 74.00,
+    "new": 74.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kirikkale",
+    "name": "Kırıkkale",
+    "fuel": "motorin",
+    "old": 92.90,
+    "new": 87.30
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kirklareli",
+    "name": "Kırklareli",
+    "fuel": "benzin",
+    "old": 73.80,
+    "new": 73.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kirklareli",
+    "name": "Kırklareli",
+    "fuel": "motorin",
+    "old": 92.70,
+    "new": 87.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kirsehir",
+    "name": "Kırşehir",
+    "fuel": "benzin",
+    "old": 74.00,
+    "new": 74.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kirsehir",
+    "name": "Kırşehir",
+    "fuel": "motorin",
+    "old": 92.90,
+    "new": 87.30
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kocaeli",
+    "name": "Kocaeli",
+    "fuel": "benzin",
+    "old": 73.10,
+    "new": 73.20
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kocaeli",
+    "name": "Kocaeli",
+    "fuel": "motorin",
+    "old": 91.80,
+    "new": 86.20
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "konya",
+    "name": "Konya",
+    "fuel": "motorin",
+    "old": 93.70,
+    "new": 88.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kutahya",
+    "name": "Kütahya",
+    "fuel": "benzin",
+    "old": 74.60,
+    "new": 74.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "kutahya",
+    "name": "Kütahya",
+    "fuel": "motorin",
+    "old": 93.30,
+    "new": 87.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "malatya",
+    "name": "Malatya",
+    "fuel": "motorin",
+    "old": 93.70,
+    "new": 88.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "manisa",
+    "name": "Manisa",
+    "fuel": "motorin",
+    "old": 92.90,
+    "new": 87.30
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "mardin",
+    "name": "Mardin",
+    "fuel": "motorin",
+    "old": 94.10,
+    "new": 88.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "mersin",
+    "name": "Mersin",
+    "fuel": "benzin",
+    "old": 74.50,
+    "new": 74.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "mersin",
+    "name": "Mersin",
+    "fuel": "motorin",
+    "old": 93.40,
+    "new": 87.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "mugla",
+    "name": "Muğla",
+    "fuel": "motorin",
+    "old": 93.40,
+    "new": 87.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "mus",
+    "name": "Muş",
+    "fuel": "motorin",
+    "old": 94.20,
+    "new": 88.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "nevsehir",
+    "name": "Nevşehir",
+    "fuel": "benzin",
+    "old": 74.60,
+    "new": 74.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "nevsehir",
+    "name": "Nevşehir",
+    "fuel": "motorin",
+    "old": 93.50,
+    "new": 87.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "nigde",
+    "name": "Niğde",
+    "fuel": "benzin",
+    "old": 74.50,
+    "new": 74.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "nigde",
+    "name": "Niğde",
+    "fuel": "motorin",
+    "old": 93.40,
+    "new": 87.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "ordu",
+    "name": "Ordu",
+    "fuel": "motorin",
+    "old": 93.10,
+    "new": 87.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "osmaniye",
+    "name": "Osmaniye",
+    "fuel": "benzin",
+    "old": 74.40,
+    "new": 74.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "osmaniye",
+    "name": "Osmaniye",
+    "fuel": "motorin",
+    "old": 93.30,
+    "new": 87.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "rize",
+    "name": "Rize",
+    "fuel": "benzin",
+    "old": 74.40,
+    "new": 74.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "rize",
+    "name": "Rize",
+    "fuel": "motorin",
+    "old": 93.30,
+    "new": 87.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "sakarya",
+    "name": "Sakarya",
+    "fuel": "benzin",
+    "old": 73.40,
+    "new": 73.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "sakarya",
+    "name": "Sakarya",
+    "fuel": "motorin",
+    "old": 92.10,
+    "new": 86.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "samsun",
+    "name": "Samsun",
+    "fuel": "motorin",
+    "old": 93.10,
+    "new": 87.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "sanliurfa",
+    "name": "Şanlıurfa",
+    "fuel": "benzin",
+    "old": 74.80,
+    "new": 74.90
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "sanliurfa",
+    "name": "Şanlıurfa",
+    "fuel": "motorin",
+    "old": 93.70,
+    "new": 88.10
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "siirt",
+    "name": "Siirt",
+    "fuel": "motorin",
+    "old": 94.10,
+    "new": 88.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "sinop",
+    "name": "Sinop",
+    "fuel": "motorin",
+    "old": 93.20,
+    "new": 87.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "sirnak",
+    "name": "Şırnak",
+    "fuel": "motorin",
+    "old": 94.20,
+    "new": 88.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "sivas",
+    "name": "Sivas",
+    "fuel": "benzin",
+    "old": 74.70,
+    "new": 74.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "sivas",
+    "name": "Sivas",
+    "fuel": "motorin",
+    "old": 93.60,
+    "new": 88.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "tekirdag",
+    "name": "Tekirdağ",
+    "fuel": "benzin",
+    "old": 73.40,
+    "new": 73.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "tekirdag",
+    "name": "Tekirdağ",
+    "fuel": "motorin",
+    "old": 92.30,
+    "new": 86.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "tokat",
+    "name": "Tokat",
+    "fuel": "motorin",
+    "old": 93.20,
+    "new": 87.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "trabzon",
+    "name": "Trabzon",
+    "fuel": "benzin",
+    "old": 74.40,
+    "new": 74.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "trabzon",
+    "name": "Trabzon",
+    "fuel": "motorin",
+    "old": 93.30,
+    "new": 87.70
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "tunceli",
+    "name": "Tunceli",
+    "fuel": "motorin",
+    "old": 94.20,
+    "new": 88.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "usak",
+    "name": "Uşak",
+    "fuel": "motorin",
+    "old": 93.40,
+    "new": 87.80
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "van",
+    "name": "Van",
+    "fuel": "motorin",
+    "old": 94.20,
+    "new": 88.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "yalova",
+    "name": "Yalova",
+    "fuel": "benzin",
+    "old": 73.40,
+    "new": 73.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "yalova",
+    "name": "Yalova",
+    "fuel": "motorin",
+    "old": 92.10,
+    "new": 86.50
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "yozgat",
+    "name": "Yozgat",
+    "fuel": "benzin",
+    "old": 74.30,
+    "new": 74.40
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "yozgat",
+    "name": "Yozgat",
+    "fuel": "motorin",
+    "old": 93.20,
+    "new": 87.60
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "zonguldak",
+    "name": "Zonguldak",
+    "fuel": "benzin",
+    "old": 73.90,
+    "new": 74.00
+  },
+  {
+    "at": "2026-12-07T23:30:10+00:00",
+    "city": "zonguldak",
+    "name": "Zonguldak",
+    "fuel": "motorin",
+    "old": 92.60,
+    "new": 87.00
+  },
+  {
     "at": "2026-12-03T12:14:33+00:00",
     "city": "istanbul-avrupa",
     "name": "İstanbul (Avrupa)",
@@ -1398,1005 +2398,5 @@
     "fuel": "motorin",
     "old": 89.50,
     "new": 92.60
-  },
-  {
-    "at": "2026-12-03T12:14:33+00:00",
-    "city": "zonguldak",
-    "name": "Zonguldak",
-    "fuel": "lpg",
-    "old": 50.79,
-    "new": 46.59
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "istanbul-avrupa",
-    "name": "İstanbul (Avrupa)",
-    "fuel": "benzin",
-    "old": 72.60,
-    "new": 72.70
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "ankara",
-    "name": "Ankara",
-    "fuel": "benzin",
-    "old": 73.60,
-    "new": 73.70
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "balikesir",
-    "name": "Balıkesir",
-    "fuel": "benzin",
-    "old": 74.20,
-    "new": 74.30
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "batman",
-    "name": "Batman",
-    "fuel": "benzin",
-    "old": 75.10,
-    "new": 75.20
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "bingol",
-    "name": "Bingöl",
-    "fuel": "benzin",
-    "old": 75.20,
-    "new": 75.30
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "diyarbakir",
-    "name": "Diyarbakır",
-    "fuel": "benzin",
-    "old": 75.10,
-    "new": 75.20
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "kayseri",
-    "name": "Kayseri",
-    "fuel": "benzin",
-    "old": 74.60,
-    "new": 74.70
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "malatya",
-    "name": "Malatya",
-    "fuel": "benzin",
-    "old": 74.80,
-    "new": 74.90
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "mardin",
-    "name": "Mardin",
-    "fuel": "benzin",
-    "old": 75.10,
-    "new": 75.20
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "nevsehir",
-    "name": "Nevşehir",
-    "fuel": "benzin",
-    "old": 74.50,
-    "new": 74.60
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "siirt",
-    "name": "Siirt",
-    "fuel": "benzin",
-    "old": 75.10,
-    "new": 75.20
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "sinop",
-    "name": "Sinop",
-    "fuel": "benzin",
-    "old": 74.30,
-    "new": 74.40
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "sinop",
-    "name": "Sinop",
-    "fuel": "motorin",
-    "old": 90.00,
-    "new": 90.10
-  },
-  {
-    "at": "2026-12-02T09:56:23+00:00",
-    "city": "sirnak",
-    "name": "Şırnak",
-    "fuel": "benzin",
-    "old": 75.20,
-    "new": 75.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "istanbul-avrupa",
-    "name": "İstanbul (Avrupa)",
-    "fuel": "benzin",
-    "old": 68.40,
-    "new": 72.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "istanbul-avrupa",
-    "name": "İstanbul (Avrupa)",
-    "fuel": "motorin",
-    "old": 84.60,
-    "new": 88.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "istanbul-anadolu",
-    "name": "İstanbul (Anadolu)",
-    "fuel": "benzin",
-    "old": 68.30,
-    "new": 72.50
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "istanbul-anadolu",
-    "name": "İstanbul (Anadolu)",
-    "fuel": "motorin",
-    "old": 84.50,
-    "new": 88.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "ankara",
-    "name": "Ankara",
-    "fuel": "benzin",
-    "old": 69.40,
-    "new": 73.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "ankara",
-    "name": "Ankara",
-    "fuel": "motorin",
-    "old": 85.70,
-    "new": 89.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "izmir",
-    "name": "İzmir",
-    "fuel": "benzin",
-    "old": 69.70,
-    "new": 73.90
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "izmir",
-    "name": "İzmir",
-    "fuel": "motorin",
-    "old": 86.00,
-    "new": 89.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "adana",
-    "name": "Adana",
-    "fuel": "benzin",
-    "old": 70.30,
-    "new": 74.50
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "adana",
-    "name": "Adana",
-    "fuel": "motorin",
-    "old": 86.60,
-    "new": 90.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "adiyaman",
-    "name": "Adıyaman",
-    "fuel": "benzin",
-    "old": 70.70,
-    "new": 74.90
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "adiyaman",
-    "name": "Adıyaman",
-    "fuel": "motorin",
-    "old": 87.00,
-    "new": 90.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "afyon",
-    "name": "Afyonkarahisar",
-    "fuel": "benzin",
-    "old": 70.60,
-    "new": 74.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "afyon",
-    "name": "Afyonkarahisar",
-    "fuel": "motorin",
-    "old": 87.00,
-    "new": 90.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "agri",
-    "name": "Ağrı",
-    "fuel": "benzin",
-    "old": 71.10,
-    "new": 75.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "agri",
-    "name": "Ağrı",
-    "fuel": "motorin",
-    "old": 87.40,
-    "new": 91.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "aksaray",
-    "name": "Aksaray",
-    "fuel": "benzin",
-    "old": 70.40,
-    "new": 74.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "aksaray",
-    "name": "Aksaray",
-    "fuel": "motorin",
-    "old": 86.70,
-    "new": 90.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "amasya",
-    "name": "Amasya",
-    "fuel": "benzin",
-    "old": 70.10,
-    "new": 74.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "amasya",
-    "name": "Amasya",
-    "fuel": "motorin",
-    "old": 86.30,
-    "new": 90.00
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "antalya",
-    "name": "Antalya",
-    "fuel": "benzin",
-    "old": 70.70,
-    "new": 74.90
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "antalya",
-    "name": "Antalya",
-    "fuel": "motorin",
-    "old": 87.10,
-    "new": 90.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "ardahan",
-    "name": "Ardahan",
-    "fuel": "benzin",
-    "old": 70.60,
-    "new": 74.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "ardahan",
-    "name": "Ardahan",
-    "fuel": "motorin",
-    "old": 86.90,
-    "new": 90.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "artvin",
-    "name": "Artvin",
-    "fuel": "benzin",
-    "old": 70.40,
-    "new": 74.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "artvin",
-    "name": "Artvin",
-    "fuel": "motorin",
-    "old": 86.70,
-    "new": 90.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "aydin",
-    "name": "Aydın",
-    "fuel": "benzin",
-    "old": 70.00,
-    "new": 74.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "aydin",
-    "name": "Aydın",
-    "fuel": "motorin",
-    "old": 86.30,
-    "new": 90.00
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "balikesir",
-    "name": "Balıkesir",
-    "fuel": "benzin",
-    "old": 70.00,
-    "new": 74.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "balikesir",
-    "name": "Balıkesir",
-    "fuel": "motorin",
-    "old": 86.30,
-    "new": 90.00
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bartin",
-    "name": "Bartın",
-    "fuel": "benzin",
-    "old": 69.80,
-    "new": 74.00
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bartin",
-    "name": "Bartın",
-    "fuel": "motorin",
-    "old": 85.90,
-    "new": 89.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "batman",
-    "name": "Batman",
-    "fuel": "benzin",
-    "old": 70.90,
-    "new": 75.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "batman",
-    "name": "Batman",
-    "fuel": "motorin",
-    "old": 87.30,
-    "new": 91.00
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bayburt",
-    "name": "Bayburt",
-    "fuel": "benzin",
-    "old": 70.40,
-    "new": 74.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bayburt",
-    "name": "Bayburt",
-    "fuel": "motorin",
-    "old": 86.70,
-    "new": 90.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bilecik",
-    "name": "Bilecik",
-    "fuel": "benzin",
-    "old": 69.50,
-    "new": 73.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bilecik",
-    "name": "Bilecik",
-    "fuel": "motorin",
-    "old": 85.50,
-    "new": 89.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bingol",
-    "name": "Bingöl",
-    "fuel": "benzin",
-    "old": 71.00,
-    "new": 75.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bingol",
-    "name": "Bingöl",
-    "fuel": "motorin",
-    "old": 87.40,
-    "new": 91.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bitlis",
-    "name": "Bitlis",
-    "fuel": "benzin",
-    "old": 71.10,
-    "new": 75.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bitlis",
-    "name": "Bitlis",
-    "fuel": "motorin",
-    "old": 87.40,
-    "new": 91.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bolu",
-    "name": "Bolu",
-    "fuel": "benzin",
-    "old": 69.60,
-    "new": 73.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bolu",
-    "name": "Bolu",
-    "fuel": "motorin",
-    "old": 85.60,
-    "new": 89.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "burdur",
-    "name": "Burdur",
-    "fuel": "benzin",
-    "old": 70.50,
-    "new": 74.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "burdur",
-    "name": "Burdur",
-    "fuel": "motorin",
-    "old": 86.90,
-    "new": 90.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bursa",
-    "name": "Bursa",
-    "fuel": "benzin",
-    "old": 69.60,
-    "new": 73.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "bursa",
-    "name": "Bursa",
-    "fuel": "motorin",
-    "old": 85.60,
-    "new": 89.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "canakkale",
-    "name": "Çanakkale",
-    "fuel": "benzin",
-    "old": 70.10,
-    "new": 74.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "canakkale",
-    "name": "Çanakkale",
-    "fuel": "motorin",
-    "old": 86.40,
-    "new": 90.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "cankiri",
-    "name": "Çankırı",
-    "fuel": "benzin",
-    "old": 69.90,
-    "new": 74.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "cankiri",
-    "name": "Çankırı",
-    "fuel": "motorin",
-    "old": 86.20,
-    "new": 89.90
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "corum",
-    "name": "Çorum",
-    "fuel": "benzin",
-    "old": 70.10,
-    "new": 74.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "corum",
-    "name": "Çorum",
-    "fuel": "motorin",
-    "old": 86.40,
-    "new": 90.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "denizli",
-    "name": "Denizli",
-    "fuel": "benzin",
-    "old": 70.30,
-    "new": 74.50
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "denizli",
-    "name": "Denizli",
-    "fuel": "motorin",
-    "old": 86.60,
-    "new": 90.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "diyarbakir",
-    "name": "Diyarbakır",
-    "fuel": "benzin",
-    "old": 70.90,
-    "new": 75.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "diyarbakir",
-    "name": "Diyarbakır",
-    "fuel": "motorin",
-    "old": 87.30,
-    "new": 91.00
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "duzce",
-    "name": "Düzce",
-    "fuel": "benzin",
-    "old": 69.40,
-    "new": 73.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "duzce",
-    "name": "Düzce",
-    "fuel": "motorin",
-    "old": 85.50,
-    "new": 89.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "edirne",
-    "name": "Edirne",
-    "fuel": "benzin",
-    "old": 69.60,
-    "new": 73.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "edirne",
-    "name": "Edirne",
-    "fuel": "motorin",
-    "old": 85.90,
-    "new": 89.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "elazig",
-    "name": "Elazığ",
-    "fuel": "benzin",
-    "old": 71.10,
-    "new": 75.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "elazig",
-    "name": "Elazığ",
-    "fuel": "motorin",
-    "old": 87.40,
-    "new": 91.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "erzincan",
-    "name": "Erzincan",
-    "fuel": "benzin",
-    "old": 70.40,
-    "new": 74.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "erzincan",
-    "name": "Erzincan",
-    "fuel": "motorin",
-    "old": 86.70,
-    "new": 90.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "erzurum",
-    "name": "Erzurum",
-    "fuel": "benzin",
-    "old": 70.50,
-    "new": 74.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "erzurum",
-    "name": "Erzurum",
-    "fuel": "motorin",
-    "old": 86.80,
-    "new": 90.50
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "eskisehir",
-    "name": "Eskişehir",
-    "fuel": "benzin",
-    "old": 69.70,
-    "new": 73.90
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "eskisehir",
-    "name": "Eskişehir",
-    "fuel": "motorin",
-    "old": 85.80,
-    "new": 89.50
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "gaziantep",
-    "name": "Gaziantep",
-    "fuel": "benzin",
-    "old": 70.40,
-    "new": 74.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "gaziantep",
-    "name": "Gaziantep",
-    "fuel": "motorin",
-    "old": 86.70,
-    "new": 90.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "giresun",
-    "name": "Giresun",
-    "fuel": "benzin",
-    "old": 70.30,
-    "new": 74.50
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "giresun",
-    "name": "Giresun",
-    "fuel": "motorin",
-    "old": 86.60,
-    "new": 90.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "gumushane",
-    "name": "Gümüşhane",
-    "fuel": "benzin",
-    "old": 70.20,
-    "new": 74.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "gumushane",
-    "name": "Gümüşhane",
-    "fuel": "motorin",
-    "old": 86.50,
-    "new": 90.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "hakkari",
-    "name": "Hakkari",
-    "fuel": "benzin",
-    "old": 71.10,
-    "new": 75.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "hakkari",
-    "name": "Hakkari",
-    "fuel": "motorin",
-    "old": 87.40,
-    "new": 91.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "hatay",
-    "name": "Hatay",
-    "fuel": "benzin",
-    "old": 70.20,
-    "new": 74.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "hatay",
-    "name": "Hatay",
-    "fuel": "motorin",
-    "old": 86.50,
-    "new": 90.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "igdir",
-    "name": "Iğdır",
-    "fuel": "benzin",
-    "old": 71.10,
-    "new": 75.30
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "igdir",
-    "name": "Iğdır",
-    "fuel": "motorin",
-    "old": 87.40,
-    "new": 91.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "isparta",
-    "name": "Isparta",
-    "fuel": "benzin",
-    "old": 70.60,
-    "new": 74.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "isparta",
-    "name": "Isparta",
-    "fuel": "motorin",
-    "old": 87.00,
-    "new": 90.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kahramanmaras",
-    "name": "Kahramanmaraş",
-    "fuel": "benzin",
-    "old": 70.50,
-    "new": 74.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kahramanmaras",
-    "name": "Kahramanmaraş",
-    "fuel": "motorin",
-    "old": 86.80,
-    "new": 90.50
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "karabuk",
-    "name": "Karabük",
-    "fuel": "benzin",
-    "old": 69.90,
-    "new": 74.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "karabuk",
-    "name": "Karabük",
-    "fuel": "motorin",
-    "old": 85.90,
-    "new": 89.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "karaman",
-    "name": "Karaman",
-    "fuel": "benzin",
-    "old": 70.40,
-    "new": 74.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "karaman",
-    "name": "Karaman",
-    "fuel": "motorin",
-    "old": 86.70,
-    "new": 90.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kars",
-    "name": "Kars",
-    "fuel": "benzin",
-    "old": 70.60,
-    "new": 74.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kars",
-    "name": "Kars",
-    "fuel": "motorin",
-    "old": 86.90,
-    "new": 90.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kastamonu",
-    "name": "Kastamonu",
-    "fuel": "benzin",
-    "old": 70.20,
-    "new": 74.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kastamonu",
-    "name": "Kastamonu",
-    "fuel": "motorin",
-    "old": 86.50,
-    "new": 90.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kayseri",
-    "name": "Kayseri",
-    "fuel": "benzin",
-    "old": 70.40,
-    "new": 74.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kayseri",
-    "name": "Kayseri",
-    "fuel": "motorin",
-    "old": 86.70,
-    "new": 90.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kilis",
-    "name": "Kilis",
-    "fuel": "benzin",
-    "old": 70.20,
-    "new": 74.40
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kilis",
-    "name": "Kilis",
-    "fuel": "motorin",
-    "old": 86.50,
-    "new": 90.20
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kirikkale",
-    "name": "Kırıkkale",
-    "fuel": "benzin",
-    "old": 69.80,
-    "new": 74.00
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kirikkale",
-    "name": "Kırıkkale",
-    "fuel": "motorin",
-    "old": 86.10,
-    "new": 89.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kirklareli",
-    "name": "Kırklareli",
-    "fuel": "benzin",
-    "old": 69.60,
-    "new": 73.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kirklareli",
-    "name": "Kırklareli",
-    "fuel": "motorin",
-    "old": 85.90,
-    "new": 89.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kirsehir",
-    "name": "Kırşehir",
-    "fuel": "benzin",
-    "old": 69.80,
-    "new": 74.00
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kirsehir",
-    "name": "Kırşehir",
-    "fuel": "motorin",
-    "old": 86.10,
-    "new": 89.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kocaeli",
-    "name": "Kocaeli",
-    "fuel": "benzin",
-    "old": 68.90,
-    "new": 73.10
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kocaeli",
-    "name": "Kocaeli",
-    "fuel": "motorin",
-    "old": 85.00,
-    "new": 88.70
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "konya",
-    "name": "Konya",
-    "fuel": "benzin",
-    "old": 70.60,
-    "new": 74.80
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "konya",
-    "name": "Konya",
-    "fuel": "motorin",
-    "old": 86.90,
-    "new": 90.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kutahya",
-    "name": "Kütahya",
-    "fuel": "benzin",
-    "old": 70.40,
-    "new": 74.60
-  },
-  {
-    "at": "2026-11-30T23:02:27+00:00",
-    "city": "kutahya",
-    "name": "Kütahya",
-    "fuel": "motorin",
-    "old": 86.50,
-    "new": 90.20
   }
 ]
