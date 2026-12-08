@@ -24,9 +24,14 @@ public static class ReadmeUpdater
 
     public static int UpdateAll(string readmePath, string dataDir, DateTimeOffset now)
     {
-        var paths = new List<string> { readmePath };
-        var tr = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(readmePath))!, "README.tr.md");
-        if (!paths.Any(p => Path.GetFullPath(p) == tr) && File.Exists(tr)) paths.Add(tr);
+        // README.md is Turkish; README.en.md is the English translation.
+        var paths = new List<string> { Path.GetFullPath(readmePath) };
+        var dir = Path.GetDirectoryName(paths[0])!;
+        foreach (var name in new[] { "README.md", "README.en.md" })
+        {
+            var sibling = Path.Combine(dir, name);
+            if (!paths.Contains(sibling) && File.Exists(sibling)) paths.Add(sibling);
+        }
         return paths.Count(p => Update(p, dataDir, now));
     }
 
@@ -43,7 +48,7 @@ public static class ReadmeUpdater
         if (latest is null) return false;
         var changes = Read<List<ChangeEntry>>(Path.Combine(dataDir, "changes.json")) ?? [];
 
-        bool english = !Path.GetFileName(readmePath).Contains(".tr.", StringComparison.OrdinalIgnoreCase);
+        bool english = Path.GetFileName(readmePath).Contains(".en.", StringComparison.OrdinalIgnoreCase);
         var block = Render(latest, changes, now, english);
         var updated = readme[..(s + Start.Length)] + "\n" + block + readme[e..];
         if (updated == readme) return false;
