@@ -6,7 +6,7 @@ permissions:
 on:
   push:
     branches: [main]
-    paths-ignore: ['data/**', 'README.md', 'README.tr.md', 'docs/**', 'bot/README.md']
+    paths-ignore: ['data/**', 'README.md', 'README.en.md', 'README.tr.md', 'docs/**', 'bot/README.md']
   pull_request:
 
 jobs:

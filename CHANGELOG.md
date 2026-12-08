@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.1.0 — 2026-12-08
+
+### Changed
+- `README.md` is now Turkish (the main audience); the English version moved to `README.en.md`. `README.tr.md` points to the new location. The collector updates the price table in both.
+
 ### Added
 - English interface: a TR/EN switch in the header of the web and Android app. The default follows the browser's first language and the choice is kept on the device. Numbers, dates, the CSV export and share texts follow the language. Static SEO pages, Telegram and push notifications are still Turkish.
 - `data/anomalies.json` and an automatic `veri-anomalisi` issue for price moves above 20% (accepted, but flagged for review).

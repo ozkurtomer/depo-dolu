@@ -57,12 +57,12 @@ public class ReadmeUpdaterTests
         try
         {
             new PriceStore(dir).Save(null, [new CityPrices("bursa", "Bursa", 77.40m, 97.80m, 40.60m)], [], Now);
-            var en = Path.Combine(dir, "README.md");
-            var tr = Path.Combine(dir, "README.tr.md");
+            var tr = Path.Combine(dir, "README.md");
+            var en = Path.Combine(dir, "README.en.md");
             File.WriteAllText(en, $"{ReadmeUpdater.Start}\n{ReadmeUpdater.End}\n");
             File.WriteAllText(tr, $"{ReadmeUpdater.Start}\n{ReadmeUpdater.End}\n");
 
-            Assert.Equal(2, ReadmeUpdater.UpdateAll(en, dir, Now));
+            Assert.Equal(2, ReadmeUpdater.UpdateAll(tr, dir, Now));
             Assert.Contains("| **Bursa** | 77.40 | 97.80 | 40.60 |", File.ReadAllText(en));
             Assert.Contains("| **Bursa** | 77,40 | 97,80 | 40,60 |", File.ReadAllText(tr));
         }
@@ -94,7 +94,7 @@ public class ReadmeUpdaterTests
         {
             var store = new PriceStore(dir);
             store.Save(null, [new CityPrices("bursa", "Bursa", 77.40m, 97.80m, 40.60m)], [], Now);
-            var readme = Path.Combine(dir, "README.md");
+            var readme = Path.Combine(dir, "README.en.md");
             File.WriteAllText(readme, $"# Başlık\n{ReadmeUpdater.Start}\neski\n{ReadmeUpdater.End}\nAlt kısım\n");
 
             Assert.True(ReadmeUpdater.Update(readme, dir, Now));
