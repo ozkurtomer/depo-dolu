@@ -77,26 +77,26 @@ Bu tabloyu toplayıcı günceller. Tarih, son veri güncellemesini gösterir; so
 <!-- FIYATLAR:BASLA -->
 | İl | Benzin | Motorin | LPG |
 |:---|---:|---:|---:|
-| **İstanbul (Avrupa)** | 🔺 72,80 | 🔻 85,90 | 46,50 |
-| **İstanbul (Anadolu)** | 🔺 72,60 | 🔻 85,70 | 45,90 |
-| **Ankara** | 🔺 73,80 | 🔻 87,00 | 46,59 |
-| **İzmir** | 74,00 | 🔻 87,20 | 46,50 |
-| **Bursa** | 73,80 | 🔻 86,80 | 45,90 |
-| **Antalya** | 🔺 75,00 | 🔻 88,30 | 46,70 |
-| **Adana** | 🔺 74,60 | 🔻 87,80 | 46,91 |
-| **Konya** | 74,80 | 🔻 88,10 | 46,59 |
-| **Gaziantep** | 🔺 74,70 | 🔻 87,90 | 46,71 |
-| **Kocaeli** | 🔺 73,20 | 🔻 86,20 | 45,70 |
+| **İstanbul (Avrupa)** | 🔺 74,90 | 85,90 | 46,50 |
+| **İstanbul (Anadolu)** | 🔺 74,70 | 85,70 | 45,90 |
+| **Ankara** | 🔺 75,90 | 87,00 | 46,59 |
+| **İzmir** | 🔺 76,10 | 🔺 87,30 | 46,50 |
+| **Bursa** | 🔺 76,00 | 🔺 86,90 | 45,90 |
+| **Antalya** | 🔺 77,10 | 88,30 | 46,70 |
+| **Adana** | 🔺 76,70 | 87,80 | 46,91 |
+| **Konya** | 🔺 76,90 | 88,10 | 46,59 |
+| **Gaziantep** | 🔺 76,80 | 87,90 | 46,71 |
+| **Kocaeli** | 🔺 75,30 | 86,20 | 45,70 |
 
-<sub>Litre fiyatı, KDV dahil, ₺. 🔺 zam / 🔻 indirim: son 36 saat. Son güncelleme: 8 Aralık 2026, 02:30. [81 ilin tamamı](data/latest.json)</sub>
+<sub>Litre fiyatı, KDV dahil, ₺. 🔺 zam / 🔻 indirim: son 36 saat. Son güncelleme: 11 Aralık 2026, 04:46. [81 ilin tamamı](data/latest.json)</sub>
 
 **Son fiyat değişiklikleri**
 
-- 🔺 8 Aralık 2026, 02:30: **İstanbul (Avrupa)** benzin 72,70 → 72,80 ₺ (+0,10)
-- 🔻 8 Aralık 2026, 02:30: **İstanbul (Avrupa)** motorin 91,50 → 85,90 ₺ (−5,60)
-- 🔺 8 Aralık 2026, 02:30: **İstanbul (Anadolu)** benzin 72,50 → 72,60 ₺ (+0,10)
-- 🔻 8 Aralık 2026, 02:30: **İstanbul (Anadolu)** motorin 91,30 → 85,70 ₺ (−5,60)
-- 🔺 8 Aralık 2026, 02:30: **Ankara** benzin 73,70 → 73,80 ₺ (+0,10)
+- 🔺 11 Aralık 2026, 04:46: **İstanbul (Avrupa)** benzin 72,80 → 74,90 ₺ (+2,10)
+- 🔺 11 Aralık 2026, 04:46: **İstanbul (Anadolu)** benzin 72,60 → 74,70 ₺ (+2,10)
+- 🔺 11 Aralık 2026, 04:46: **Ankara** benzin 73,80 → 75,90 ₺ (+2,10)
+- 🔺 11 Aralık 2026, 04:46: **İzmir** benzin 74,00 → 76,10 ₺ (+2,10)
+- 🔺 11 Aralık 2026, 04:46: **İzmir** motorin 87,20 → 87,30 ₺ (+0,10)
 <!-- FIYATLAR:BITIR -->
 
 ## Veriyi kendi projende kullan
