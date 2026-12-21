@@ -1,827 +1,827 @@
 {
   "source": "Petrol Ofisi",
   "sourceUrl": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
-  "updatedAt": "2026-12-17T22:29:54+00:00",
+  "updatedAt": "2026-12-21T22:48:55+00:00",
   "prices": {
     "adana": {
       "name": "Adana",
       "benzin": 76.80,
-      "motorin": 87.90,
+      "motorin": 91.10,
       "lpg": 46.91,
       "benzinNet": 64.00,
-      "motorinNet": 73.25,
+      "motorinNet": 75.92,
       "lpgNet": 39.09,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "adiyaman": {
       "name": "Adıyaman",
       "benzin": 77.20,
-      "motorin": 88.30,
+      "motorin": 91.50,
       "lpg": 47.14,
       "benzinNet": 64.34,
-      "motorinNet": 73.59,
+      "motorinNet": 76.25,
       "lpgNet": 39.28,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "afyon": {
       "name": "Afyonkarahisar",
       "benzin": 77.10,
-      "motorin": 88.30,
+      "motorin": 91.50,
       "lpg": 46.50,
       "benzinNet": 64.25,
-      "motorinNet": 73.59,
+      "motorinNet": 76.25,
       "lpgNet": 38.75,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "agri": {
       "name": "Ağrı",
       "benzin": 77.60,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 48.49,
       "benzinNet": 64.67,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 40.41,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "aksaray": {
       "name": "Aksaray",
       "benzin": 76.90,
-      "motorin": 88.00,
+      "motorin": 91.20,
       "lpg": 46.59,
       "benzinNet": 64.09,
-      "motorinNet": 73.34,
+      "motorinNet": 76.00,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "amasya": {
       "name": "Amasya",
       "benzin": 76.60,
-      "motorin": 87.70,
+      "motorin": 90.90,
       "lpg": 47.09,
       "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "motorinNet": 75.75,
       "lpgNet": 39.24,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "ankara": {
       "name": "Ankara",
       "benzin": 76.00,
-      "motorin": 87.10,
+      "motorin": 90.30,
       "lpg": 46.59,
       "benzinNet": 63.34,
-      "motorinNet": 72.59,
+      "motorinNet": 75.25,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "antalya": {
       "name": "Antalya",
       "benzin": 77.20,
-      "motorin": 88.40,
+      "motorin": 91.60,
       "lpg": 46.70,
       "benzinNet": 64.34,
-      "motorinNet": 73.67,
+      "motorinNet": 76.34,
       "lpgNet": 38.92,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "ardahan": {
       "name": "Ardahan",
       "benzin": 77.10,
-      "motorin": 88.20,
+      "motorin": 91.40,
       "lpg": 47.49,
       "benzinNet": 64.25,
-      "motorinNet": 73.50,
+      "motorinNet": 76.17,
       "lpgNet": 39.58,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "artvin": {
       "name": "Artvin",
       "benzin": 76.90,
-      "motorin": 88.00,
+      "motorin": 91.20,
       "lpg": 47.99,
       "benzinNet": 64.09,
-      "motorinNet": 73.34,
+      "motorinNet": 76.00,
       "lpgNet": 39.99,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "aydin": {
       "name": "Aydın",
       "benzin": 76.50,
-      "motorin": 87.60,
+      "motorin": 90.80,
       "lpg": 46.60,
       "benzinNet": 63.75,
-      "motorinNet": 73.00,
+      "motorinNet": 75.67,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "balikesir": {
       "name": "Balıkesir",
       "benzin": 76.60,
-      "motorin": 87.70,
+      "motorin": 90.90,
       "lpg": 46.00,
       "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "motorinNet": 75.75,
       "lpgNet": 38.33,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "bartin": {
       "name": "Bartın",
       "benzin": 76.40,
-      "motorin": 87.30,
+      "motorin": 90.50,
       "lpg": 46.49,
       "benzinNet": 63.67,
-      "motorinNet": 72.75,
+      "motorinNet": 75.42,
       "lpgNet": 38.74,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "batman": {
       "name": "Batman",
       "benzin": 77.50,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 47.44,
       "benzinNet": 64.59,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 39.53,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "bayburt": {
       "name": "Bayburt",
       "benzin": 76.90,
-      "motorin": 88.00,
+      "motorin": 91.20,
       "lpg": 47.79,
       "benzinNet": 64.09,
-      "motorinNet": 73.34,
+      "motorinNet": 76.00,
       "lpgNet": 39.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "bilecik": {
       "name": "Bilecik",
       "benzin": 76.00,
-      "motorin": 86.90,
+      "motorin": 90.10,
       "lpg": 45.90,
       "benzinNet": 63.34,
-      "motorinNet": 72.42,
+      "motorinNet": 75.09,
       "lpgNet": 38.25,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "bingol": {
       "name": "Bingöl",
       "benzin": 77.60,
-      "motorin": 88.80,
+      "motorin": 92.00,
       "lpg": 47.59,
       "benzinNet": 64.67,
-      "motorinNet": 74.00,
+      "motorinNet": 76.67,
       "lpgNet": 39.66,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "bitlis": {
       "name": "Bitlis",
       "benzin": 77.70,
-      "motorin": 88.80,
+      "motorin": 92.00,
       "lpg": 47.21,
       "benzinNet": 64.75,
-      "motorinNet": 74.00,
+      "motorinNet": 76.67,
       "lpgNet": 39.34,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "bolu": {
       "name": "Bolu",
       "benzin": 76.00,
-      "motorin": 86.90,
+      "motorin": 90.10,
       "lpg": 46.29,
       "benzinNet": 63.34,
-      "motorinNet": 72.42,
+      "motorinNet": 75.09,
       "lpgNet": 38.58,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "burdur": {
       "name": "Burdur",
       "benzin": 77.10,
-      "motorin": 88.30,
+      "motorin": 91.50,
       "lpg": 46.70,
       "benzinNet": 64.25,
-      "motorinNet": 73.59,
+      "motorinNet": 76.25,
       "lpgNet": 38.92,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "bursa": {
       "name": "Bursa",
       "benzin": 76.10,
-      "motorin": 87.00,
+      "motorin": 90.20,
       "lpg": 45.90,
       "benzinNet": 63.42,
-      "motorinNet": 72.50,
+      "motorinNet": 75.17,
       "lpgNet": 38.25,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "canakkale": {
       "name": "Çanakkale",
       "benzin": 76.60,
-      "motorin": 87.70,
+      "motorin": 90.90,
       "lpg": 46.10,
       "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "motorinNet": 75.75,
       "lpgNet": 38.42,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "cankiri": {
       "name": "Çankırı",
       "benzin": 76.40,
-      "motorin": 87.50,
+      "motorin": 90.70,
       "lpg": 46.79,
       "benzinNet": 63.67,
-      "motorinNet": 72.92,
+      "motorinNet": 75.59,
       "lpgNet": 38.99,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "corum": {
       "name": "Çorum",
-      "benzin": 76.60,
-      "motorin": 87.70,
+      "benzin": 76.70,
+      "motorin": 90.90,
       "lpg": 46.69,
-      "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "benzinNet": 63.92,
+      "motorinNet": 75.75,
       "lpgNet": 38.91,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "denizli": {
       "name": "Denizli",
       "benzin": 76.80,
-      "motorin": 87.90,
+      "motorin": 91.10,
       "lpg": 46.40,
       "benzinNet": 64.00,
-      "motorinNet": 73.25,
+      "motorinNet": 75.92,
       "lpgNet": 38.67,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "diyarbakir": {
       "name": "Diyarbakır",
       "benzin": 77.50,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 47.56,
       "benzinNet": 64.59,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 39.63,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "duzce": {
       "name": "Düzce",
       "benzin": 75.90,
-      "motorin": 86.80,
+      "motorin": 90.00,
       "lpg": 46.29,
       "benzinNet": 63.25,
-      "motorinNet": 72.34,
+      "motorinNet": 75.00,
       "lpgNet": 38.58,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "edirne": {
       "name": "Edirne",
       "benzin": 76.10,
-      "motorin": 87.20,
+      "motorin": 90.40,
       "lpg": 46.60,
       "benzinNet": 63.42,
-      "motorinNet": 72.67,
+      "motorinNet": 75.34,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "elazig": {
       "name": "Elazığ",
-      "benzin": 77.60,
-      "motorin": 88.70,
+      "benzin": 77.70,
+      "motorin": 91.90,
       "lpg": 47.11,
-      "benzinNet": 64.67,
-      "motorinNet": 73.92,
+      "benzinNet": 64.75,
+      "motorinNet": 76.59,
       "lpgNet": 39.26,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "erzincan": {
       "name": "Erzincan",
       "benzin": 77.00,
-      "motorin": 88.10,
+      "motorin": 91.30,
       "lpg": 47.99,
       "benzinNet": 64.17,
-      "motorinNet": 73.42,
+      "motorinNet": 76.09,
       "lpgNet": 39.99,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "erzurum": {
       "name": "Erzurum",
       "benzin": 77.00,
-      "motorin": 88.10,
+      "motorin": 91.30,
       "lpg": 47.69,
       "benzinNet": 64.17,
-      "motorinNet": 73.42,
+      "motorinNet": 76.09,
       "lpgNet": 39.74,
-      "changedAt": "2026-12-11T01:46:30+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "eskisehir": {
       "name": "Eskişehir",
       "benzin": 76.20,
-      "motorin": 87.10,
+      "motorin": 90.30,
       "lpg": 46.00,
       "benzinNet": 63.50,
-      "motorinNet": 72.59,
+      "motorinNet": 75.25,
       "lpgNet": 38.33,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "gaziantep": {
       "name": "Gaziantep",
       "benzin": 76.90,
-      "motorin": 88.00,
+      "motorin": 91.20,
       "lpg": 46.71,
       "benzinNet": 64.09,
-      "motorinNet": 73.34,
+      "motorinNet": 76.00,
       "lpgNet": 38.92,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "giresun": {
       "name": "Giresun",
       "benzin": 76.80,
-      "motorin": 87.90,
+      "motorin": 91.10,
       "lpg": 47.29,
       "benzinNet": 64.00,
-      "motorinNet": 73.25,
+      "motorinNet": 75.92,
       "lpgNet": 39.41,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "gumushane": {
       "name": "Gümüşhane",
       "benzin": 76.70,
-      "motorin": 87.80,
+      "motorin": 91.00,
       "lpg": 47.29,
       "benzinNet": 63.92,
-      "motorinNet": 73.17,
+      "motorinNet": 75.84,
       "lpgNet": 39.41,
-      "changedAt": "2026-12-11T01:46:30+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "hakkari": {
       "name": "Hakkari",
       "benzin": 77.70,
-      "motorin": 88.80,
+      "motorin": 92.00,
       "lpg": 48.27,
       "benzinNet": 64.75,
-      "motorinNet": 74.00,
+      "motorinNet": 76.67,
       "lpgNet": 40.22,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "hatay": {
       "name": "Hatay",
       "benzin": 76.70,
-      "motorin": 87.80,
+      "motorin": 91.00,
       "lpg": 46.81,
       "benzinNet": 63.92,
-      "motorinNet": 73.17,
+      "motorinNet": 75.84,
       "lpgNet": 39.01,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "igdir": {
       "name": "Iğdır",
       "benzin": 77.60,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 48.49,
       "benzinNet": 64.67,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 40.41,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "isparta": {
       "name": "Isparta",
       "benzin": 77.10,
-      "motorin": 88.30,
+      "motorin": 91.50,
       "lpg": 46.60,
       "benzinNet": 64.25,
-      "motorinNet": 73.59,
+      "motorinNet": 76.25,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "istanbul-anadolu": {
       "name": "İstanbul (Anadolu)",
       "benzin": 74.80,
-      "motorin": 85.80,
+      "motorin": 89.00,
       "lpg": 45.90,
       "benzinNet": 62.34,
-      "motorinNet": 71.50,
+      "motorinNet": 74.17,
       "lpgNet": 38.25,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "istanbul-avrupa": {
       "name": "İstanbul (Avrupa)",
       "benzin": 75.00,
-      "motorin": 86.00,
+      "motorin": 89.20,
       "lpg": 46.50,
       "benzinNet": 62.50,
-      "motorinNet": 71.67,
+      "motorinNet": 74.34,
       "lpgNet": 38.75,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "izmir": {
       "name": "İzmir",
-      "benzin": 76.20,
-      "motorin": 87.30,
+      "benzin": 76.30,
+      "motorin": 90.50,
       "lpg": 46.50,
-      "benzinNet": 63.50,
-      "motorinNet": 72.75,
+      "benzinNet": 63.59,
+      "motorinNet": 75.42,
       "lpgNet": 38.75,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kahramanmaras": {
       "name": "Kahramanmaraş",
       "benzin": 77.00,
-      "motorin": 88.10,
+      "motorin": 91.30,
       "lpg": 46.84,
       "benzinNet": 64.17,
-      "motorinNet": 73.42,
+      "motorinNet": 76.09,
       "lpgNet": 39.03,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "karabuk": {
       "name": "Karabük",
       "benzin": 76.40,
-      "motorin": 87.30,
+      "motorin": 90.50,
       "lpg": 46.29,
       "benzinNet": 63.67,
-      "motorinNet": 72.75,
+      "motorinNet": 75.42,
       "lpgNet": 38.58,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "karaman": {
       "name": "Karaman",
       "benzin": 76.90,
-      "motorin": 88.00,
+      "motorin": 91.20,
       "lpg": 47.11,
       "benzinNet": 64.09,
-      "motorinNet": 73.34,
+      "motorinNet": 76.00,
       "lpgNet": 39.26,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kars": {
       "name": "Kars",
       "benzin": 77.10,
-      "motorin": 88.20,
+      "motorin": 91.40,
       "lpg": 47.59,
       "benzinNet": 64.25,
-      "motorinNet": 73.50,
+      "motorinNet": 76.17,
       "lpgNet": 39.66,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kastamonu": {
       "name": "Kastamonu",
       "benzin": 76.70,
-      "motorin": 87.80,
+      "motorin": 91.00,
       "lpg": 47.29,
       "benzinNet": 63.92,
-      "motorinNet": 73.17,
+      "motorinNet": 75.84,
       "lpgNet": 39.41,
-      "changedAt": "2026-12-11T01:46:30+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kayseri": {
       "name": "Kayseri",
       "benzin": 77.00,
-      "motorin": 88.10,
+      "motorin": 91.30,
       "lpg": 46.59,
       "benzinNet": 64.17,
-      "motorinNet": 73.42,
+      "motorinNet": 76.09,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kilis": {
       "name": "Kilis",
       "benzin": 76.70,
-      "motorin": 87.80,
+      "motorin": 91.00,
       "lpg": 47.11,
       "benzinNet": 63.92,
-      "motorinNet": 73.17,
+      "motorinNet": 75.84,
       "lpgNet": 39.26,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kirikkale": {
       "name": "Kırıkkale",
       "benzin": 76.30,
-      "motorin": 87.40,
+      "motorin": 90.60,
       "lpg": 46.49,
       "benzinNet": 63.59,
-      "motorinNet": 72.84,
+      "motorinNet": 75.50,
       "lpgNet": 38.74,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kirklareli": {
       "name": "Kırklareli",
       "benzin": 76.10,
-      "motorin": 87.20,
+      "motorin": 90.40,
       "lpg": 46.50,
       "benzinNet": 63.42,
-      "motorinNet": 72.67,
+      "motorinNet": 75.34,
       "lpgNet": 38.75,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kirsehir": {
       "name": "Kırşehir",
       "benzin": 76.30,
-      "motorin": 87.40,
+      "motorin": 90.60,
       "lpg": 46.49,
       "benzinNet": 63.59,
-      "motorinNet": 72.84,
+      "motorinNet": 75.50,
       "lpgNet": 38.74,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kocaeli": {
       "name": "Kocaeli",
       "benzin": 75.40,
-      "motorin": 86.30,
+      "motorin": 89.50,
       "lpg": 45.70,
       "benzinNet": 62.84,
-      "motorinNet": 71.92,
+      "motorinNet": 74.59,
       "lpgNet": 38.08,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "konya": {
       "name": "Konya",
       "benzin": 77.00,
-      "motorin": 88.20,
+      "motorin": 91.40,
       "lpg": 46.59,
       "benzinNet": 64.17,
-      "motorinNet": 73.50,
+      "motorinNet": 76.17,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "kutahya": {
       "name": "Kütahya",
       "benzin": 76.90,
-      "motorin": 87.80,
+      "motorin": 91.00,
       "lpg": 46.60,
       "benzinNet": 64.09,
-      "motorinNet": 73.17,
+      "motorinNet": 75.84,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "malatya": {
       "name": "Malatya",
-      "benzin": 77.10,
-      "motorin": 88.20,
+      "benzin": 77.20,
+      "motorin": 91.40,
       "lpg": 47.07,
-      "benzinNet": 64.25,
-      "motorinNet": 73.50,
+      "benzinNet": 64.34,
+      "motorinNet": 76.17,
       "lpgNet": 39.22,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "manisa": {
       "name": "Manisa",
-      "benzin": 76.30,
-      "motorin": 87.40,
+      "benzin": 76.40,
+      "motorin": 90.60,
       "lpg": 46.50,
-      "benzinNet": 63.59,
-      "motorinNet": 72.84,
+      "benzinNet": 63.67,
+      "motorinNet": 75.50,
       "lpgNet": 38.75,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "mardin": {
       "name": "Mardin",
       "benzin": 77.50,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 47.24,
       "benzinNet": 64.59,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 39.37,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "mersin": {
       "name": "Mersin",
       "benzin": 76.80,
-      "motorin": 87.90,
+      "motorin": 91.10,
       "lpg": 47.21,
       "benzinNet": 64.00,
-      "motorinNet": 73.25,
+      "motorinNet": 75.92,
       "lpgNet": 39.34,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "mugla": {
       "name": "Muğla",
       "benzin": 76.80,
-      "motorin": 87.90,
+      "motorin": 91.10,
       "lpg": 46.50,
       "benzinNet": 64.00,
-      "motorinNet": 73.25,
+      "motorinNet": 75.92,
       "lpgNet": 38.75,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "mus": {
       "name": "Muş",
       "benzin": 77.60,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 47.58,
       "benzinNet": 64.67,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 39.65,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "nevsehir": {
       "name": "Nevşehir",
       "benzin": 76.90,
-      "motorin": 88.00,
+      "motorin": 91.20,
       "lpg": 46.59,
       "benzinNet": 64.09,
-      "motorinNet": 73.34,
+      "motorinNet": 76.00,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "nigde": {
       "name": "Niğde",
       "benzin": 76.80,
-      "motorin": 87.90,
+      "motorin": 91.10,
       "lpg": 46.29,
       "benzinNet": 64.00,
-      "motorinNet": 73.25,
+      "motorinNet": 75.92,
       "lpgNet": 38.58,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "ordu": {
       "name": "Ordu",
       "benzin": 76.60,
-      "motorin": 87.70,
+      "motorin": 90.90,
       "lpg": 46.89,
       "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "motorinNet": 75.75,
       "lpgNet": 39.08,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "osmaniye": {
       "name": "Osmaniye",
       "benzin": 76.70,
-      "motorin": 87.80,
+      "motorin": 91.00,
       "lpg": 47.34,
       "benzinNet": 63.92,
-      "motorinNet": 73.17,
+      "motorinNet": 75.84,
       "lpgNet": 39.45,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "rize": {
       "name": "Rize",
       "benzin": 76.70,
-      "motorin": 87.80,
+      "motorin": 91.00,
       "lpg": 47.29,
       "benzinNet": 63.92,
-      "motorinNet": 73.17,
+      "motorinNet": 75.84,
       "lpgNet": 39.41,
-      "changedAt": "2026-12-11T01:46:30+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "sakarya": {
       "name": "Sakarya",
       "benzin": 75.70,
-      "motorin": 86.60,
+      "motorin": 89.80,
       "lpg": 45.80,
       "benzinNet": 63.09,
-      "motorinNet": 72.17,
+      "motorinNet": 74.84,
       "lpgNet": 38.17,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "samsun": {
       "name": "Samsun",
       "benzin": 76.60,
-      "motorin": 87.70,
+      "motorin": 90.90,
       "lpg": 46.89,
       "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "motorinNet": 75.75,
       "lpgNet": 39.08,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "sanliurfa": {
       "name": "Şanlıurfa",
       "benzin": 77.10,
-      "motorin": 88.20,
+      "motorin": 91.40,
       "lpg": 47.09,
       "benzinNet": 64.25,
-      "motorinNet": 73.50,
+      "motorinNet": 76.17,
       "lpgNet": 39.24,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "siirt": {
       "name": "Siirt",
       "benzin": 77.50,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 47.34,
       "benzinNet": 64.59,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 39.45,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "sinop": {
       "name": "Sinop",
       "benzin": 76.60,
-      "motorin": 87.70,
+      "motorin": 90.90,
       "lpg": 47.19,
       "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "motorinNet": 75.75,
       "lpgNet": 39.33,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "sirnak": {
       "name": "Şırnak",
       "benzin": 77.60,
-      "motorin": 88.80,
+      "motorin": 92.00,
       "lpg": 47.65,
       "benzinNet": 64.67,
-      "motorinNet": 74.00,
+      "motorinNet": 76.67,
       "lpgNet": 39.71,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "sivas": {
       "name": "Sivas",
       "benzin": 77.00,
-      "motorin": 88.10,
+      "motorin": 91.30,
       "lpg": 46.99,
       "benzinNet": 64.17,
-      "motorinNet": 73.42,
+      "motorinNet": 76.09,
       "lpgNet": 39.16,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "tekirdag": {
       "name": "Tekirdağ",
       "benzin": 75.70,
-      "motorin": 86.80,
+      "motorin": 90.00,
       "lpg": 46.40,
       "benzinNet": 63.09,
-      "motorinNet": 72.34,
+      "motorinNet": 75.00,
       "lpgNet": 38.67,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "tokat": {
       "name": "Tokat",
       "benzin": 76.60,
-      "motorin": 87.70,
+      "motorin": 90.90,
       "lpg": 47.29,
       "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "motorinNet": 75.75,
       "lpgNet": 39.41,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "trabzon": {
       "name": "Trabzon",
       "benzin": 76.70,
-      "motorin": 87.80,
+      "motorin": 91.00,
       "lpg": 47.29,
       "benzinNet": 63.92,
-      "motorinNet": 73.17,
+      "motorinNet": 75.84,
       "lpgNet": 39.41,
-      "changedAt": "2026-12-11T01:46:30+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "tunceli": {
       "name": "Tunceli",
       "benzin": 77.60,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 48.01,
       "benzinNet": 64.67,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 40.01,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "usak": {
       "name": "Uşak",
       "benzin": 76.80,
-      "motorin": 87.90,
+      "motorin": 91.10,
       "lpg": 46.60,
       "benzinNet": 64.00,
-      "motorinNet": 73.25,
+      "motorinNet": 75.92,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "van": {
       "name": "Van",
       "benzin": 77.60,
-      "motorin": 88.70,
+      "motorin": 91.90,
       "lpg": 47.61,
       "benzinNet": 64.67,
-      "motorinNet": 73.92,
+      "motorinNet": 76.59,
       "lpgNet": 39.67,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "yalova": {
       "name": "Yalova",
       "benzin": 75.70,
-      "motorin": 86.60,
+      "motorin": 89.80,
       "lpg": 45.80,
       "benzinNet": 63.09,
-      "motorinNet": 72.17,
+      "motorinNet": 74.84,
       "lpgNet": 38.17,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "yozgat": {
       "name": "Yozgat",
-      "benzin": 76.60,
-      "motorin": 87.70,
+      "benzin": 76.70,
+      "motorin": 90.90,
       "lpg": 46.69,
-      "benzinNet": 63.84,
-      "motorinNet": 73.09,
+      "benzinNet": 63.92,
+      "motorinNet": 75.75,
       "lpgNet": 38.91,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     },
     "zonguldak": {
       "name": "Zonguldak",
       "benzin": 76.20,
-      "motorin": 87.10,
+      "motorin": 90.30,
       "lpg": 46.59,
       "benzinNet": 63.50,
-      "motorinNet": 72.59,
+      "motorinNet": 75.25,
       "lpgNet": 38.83,
-      "changedAt": "2026-12-17T22:29:54+00:00"
+      "changedAt": "2026-12-21T22:48:55+00:00"
     }
   }
 }
