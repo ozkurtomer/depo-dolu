@@ -1,0 +1,72 @@
+<ion-content>
+  <main class="page">
+    <header>
+      <button type="button" class="back" (click)="done.emit()">{{ t('setup.back') }}</button>
+      <h1>{{ t('settings.title') }}</h1>
+    </header>
+
+    <section class="card">
+      <h2>{{ t('theme.title') }}</h2>
+      <div class="options" role="radiogroup" [attr.aria-label]="t('theme.title')">
+        @for (th of themes; track th) {
+        <button type="button" role="radio" [attr.aria-checked]="settings().theme === th"
+          [class.on]="settings().theme === th" (click)="setTheme(th)">{{ t('theme.' + th) }}</button>
+        }
+      </div>
+      <h2>{{ t('settings.language') }}</h2>
+      <div class="options" role="radiogroup" [attr.aria-label]="t('settings.language')">
+        <button type="button" role="radio" lang="tr" [attr.aria-checked]="lang.lang() === 'tr'"
+          [class.on]="lang.lang() === 'tr'" (click)="setLang('tr')">Türkçe</button>
+        <button type="button" role="radio" lang="en" [attr.aria-checked]="lang.lang() === 'en'"
+          [class.on]="lang.lang() === 'en'" (click)="setLang('en')">English</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{{ t('settings.city') }}</h2>
+      <button type="button" class="row" (click)="pickCity.emit()">
+        <span>{{ cityName() }}</span><span aria-hidden="true">›</span>
+      </button>
+      <h2>{{ t('fuel.label') }}</h2>
+      <div class="options" role="radiogroup" [attr.aria-label]="t('fuel.label')">
+        @for (f of fuels; track f.key) {
+        <button type="button" role="radio" [attr.aria-checked]="settings().fuel === f.key"
+          [class.on]="settings().fuel === f.key" (click)="setFuel(f.key)">{{ f.label }}</button>
+        }
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{{ t('settings.tank') }}</h2>
+      <div class="options" role="radiogroup" [attr.aria-label]="t('settings.tank')">
+        @for (l of tanks; track l) {
+        <button type="button" role="radio" [attr.aria-checked]="settings().liters === l"
+          [class.on]="settings().liters === l" (click)="setLiters(l)">{{ l }} L</button>
+        }
+      </div>
+      <label>{{ t('settings.consumption') }}
+        <input #consumption type="number" inputmode="decimal" min="1" max="50" step="0.1"
+          [value]="settings().consumption" (change)="setNumber('consumption', consumption)" />
+      </label>
+      <label>{{ t('settings.monthlyKm') }}
+        <input #km type="number" inputmode="numeric" min="1" max="20000" step="50"
+          [value]="settings().monthlyKm" (change)="setNumber('monthlyKm', km)" />
+      </label>
+    </section>
+
+    @if (push.supported) {
+    <section class="card">
+      <label class="switch">
+        <span>{{ t('setup.notify') }}</span>
+        <input type="checkbox" role="switch" [checked]="settings().notify" [disabled]="busy()"
+          (change)="setNotify($any($event.target).checked)" />
+      </label>
+      @if (message(); as msg) { <p class="note" role="status">{{ t(msg) }}</p> }
+    </section>
+    }
+
+    <a class="row link" [href]="privacyUrl" target="_blank" rel="noopener">
+      <span>{{ t('home.linkPrivacy') }}</span><span aria-hidden="true">›</span>
+    </a>
+  </main>
+</ion-content>
