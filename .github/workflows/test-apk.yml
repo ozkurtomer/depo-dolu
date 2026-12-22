@@ -1,0 +1,48 @@
+name: Test APK yayınla
+
+# Telefondan tek linkle indirmek için debug APK'yı "test-apk" ön sürümüne koyar:
+#   https://github.com/ozkurtomer/depo-dolu/releases/download/test-apk/depo-dolu.apk
+# Play Store'a yüklenmez. Elle çalıştırılır.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Derle
+        working-directory: app
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            echo "Bildirimler açık."
+          else
+            echo "::notice::GOOGLE_SERVICES_JSON yok: bu APK'da bildirim çalışmaz."
+          fi
+          npm ci --no-audit --no-fund
+          npm run cap:sync
+          cd android && bash ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/depo-dolu.apk"
+      - name: Ön sürüme yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view test-apk >/dev/null 2>&1 || gh release create test-apk --prerelease --target "$GITHUB_SHA" \
+            --title "Test APK (Android)" --notes "Deneme sürümüdür; mağaza sürümü değildir."
+          gh release upload test-apk "$RUNNER_TEMP/depo-dolu.apk" --clobber
