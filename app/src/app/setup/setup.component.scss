@@ -47,7 +47,7 @@ h2 {
   padding: 0.5rem 0;
   margin-bottom: 0.75rem;
   font: 600 1rem var(--dd-body);
-  color: var(--dd-brand);
+  color: var(--dd-brand-text);
 }
 
 .search {
@@ -61,7 +61,7 @@ h2 {
   border: 1.5px solid var(--dd-line);
 
   &:focus-within {
-    border-color: var(--dd-brand);
+    border-color: var(--dd-brand-text);
   }
 
   svg {
@@ -102,7 +102,7 @@ h2 {
   color: var(--dd-ink);
 
   &.on {
-    border-color: var(--dd-brand);
+    border-color: var(--dd-brand-text);
     background: var(--dd-brand);
     color: #fff;
   }
@@ -136,13 +136,13 @@ h2 {
 
     &.on {
       font-weight: 700;
-      color: var(--dd-brand);
+      color: var(--dd-brand-text);
     }
   }
 }
 
 .tick {
-  color: var(--dd-brand);
+  color: var(--dd-brand-text);
 }
 
 .empty {
@@ -177,8 +177,8 @@ h2 {
   transition: border-color 0.15s;
 
   &.on {
-    border-color: var(--dd-brand);
-    box-shadow: inset 0 0 0 1px var(--dd-brand);
+    border-color: var(--dd-brand-text);
+    box-shadow: inset 0 0 0 1px var(--dd-brand-text);
   }
 }
 
@@ -192,7 +192,7 @@ h2 {
   place-items: center;
 
   .on & {
-    border-color: var(--dd-brand);
+    border-color: var(--dd-brand-text);
 
     &::after {
       content: '';
@@ -266,3 +266,21 @@ button:focus-visible {
 }
 
 .lang-corner { position: absolute; top: 0; right: 0; }
+
+.locate {
+  width: 100%;
+  border: 1.5px solid var(--dd-brand-text);
+  border-radius: 1rem;
+  background: var(--dd-surface);
+  color: var(--dd-brand-text);
+  font: 600 1rem var(--dd-body);
+  padding: 0.75rem;
+
+  &:disabled { opacity: 0.6; }
+}
+
+.locate-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--dd-up);
+}

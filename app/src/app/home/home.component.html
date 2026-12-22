@@ -56,6 +56,10 @@
 
     <dd-announcement />
 
+    <dd-favorites />
+
+    <a class="outline-link" [href]="stationsUrl" target="_blank" rel="noopener">{{ t('home.stations') }}</a>
+
     @if (country(); as c) {
     <section class="card compare">
       <p class="compare-main">
@@ -197,16 +201,27 @@
     <button class="copy-btn" type="button" [disabled]="price() == null" (click)="sharePrice(true)">{{ t('home.copy') }}</button>
     @if (shareMessage(); as message) { <p class="share-status" role="status">{{ t(message) }}</p> }
 
+    <section class="card">
+      <h2>{{ t('theme.title') }}</h2>
+      <div class="sizes" role="radiogroup" [attr.aria-label]="t('theme.title')">
+        @for (th of themes; track th) {
+        <button type="button" role="radio" [attr.aria-checked]="settings().theme === th"
+          [class.on]="settings().theme === th" (click)="setTheme(th)">{{ t('theme.' + th) }}</button>
+        }
+      </div>
+    </section>
+
     <dd-install-card />
 
     <footer>
-      {{ t('home.footer') }}
+      {{ t('home.footer') }} {{ t('home.disclaimer') }}
       @if (prices.latest(); as latest) {
       <span class="data-date">{{ t('home.dataDate', { ago: ago(latest.updatedAt) }) }}</span>
       }
       <a [href]="allPricesUrl" target="_blank" rel="noopener">{{ t('home.linkTable') }}</a>
       <a [href]="mapUrl" target="_blank" rel="noopener">{{ t('home.linkMap') }}</a>
       <a [href]="sourceUrl()" target="_blank" rel="noopener">{{ t('home.linkSource') }}</a>
+      <a [href]="privacyUrl" target="_blank" rel="noopener">{{ t('home.linkPrivacy') }}</a>
       <a [href]="repoUrl" target="_blank" rel="noopener">{{ t('home.linkRepo') }}</a>
     </footer>
   </main>

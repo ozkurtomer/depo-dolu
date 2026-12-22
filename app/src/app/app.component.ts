@@ -1,9 +1,13 @@
-import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { App } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
 import { IonApp } from '@ionic/angular/standalone';
 import { HomeComponent } from './home/home.component';
 import { InstallService } from './services/install.service';
 import { LangService } from './services/lang.service';
 import { PricesService } from './services/prices.service';
+import { ReviewService } from './services/review.service';
+import { ThemeService } from './services/theme.service';
 import { SettingsService } from './services/settings.service';
 import { SetupComponent } from './setup/setup.component';
 import { cityPagePath, selectionFromUrl } from './share';
@@ -31,14 +35,26 @@ export class AppComponent implements OnInit {
   private install = inject(InstallService);
   // Dil, ilk ekran çizilmeden önce seçilmeli.
   private lang = inject(LangService);
+  private theme = inject(ThemeService);
+  private review = inject(ReviewService);
 
   readonly pickingCity = signal(false);
+  private setup = viewChild(SetupComponent);
   readonly showSetup = computed(() => this.pickingCity() || !this.settings.settings().city);
 
   /** Statik il sayfasından (bursa/motorin/) açıldıysa adres seçimle birlikte değişir. */
   private onCityPage = signal(false);
 
   constructor() {
+    // Android geri tuşu: önce bir önceki ekrana döner, ana ekranda uygulamayı arka plana alır.
+    if (Capacitor.getPlatform() === 'android') {
+      App.addListener('backButton', () => {
+        const setup = this.setup();
+        if (setup?.step() === 'fuel') setup.step.set('city');
+        else if (this.pickingCity()) this.pickingCity.set(false);
+        else App.minimizeApp();
+      });
+    }
     effect(() => {
       const { city, fuel } = this.settings.settings();
       if (!this.onCityPage() || !city) return;
@@ -59,5 +75,6 @@ export class AppComponent implements OnInit {
       this.onCityPage.set(!url.searchParams.has('il'));
     }
     await pricesLoaded;
+    await this.review.onAppOpen();
   }
 }

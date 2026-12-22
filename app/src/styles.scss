@@ -21,6 +21,13 @@
   --dd-accent: #f2b705;    /* tabela sarısı */
   --dd-up: #c9314a;        /* zam */
   --dd-down: #1d8657;      /* indirim */
+  --dd-brand-text: #0e3b4a; /* marka rengi: yazı, çizgi, ikon */
+  --dd-tint: #e8f0f2;
+  --dd-up-bg: #fde4e7;
+  --dd-down-bg: #dff3e8;
+  --dd-bell-bg: #fff6d6;
+  --dd-bell-ink: #9a7300;
+  color-scheme: light;
 
   --dd-body: 'Barlow', system-ui, sans-serif;
   --dd-num: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -116,7 +123,7 @@ input[type='checkbox'][role='switch'] {
   h1 { font-size: 1.5rem; margin: 0.25rem 0; }
   h2 { font-size: 1.0625rem; margin: 1.25rem 0 0.5rem; }
   p, li, td { color: var(--dd-soft); }
-  a { color: var(--dd-brand); }
+  a { color: var(--dd-brand-text); }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 0.35rem 0; text-align: left; border-bottom: 1px solid var(--dd-line); }
 }
@@ -126,7 +133,53 @@ input[type='checkbox'][role='switch'] {
 .dd-static-price {
   margin: 0.25rem 0;
   font: 700 3.5rem/1 var(--dd-num);
-  color: var(--dd-brand) !important;
+  color: var(--dd-brand-text) !important;
 
   small { font-size: 1.25rem; color: var(--dd-soft); }
+}
+
+/* Dokunmatik ekranda her düğme ve bağlantı parmakla rahat basılacak büyüklükte (Android 48dp, iOS 44pt). */
+@media (pointer: coarse) {
+  app-root button,
+  app-root select,
+  app-root input:not([type='checkbox']),
+  app-root a.notify-btn,
+  app-root footer a {
+    min-height: 48px;
+  }
+
+  app-root button.lang {
+    min-width: 48px;
+  }
+
+  app-root a.notify-btn,
+  app-root footer a {
+    display: flex;
+    align-items: center;
+  }
+
+  app-root footer a {
+    margin-top: 0;
+  }
+}
+
+/* Koyu görünüm (ThemeService sınıfı ekler). */
+:root.dd-dark {
+  --dd-bg: #0f1719;
+  --dd-surface: #182326;
+  --dd-track: #223135;
+  --dd-line: #2c3b40;
+  --dd-ink: #e8eef0;
+  --dd-soft: #9db0b5;
+  --dd-brand: #155167;
+  --dd-brand-text: #7cc4da;
+  --dd-up: #ff8095;
+  --dd-down: #5fd29b;
+  --dd-tint: #1d3a44;
+  --dd-up-bg: #43202a;
+  --dd-down-bg: #163b2b;
+  --dd-bell-bg: #3a3212;
+  --dd-bell-ink: #f2c94c;
+  --ion-text-color: #e8eef0;
+  color-scheme: dark;
 }

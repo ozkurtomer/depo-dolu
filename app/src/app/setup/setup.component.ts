@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular/standalone';
 import { FUELS, FuelKey } from '../models';
+import { LocationService } from '../services/location.service';
 import { PricesService } from '../services/prices.service';
 import { PushService } from '../services/push.service';
 import { SettingsService } from '../services/settings.service';
@@ -25,6 +26,9 @@ export class SetupComponent {
   readonly prices = inject(PricesService);
   private settings = inject(SettingsService);
   readonly push = inject(PushService);
+  private location = inject(LocationService);
+  readonly locating = signal(false);
+  readonly locationError = signal<string | null>(null);
 
   readonly mode = input<'onboard' | 'city'>('onboard');
   readonly done = output<void>();
@@ -71,6 +75,21 @@ export class SetupComponent {
       return;
     }
     this.step.set('fuel');
+  }
+
+  async useLocation() {
+    if (this.locating()) return;
+    this.locating.set(true);
+    this.locationError.set(null);
+    try {
+      const slug = await this.location.findCity();
+      if (slug && this.prices.latest()?.prices[slug]) await this.pickCity(slug);
+      else this.locationError.set('setup.locationOutside');
+    } catch {
+      this.locationError.set('setup.locationError');
+    } finally {
+      this.locating.set(false);
+    }
   }
 
   async start() {

@@ -4,6 +4,10 @@ const config: CapacitorConfig = {
   appId: 'com.omerozkurt.depodolu',
   appName: 'Depo Dolu',
   webDir: 'dist/browser',
+  // Firebase iOS SDK ile paket adı çakışmasını önler (@capacitor-firebase/messaging kurulum notu).
+  experimental: {
+    ios: { spm: { packageOptions: { '@capacitor-firebase/messaging': { symlink: true } } } },
+  },
   plugins: {
     // Uygulama zemini açık renk: durum çubuğu ve alt çubuk ikonları koyu olsun (telefon karanlık modda olsa da).
     // index.html viewport-fit=cover kullanıyor; Capacitor env(safe-area-inset-*) değerlerini doğru verir.
