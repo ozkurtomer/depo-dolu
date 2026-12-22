@@ -22,8 +22,8 @@ import { CITY_COORDS } from './trip';
       @if (settings.loaded()) {
         @if (showSetup()) {
           <dd-setup [mode]="settings.settings().city ? 'city' : 'onboard'" (done)="pickingCity.set(false)" />
-        } @else if (showSettings()) {
-          <dd-settings (done)="showSettings.set(false)" (pickCity)="pickingCity.set(true)" />
+        } @else if (firstRun() || showSettings()) {
+          <dd-settings [first]="firstRun()" (done)="closeSettings()" (pickCity)="pickingCity.set(true)" />
         } @else {
           <dd-home (pickCity)="pickingCity.set(true)" (openSettings)="showSettings.set(true)" />
         }
@@ -43,6 +43,8 @@ export class AppComponent implements OnInit {
 
   readonly pickingCity = signal(false);
   readonly showSettings = signal(false);
+  /** Uygulamayı ilk kuran, il seçtikten sonra tercihlerini tamamlar. Web'de zorlanmaz. */
+  readonly firstRun = computed(() => Capacitor.isNativePlatform() && !this.settings.settings().prefsDone);
   private setup = viewChild(SetupComponent);
   readonly showSetup = computed(() => this.pickingCity() || !this.settings.settings().city);
 
@@ -56,7 +58,7 @@ export class AppComponent implements OnInit {
         const setup = this.setup();
         if (setup?.step() === 'fuel') setup.step.set('city');
         else if (this.pickingCity()) this.pickingCity.set(false);
-        else if (this.showSettings()) this.showSettings.set(false);
+        else if (this.firstRun() || this.showSettings()) this.closeSettings();
         else App.minimizeApp();
       });
     }
@@ -66,6 +68,11 @@ export class AppComponent implements OnInit {
       const next = new URL(cityPagePath(city, fuel), document.baseURI);
       if (next.pathname !== window.location.pathname) history.replaceState(null, '', next);
     });
+  }
+
+  closeSettings() {
+    this.showSettings.set(false);
+    if (this.firstRun()) void this.settings.update({ prefsDone: true });
   }
 
   async ngOnInit() {

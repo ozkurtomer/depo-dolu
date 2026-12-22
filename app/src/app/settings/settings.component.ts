@@ -1,4 +1,4 @@
-import { Component, computed, inject, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular/standalone';
 import { REPO_URL } from '../config';
 import { t } from '../i18n';
@@ -22,6 +22,8 @@ export class SettingsComponent {
   readonly push = inject(PushService);
   readonly lang = inject(LangService);
 
+  /** İlk kurulumda geri yerine alttaki onay düğmesi gösterilir. */
+  readonly first = input(false);
   readonly done = output<void>();
   readonly pickCity = output<void>();
 
