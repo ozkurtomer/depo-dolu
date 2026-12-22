@@ -223,7 +223,7 @@ $('open-devtools').addEventListener('click', () => { openPage('devtools.html'); 
 $('copy-price').addEventListener('click', async () => {
   try {
     const { settings, current } = state;
-    const text = settings.mode === 'demo' ? '🧪 Depo Dolu örnek verisi; canlı fiyat değildir.' : `${current.city.name} ${fuelLabel(settings.fuel)}: ${money(current.price)} ₺/L. Kaynak: Petrol Ofisi il listesi.`;
+    const text = settings.mode === 'demo' ? '🧪 Depo Dolu örnek verisi; canlı fiyat değildir.' : `${current.city.name} ${fuelLabel(settings.fuel)}: ${money(current.price)} ₺/L. Kaynak: EPDK (Petrol Ofisi fiyatları).`;
     await navigator.clipboard.writeText(`${text}\n${selectionUrl(settings.city, settings.fuel)}`);
     toast('Fiyat ve bağlantı kopyalandı.');
   } catch { toast('Kopyalanamadı. Eklentiyi tekrar açıp dene.'); }

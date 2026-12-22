@@ -92,7 +92,8 @@ public sealed class PriceStore(string dataDir)
 
         var latest = new LatestFile
         {
-            SourceUrl = PoParser.SourceUrl,
+            Source = EpdkSource.SourceName,
+            SourceUrl = EpdkSource.SourceUrl,
             UpdatedAt = now,
         };
 

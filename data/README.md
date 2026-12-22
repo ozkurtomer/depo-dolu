@@ -1,6 +1,6 @@
 # Depo Dolu veri klasörü
 
-Bu klasör herkese açık, ücretsiz bir akaryakıt fiyat API'si gibi çalışır. Toplayıcı, Petrol Ofisi'nin il liste fiyatlarını 15 dakikada bir kontrol eder ve fiyat değiştiğinde buradaki dosyaları günceller.
+Bu klasör herkese açık, ücretsiz bir akaryakıt fiyat API'si gibi çalışır. Toplayıcı, Petrol Ofisi'nin il fiyatlarını EPDK'nın web servisinden günde iki kez kontrol eder ve fiyat değiştiğinde buradaki dosyaları günceller.
 
 Temel adres:
 
@@ -14,8 +14,8 @@ Tüm fiyatlar **TL/litre, KDV dahildir**. Tarihler ISO 8601 biçiminde ve UTC'di
 
 ```json
 {
-  "source": "Petrol Ofisi",
-  "sourceUrl": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
+  "source": "EPDK (Petrol Ofisi fiyatları)",
+  "sourceUrl": "https://www.epdk.gov.tr/Detay/Icerik/3-0-158/akaryak%C4%B1tfiyat",
   "updatedAt": "2026-10-25T18:20:00+00:00",
   "prices": {
     "bursa": {

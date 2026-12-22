@@ -26,7 +26,7 @@ console.log(data.prices.bursa.motorin); // TRY per litre
 console.log(data.updatedAt);           // Last stored data update, not last successful check
 ```
 
-Fuel fields: `benzin` = gasoline (95 octane), `motorin` = diesel, `lpg` = autogas. Prices are numbers in Turkish lira per litre, VAT included. Consumers should handle `null` for older or incomplete records. Since 2026-11 records may also carry optional `benzinNet`, `motorinNet` and `lpgNet`: the same prices without VAT, as published by the source. The collector now rejects new snapshots with missing fuel values.
+Fuel fields: `benzin` = gasoline (95 octane), `motorin` = diesel, `lpg` = autogas. Prices are numbers in Turkish lira per litre, VAT included. Consumers should handle `null` for older or incomplete records. Older records may also carry `benzinNet`, `motorinNet` and `lpgNet` (prices without VAT); the current source does not provide them. The collector now rejects new snapshots with missing fuel values.
 
 `prices` is keyed by stable ASCII province slugs, including `istanbul-avrupa`, `istanbul-anadolu`, `sanliurfa` and `afyon`. Read all keys from `latest.json`; do not derive them from display names.
 
@@ -34,7 +34,7 @@ Each province has `name`, the three fuel fields, and `changedAt`. `changedAt` ap
 
 Times use ISO 8601 with an explicit offset. If prices do not change, the collector does not update the price timestamp. A recent HTTP fetch alone does not prove that the upstream collection is healthy. Display the timestamp and source; cache responsibly and use a reasonable polling interval.
 
-The source is [Petrol Ofisi's public province list](https://www.petrolofisi.com.tr/akaryakit-fiyatlari). It is one distributor's list price, not an average across all fuel stations or a guaranteed pump price. The app's “Türkiye ortalaması” is the unweighted mean of available region prices in this dataset.
+The source is the public web service of [EPDK](https://www.epdk.gov.tr/Detay/Icerik/3-0-158/akaryak%C4%B1tfiyat), Turkey's energy regulator; the dataset holds Petrol Ofisi's prices. It is one distributor's list price, not an average across all fuel stations or a guaranteed pump price. The app's “Türkiye ortalaması” is the unweighted mean of available region prices in this dataset.
 
 ## Announcements
 

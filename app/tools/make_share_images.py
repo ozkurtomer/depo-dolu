@@ -112,7 +112,7 @@ def render(city, fuel_label, price, move, rank, total, fonts, currency):
         fonts['move'].draw(draw, (76, 472), f'{arrow} {money(abs(delta))} {currency}  ·  {tr_date(at)}', UP if up else DOWN)
 
     draw.line([(72, 540), (W - 72, 540)], fill=LINE, width=2)
-    fonts['foot'].draw(draw, (76, 562), 'Petrol Ofisi il liste fiyatı · KDV dahil', INK_SOFT)
+    fonts['foot'].draw(draw, (76, 562), 'Petrol Ofisi fiyatı · Kaynak: EPDK · KDV dahil', INK_SOFT)
     rank_text = f'Ucuzluk sırası: {rank} / {total}'
     fonts['foot'].draw(draw, (W - 76 - fonts['foot'].length(draw, rank_text), 562), rank_text, ACCENT)
     return image

@@ -81,7 +81,7 @@ public sealed record PriceChange(string Slug, string CityName, Fuel Fuel, decima
 
 public sealed class LatestFile
 {
-    [JsonPropertyName("source")] public string Source { get; set; } = "Petrol Ofisi";
+    [JsonPropertyName("source")] public string Source { get; set; } = EpdkSource.SourceName;
     [JsonPropertyName("sourceUrl")] public string SourceUrl { get; set; } = "";
     [JsonPropertyName("updatedAt")] public DateTimeOffset UpdatedAt { get; set; }
     [JsonPropertyName("prices")] public SortedDictionary<string, LatestCity> Prices { get; set; } = new();

@@ -25,7 +25,7 @@ This is **at-least-once** delivery, not exactly-once delivery. A process crash o
 ## Local offline check (from repository root)
 
 ```bash
-dotnet run --project collector/DepoDolu.Collector -- --data .local-data --html collector/DepoDolu.Collector.Tests/Fixtures/po-2026-10-25.html --dry-run
+dotnet run --project collector/DepoDolu.Collector -- --data .local-data --dry-run
 dotnet test collector/DepoDolu.sln
 ```
 

@@ -11,7 +11,7 @@ Use .NET 8 SDK and Node.js 22.18+. Run commands from the indicated directory:
 dotnet test collector/DepoDolu.sln
 
 # Repository root: no network request or real notification
-dotnet run --project collector/DepoDolu.Collector -- --data .local-data --html collector/DepoDolu.Collector.Tests/Fixtures/po-2026-10-25.html --dry-run
+dotnet run --project collector/DepoDolu.Collector -- --data .local-data --dry-run
 ```
 
 ```bash

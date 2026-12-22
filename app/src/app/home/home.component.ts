@@ -74,7 +74,7 @@ export class HomeComponent {
   readonly pushMessage = signal<string | null>(null);
   readonly busy = signal(false);
   readonly shareMessage = signal<string | null>(null);
-  readonly sourceUrl = computed(() => this.prices.latest()?.sourceUrl ?? 'https://www.petrolofisi.com.tr/akaryakit-fiyatlari');
+  readonly sourceUrl = computed(() => this.prices.latest()?.sourceUrl ?? 'https://www.epdk.gov.tr/Detay/Icerik/3-0-158/akaryak%C4%B1tfiyat');
 
   readonly city = computed(() => {
     const slug = this.settings().city;
