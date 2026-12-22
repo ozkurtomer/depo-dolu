@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, output, signal } from '@angular/co
 import { IonContent, IonRefresher, IonRefresherContent } from '@ionic/angular/standalone';
 import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
-import { ChangeEntry, FUELS, FuelKey, HistoryEntry, fuelLabel } from '../models';
+import { ChangeEntry, FUELS, FuelKey, HistoryEntry, Theme, fuelLabel } from '../models';
 import { PricesService } from '../services/prices.service';
 import { PushService } from '../services/push.service';
 import { SettingsService } from '../services/settings.service';
@@ -20,13 +20,15 @@ import { AnnouncementComponent } from './announcement.component';
 import { InstallCardComponent } from './install-card.component';
 import { FuelLogComponent } from './fuel-log.component';
 import { AlarmComponent } from './alarm.component';
+import { FavoritesComponent } from './favorites.component';
+import { stationsUrl } from '../location';
 
 const TANK_SIZES = [30, 40, 50, 60, 70];
 
 @Component({
   selector: 'dd-home',
   imports: [IonContent, IonRefresher, IonRefresherContent, PriceChartComponent, TripComponent, BudgetComponent,
-    AnnouncementComponent, InstallCardComponent, FuelLogComponent, AlarmComponent, LangSwitchComponent],
+    AnnouncementComponent, InstallCardComponent, FuelLogComponent, AlarmComponent, FavoritesComponent, LangSwitchComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   host: { class: 'ion-page' },
@@ -41,6 +43,8 @@ export class HomeComponent {
 
   readonly fuels = FUELS;
   readonly tanks = TANK_SIZES;
+  readonly themes = ['system', 'light', 'dark'] as const;
+  readonly stationsUrl = stationsUrl(Capacitor.getPlatform());
   readonly telegramUrl = TELEGRAM_URL;
   readonly hasBot = !!TELEGRAM_BOT_URL;
 
@@ -51,6 +55,7 @@ export class HomeComponent {
     return s.city ? `${TELEGRAM_BOT_URL}?start=${s.city}_${s.fuel}` : TELEGRAM_BOT_URL;
   });
   readonly repoUrl = REPO_URL;
+  readonly privacyUrl = `${REPO_URL}/blob/main/docs/PRIVACY.md`;
   readonly allPricesUrl = `${WEB_URL}fiyatlar/`;
   readonly mapUrl = `${WEB_URL}harita/`;
   readonly tl = tl;
@@ -160,6 +165,10 @@ export class HomeComponent {
     const s = this.settings();
     if (!s.city || s.fuel === fuel) return;
     await this.settingsService.select(s.city, fuel);
+  }
+
+  setTheme(theme: Theme) {
+    this.settingsService.update({ theme });
   }
 
   setLiters(liters: number) {

@@ -55,6 +55,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- "Konumumu kullan": yaklaşık konumdan il seçimi, sadece cihazda. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Fiyat alarmı yerel bildirimi (Android 13+ çalışma anında sorulur). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

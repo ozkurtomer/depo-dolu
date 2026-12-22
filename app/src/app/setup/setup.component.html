@@ -22,6 +22,11 @@
       </label>
     </header>
 
+    <button type="button" class="locate" [disabled]="locating() || !cities().length" (click)="useLocation()">
+      📍 {{ t(locating() ? 'setup.locating' : 'setup.useLocation') }}
+    </button>
+    @if (locationError(); as msg) { <p class="locate-error" role="alert">{{ t(msg) }}</p> }
+
     @if (prices.error(); as error) {
     <div class="load-error" role="alert">
       <p>{{ error }}</p>

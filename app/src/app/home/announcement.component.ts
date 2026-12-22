@@ -37,7 +37,7 @@ import { locale, t } from '../i18n';
   styles: `
     .notice { border-color: var(--dd-down); }
     .notice.up { border-color: var(--dd-up); }
-    .note a { color: var(--dd-brand); font-weight: 600; }
+    .note a { color: var(--dd-brand-text); font-weight: 600; }
   `,
 })
 export class AnnouncementComponent {

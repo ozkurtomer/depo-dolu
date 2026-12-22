@@ -59,7 +59,12 @@ export interface Settings {
   monthlyKm: number;
   /** Fiyat alarmı: bu il ve yakıtta fiyat `below` ₺ ya da altına inince haber ver. */
   alarm: PriceAlarm | null;
+  /** Favori il anahtarları, eklenme sırasıyla. */
+  favorites: string[];
+  theme: Theme;
 }
+
+export type Theme = 'system' | 'light' | 'dark';
 
 export interface PriceAlarm {
   city: string;

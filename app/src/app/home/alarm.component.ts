@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { fuelLabel } from '../models';
 import { alarmState, validateTarget } from '../alarm';
 import { PricesService } from '../services/prices.service';
@@ -53,6 +54,8 @@ import { LangService } from '../services/lang.service';
       <p class="note">
         @if (widget.supported) {
           {{ t('alarm.native') }}
+        } @else if (ios) {
+          {{ t('alarm.ios') }}
         } @else {
           {{ t('alarm.web') }}
         }
@@ -69,6 +72,7 @@ export class AlarmComponent {
   readonly widget = inject(WidgetService);
   private lang = inject(LangService);
   readonly t = t;
+  readonly ios = Capacitor.getPlatform() === 'ios';
 
   readonly tl = tl;
   readonly target = signal<number | null>(null);

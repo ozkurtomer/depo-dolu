@@ -35,8 +35,8 @@ const PAD = { top: 14, right: 58, bottom: 26, left: 4 };
     :host { display: block; }
     svg { width: 100%; height: auto; display: block; overflow: visible; }
     .grid { stroke: var(--dd-line); stroke-width: 1; stroke-dasharray: 2 4; }
-    .area { fill: var(--dd-brand); opacity: 0.08; }
-    .step { fill: none; stroke: var(--dd-brand); stroke-width: 2.5; stroke-linejoin: round; }
+    .area { fill: var(--dd-brand-text); opacity: 0.08; }
+    .step { fill: none; stroke: var(--dd-brand-text); stroke-width: 2.5; stroke-linejoin: round; }
     .now { fill: var(--dd-accent); stroke: var(--dd-ink); stroke-width: 2; }
     .val { font: 700 14px var(--dd-num); fill: var(--dd-ink); font-variant-numeric: tabular-nums; }
     .date { font: 500 12px var(--dd-body); fill: var(--dd-soft); }
