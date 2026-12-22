@@ -124,7 +124,7 @@ catch (Exception ex) when (ex is ParseException or ValidationException)
     Console.Error.WriteLine($"✗ Veri güvenilir değil, hiçbir şey yazılmadı: {ex.Message}");
     return 2;
 }
-catch (HttpRequestException ex)
+catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException) // TaskCanceled = zaman aşımı
 {
     Console.Error.WriteLine($"✗ Siteye ulaşılamadı: {ex.Message}");
     return 3;
@@ -173,10 +173,10 @@ static async Task<string> FetchWithRetryAsync(HttpClient http, string url)
         {
             return await http.GetStringAsync(url);
         }
-        catch (Exception ex) when (attempt < 3 && ex is HttpRequestException or TaskCanceledException)
+        catch (Exception ex) when (attempt < 5 && ex is HttpRequestException or TaskCanceledException)
         {
             Console.WriteLine($"  deneme {attempt} başarısız ({ex.Message}), tekrar deneniyor…");
-            await Task.Delay(TimeSpan.FromSeconds(5 * attempt));
+            await Task.Delay(TimeSpan.FromSeconds(15 << (attempt - 1))); // 15, 30, 60, 120 sn
         }
     }
 }
