@@ -10,19 +10,22 @@ import { ReviewService } from './services/review.service';
 import { ThemeService } from './services/theme.service';
 import { SettingsService } from './services/settings.service';
 import { SetupComponent } from './setup/setup.component';
+import { SettingsComponent } from './settings/settings.component';
 import { cityPagePath, selectionFromUrl } from './share';
 import { CITY_COORDS } from './trip';
 
 @Component({
   selector: 'app-root',
-  imports: [IonApp, HomeComponent, SetupComponent],
+  imports: [IonApp, HomeComponent, SetupComponent, SettingsComponent],
   template: `
     <ion-app>
       @if (settings.loaded()) {
         @if (showSetup()) {
           <dd-setup [mode]="settings.settings().city ? 'city' : 'onboard'" (done)="pickingCity.set(false)" />
+        } @else if (showSettings()) {
+          <dd-settings (done)="showSettings.set(false)" (pickCity)="pickingCity.set(true)" />
         } @else {
-          <dd-home (pickCity)="pickingCity.set(true)" />
+          <dd-home (pickCity)="pickingCity.set(true)" (openSettings)="showSettings.set(true)" />
         }
       }
     </ion-app>
@@ -39,6 +42,7 @@ export class AppComponent implements OnInit {
   private review = inject(ReviewService);
 
   readonly pickingCity = signal(false);
+  readonly showSettings = signal(false);
   private setup = viewChild(SetupComponent);
   readonly showSetup = computed(() => this.pickingCity() || !this.settings.settings().city);
 
@@ -52,6 +56,7 @@ export class AppComponent implements OnInit {
         const setup = this.setup();
         if (setup?.step() === 'fuel') setup.step.set('city');
         else if (this.pickingCity()) this.pickingCity.set(false);
+        else if (this.showSettings()) this.showSettings.set(false);
         else App.minimizeApp();
       });
     }

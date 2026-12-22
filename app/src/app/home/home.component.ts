@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, output, signal } from '@angular/co
 import { IonContent, IonRefresher, IonRefresherContent } from '@ionic/angular/standalone';
 import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
-import { ChangeEntry, FUELS, FuelKey, HistoryEntry, Theme, fuelLabel } from '../models';
+import { ChangeEntry, FUELS, FuelKey, HistoryEntry, fuelLabel } from '../models';
 import { PricesService } from '../services/prices.service';
 import { PushService } from '../services/push.service';
 import { SettingsService } from '../services/settings.service';
@@ -10,7 +10,6 @@ import { REPO_URL, TELEGRAM_BOT_URL, TELEGRAM_URL, WEB_URL } from '../config';
 import { ago, decimalSeparator, pct, tl, tlWhole } from '../format';
 import { locale, t } from '../i18n';
 import { LangService } from '../services/lang.service';
-import { LangSwitchComponent } from '../lang-switch.component';
 import { PriceChartComponent } from './price-chart.component';
 import { priceShareUrl } from '../share';
 import { RangeKey, RANGES, availableRanges, seriesChange, sliceSeries } from '../trip';
@@ -28,7 +27,7 @@ const TANK_SIZES = [30, 40, 50, 60, 70];
 @Component({
   selector: 'dd-home',
   imports: [IonContent, IonRefresher, IonRefresherContent, PriceChartComponent, TripComponent, BudgetComponent,
-    AnnouncementComponent, InstallCardComponent, FuelLogComponent, AlarmComponent, FavoritesComponent, LangSwitchComponent],
+    AnnouncementComponent, InstallCardComponent, FuelLogComponent, AlarmComponent, FavoritesComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   host: { class: 'ion-page' },
@@ -40,10 +39,10 @@ export class HomeComponent {
   private lang = inject(LangService);
 
   readonly pickCity = output<void>();
+  readonly openSettings = output<void>();
 
   readonly fuels = FUELS;
   readonly tanks = TANK_SIZES;
-  readonly themes = ['system', 'light', 'dark'] as const;
   readonly stationsUrl = stationsUrl(Capacitor.getPlatform());
   readonly telegramUrl = TELEGRAM_URL;
   readonly hasBot = !!TELEGRAM_BOT_URL;
@@ -165,10 +164,6 @@ export class HomeComponent {
     const s = this.settings();
     if (!s.city || s.fuel === fuel) return;
     await this.settingsService.select(s.city, fuel);
-  }
-
-  setTheme(theme: Theme) {
-    this.settingsService.update({ theme });
   }
 
   setLiters(liters: number) {
