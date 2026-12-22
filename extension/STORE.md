@@ -75,7 +75,7 @@ AÇIK KAYNAK
 Depo Dolu açık kaynaklıdır (MIT lisansı). Kod, veri ve fiyat API'si GitHub'da: github.com/ozkurtomer/depo-dolu
 
 BİLMEN GEREKENLER
-• Fiyatlar Petrol Ofisi'nin il liste fiyatlarıdır; istasyondaki fiyat farklı olabilir.
+• Fiyatlar Petrol Ofisi'nin il fiyatlarıdır (kaynak: EPDK); istasyondaki fiyat farklı olabilir.
 • Fiyatlar günde iki kez güncellenir. Chrome kapalıyken kontrol yapılmaz, bildirim gecikebilir.
 • Depo Dolu bağımsız bir projedir; Petrol Ofisi ile bir bağlantısı yoktur.
 ```
@@ -92,7 +92,7 @@ See petrol, diesel and LPG (autogas) prices for any province in Turkey in one cl
 
 No account, no ads, no analytics. The extension never reads the pages you visit; your choices stay on your device. It only downloads public price files from the open-source Depo Dolu project on GitHub (MIT): github.com/ozkurtomer/depo-dolu
 
-Prices are Petrol Ofisi province list prices; station prices may differ. Depo Dolu is an independent project and is not affiliated with Petrol Ofisi.
+Prices are Petrol Ofisi province prices from EPDK; station prices may differ. Depo Dolu is an independent project and is not affiliated with Petrol Ofisi.
 ```
 
 ## 4. Privacy (gizlilik sekmesi)

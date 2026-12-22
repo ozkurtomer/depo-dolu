@@ -1,7 +1,6 @@
 using DepoDolu.Collector;
 
 string dataDir = Arg("--data") ?? "data";
-string? htmlFile = Arg("--html");
 string? pendingFile = Arg("--pending");
 string? sendFile = Arg("--send");
 string? readmePath = Arg("--readme");
@@ -59,11 +58,8 @@ if (args.Contains("--test"))
 
 try
 {
-    var html = htmlFile is not null
-        ? await File.ReadAllTextAsync(htmlFile)
-        : await FetchWithRetryAsync(http, PoParser.SourceUrl);
-
-    var current = PoParser.Parse(html);
+    var turkeyToday = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(3));
+    var current = await EpdkSource.FetchAsync(http, turkeyToday);
     Console.WriteLine($"✓ {current.Count} il okundu.");
 
     var store = new PriceStore(dataDir);
@@ -163,20 +159,4 @@ string? Arg(string name)
 {
     int i = Array.IndexOf(args, name);
     return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
-}
-
-static async Task<string> FetchWithRetryAsync(HttpClient http, string url)
-{
-    for (int attempt = 1; ; attempt++)
-    {
-        try
-        {
-            return await http.GetStringAsync(url);
-        }
-        catch (Exception ex) when (attempt < 5 && ex is HttpRequestException or TaskCanceledException)
-        {
-            Console.WriteLine($"  deneme {attempt} başarısız ({ex.Message}), tekrar deneniyor…");
-            await Task.Delay(TimeSpan.FromSeconds(15 << (attempt - 1))); // 15, 30, 60, 120 sn
-        }
-    }
 }

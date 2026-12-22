@@ -66,7 +66,7 @@ export function cityPage({ latest, history, slug, fuel, baseUrl }) {
   const lastChange = changes[0]?.at ?? city.changedAt;
 
   const title = `${city.name} ${f.lower} fiyatı bugün: ${tl(price)} ₺ | Depo Dolu`;
-  const description = `${city.name} ${f.lower} litre fiyatı ${tl(price)} ₺ (Petrol Ofisi il liste fiyatı, KDV dahil). ` +
+  const description = `${city.name} ${f.lower} litre fiyatı ${tl(price)} ₺ (Petrol Ofisi il fiyatı, kaynak: EPDK, KDV dahil). ` +
     `Son değişiklik: ${formatDate(lastChange)}. ` +
     others.map(o => `${o.label} ${tl(city[o.key])} ₺`).join(', ') +
     `. Depo maliyeti, fiyat geçmişi ve zam bildirimi.`;
@@ -80,7 +80,7 @@ export function cityPage({ latest, history, slug, fuel, baseUrl }) {
   <nav class="dd-static-nav"><a href="./">Depo Dolu</a> › <a href="fiyatlar/">Tüm iller</a> › ${escapeHtml(city.name)}</nav>
   <h1>${escapeHtml(city.name)} ${f.lower} fiyatı</h1>
   <p class="dd-static-price">${tl(price)} <small>₺/L</small></p>
-  <p>Petrol Ofisi il liste fiyatı, KDV dahil. Son değişiklik: ${formatDateTime(lastChange)}.
+  <p>Petrol Ofisi il fiyatı, kaynak: EPDK, KDV dahil. Son değişiklik: ${formatDateTime(lastChange)}.
   ${compare}${avg != null ? ` (ortalama ${tl(avg)} ₺)` : ''}; ${all.length} bölge içinde ${rank}. sırada.</p>
   <h2>${TANK} litrelik depo</h2>
   <p>${whole.format(price * TANK)} ₺</p>
@@ -118,7 +118,7 @@ export function homeBody(latest) {
   return `
 <article class="dd-static">
   <h1>Türkiye akaryakıt fiyatları</h1>
-  <p>81 ilde benzin, motorin ve LPG litre fiyatları. Petrol Ofisi il liste fiyatı, KDV dahil.
+  <p>81 ilde benzin, motorin ve LPG litre fiyatları. Petrol Ofisi il fiyatı, kaynak: EPDK, KDV dahil.
   Son veri güncellemesi: ${formatDateTime(latest.updatedAt)}.</p>
   <ul>${avgs.map(f => `<li>${f.label} Türkiye ortalaması: ${tl(f.avg)} ₺</li>`).join('')}</ul>
   <h2>Büyük şehirler</h2>
@@ -173,7 +173,7 @@ export function allPricesPage(latest, baseUrl) {
 <body>
 <main>
   <h1>Türkiye akaryakıt fiyatları</h1>
-  <p>Litre fiyatı, KDV dahil, ₺. Kaynak: Petrol Ofisi il liste fiyatı; pompa fiyatları farklı olabilir.
+  <p>Litre fiyatı, KDV dahil, ₺. Kaynak: Petrol Ofisi il fiyatı, kaynak: EPDK; pompa fiyatları farklı olabilir.
   Son veri güncellemesi: ${formatDateTime(latest.updatedAt)}.</p>
   <a class="app" href="../">Depo Dolu uygulamasını aç</a>
   <table>
@@ -288,7 +288,7 @@ export function mapPage(latest, baseUrl, coords) {
 <body>
 <main>
   <h1>Türkiye akaryakıt fiyat haritası</h1>
-  <p>Yeşil ucuz, kırmızı pahalı. Bir ile dokununca o ilin sayfası açılır. Petrol Ofisi il liste fiyatı, KDV dahil.
+  <p>Yeşil ucuz, kırmızı pahalı. Bir ile dokununca o ilin sayfası açılır. Petrol Ofisi il fiyatı, kaynak: EPDK, KDV dahil.
   Son veri güncellemesi: ${formatDateTime(latest.updatedAt)}.</p>
   <a class="app" href="../">Depo Dolu uygulamasını aç</a>
   ${FUELS.map(f => `<input type="radio" name="fuel" id="f-${f.key}"${f.key === 'motorin' ? ' checked' : ''}>`).join('')}

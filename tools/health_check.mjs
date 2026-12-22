@@ -46,7 +46,7 @@ export function assess({ runs, latestUpdatedAt, now = new Date(), quietHours = 2
   if (latestUpdatedAt) {
     const days = (now - new Date(latestUpdatedAt)) / (24 * HOUR);
     if (days > staleDays) {
-      problems.push(`Hiçbir ilde ${Math.floor(days)} gündür fiyat değişmedi. Petrol Ofisi sayfasının biçimi değişmiş olabilir.`);
+      problems.push(`Hiçbir ilde ${Math.floor(days)} gündür fiyat değişmedi. EPDK servisi değişmiş olabilir.`);
     }
   }
 

@@ -48,7 +48,7 @@ Example: [Bursa · diesel](https://ozkurtomer.github.io/depo-dolu/bursa/motorin/
 | Price alarm and an Android home screen widget | Hourly data health check, optional cookie-free visit counter |
 | Personal Telegram alerts for your province ([@depodolu_bot](https://t.me/depodolu_bot)); `/fiyat izmir` in groups | FCM topics, Telegram bot on Cloudflare Workers + D1 ([bot/](bot/README.md)), retry queue and tests |
 
-**Current scope:** prices come from Petrol Ofisi province lists. Checks are scheduled twice a day, can be delayed, and do not guarantee instant alerts. The [Chrome extension](#chrome-extension) is ready for the Chrome Web Store. The [Android app](#android-app) builds from this repository; Google Play release is in progress. The web app does not receive push alerts.
+**Current scope:** prices are Petrol Ofisi's province prices, read from the public web service of EPDK (Turkey's energy regulator). Checks are scheduled twice a day, can be delayed, and do not guarantee instant alerts. The [Chrome extension](#chrome-extension) is ready for the Chrome Web Store. The [Android app](#android-app) builds from this repository; Google Play release is in progress. The web app does not receive push alerts.
 
 ## Android app
 
@@ -139,7 +139,7 @@ In another terminal, from the repository root:
 
 ```bash
 dotnet test collector/DepoDolu.sln
-dotnet run --project collector/DepoDolu.Collector -- --data .local-data --html collector/DepoDolu.Collector.Tests/Fixtures/po-2026-10-25.html --dry-run
+dotnet run --project collector/DepoDolu.Collector -- --data .local-data --dry-run
 ```
 
 App checks, from `app/`:
@@ -153,7 +153,7 @@ npm run build
 
 ```mermaid
 flowchart LR
-    PO[Petrol Ofisi province list] --> C[.NET collector on GitHub Actions]
+    EPDK[EPDK web service] --> C[.NET collector on GitHub Actions]
     C --> D[Public JSON and price history]
     C --> Q[Persisted notification queue]
     D --> W[Angular / Ionic web app]
@@ -179,4 +179,4 @@ Try it, share a province link, report a reproducible bug, or build an API exampl
 
 ---
 
-Prices are Petrol Ofisi's public province list prices, not an all-station market average; individual pump prices may differ. This project is not affiliated with Petrol Ofisi. Code license: [MIT](LICENSE). By [Ömer Özkurt](https://github.com/ozkurtomer).
+Prices are Petrol Ofisi's province prices as published by EPDK, not an all-station market average; individual pump prices may differ. This project is not affiliated with Petrol Ofisi. Code license: [MIT](LICENSE). By [Ömer Özkurt](https://github.com/ozkurtomer).

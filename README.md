@@ -48,7 +48,7 @@ Litre fiyatının kendi depomuz için ne anlama geldiğini görmek daha faydalı
 | Fiyat alarmı ve Android ana ekran kutusu | Saatlik veri sağlığı kontrolü, isteğe bağlı çerezsiz ziyaret sayacı |
 | İline özel Telegram bildirimi ([@depodolu_bot](https://t.me/depodolu_bot)); gruplarda `/fiyat izmir` | FCM konuları, Cloudflare Workers + D1 üzerinde Telegram botu ([bot/](bot/README.md)), kalıcı kuyruk ve testler |
 
-**Mevcut kapsam:** fiyatlar Petrol Ofisi'nin il listesinden alınır. Kontroller günde iki kez planlanır; gecikebilir, anlık bildirim garantisi yoktur. [Chrome eklentisi](#chrome-eklentisi) Chrome Web Store'a hazır. [Android uygulaması](#android-uygulaması) bu repodan derlenir; Google Play yayını hazırlanıyor. Web sürümü push bildirimi almaz.
+**Mevcut kapsam:** fiyatlar Petrol Ofisi'nin il fiyatlarıdır; EPDK'nın (Enerji Piyasası Düzenleme Kurumu) herkese açık web servisinden alınır. Kontroller günde iki kez planlanır; gecikebilir, anlık bildirim garantisi yoktur. [Chrome eklentisi](#chrome-eklentisi) Chrome Web Store'a hazır. [Android uygulaması](#android-uygulaması) bu repodan derlenir; Google Play yayını hazırlanıyor. Web sürümü push bildirimi almaz.
 
 ## Android uygulaması
 
@@ -139,7 +139,7 @@ Başka bir terminalde, repo kökünden:
 
 ```bash
 dotnet test collector/DepoDolu.sln
-dotnet run --project collector/DepoDolu.Collector -- --data .local-data --html collector/DepoDolu.Collector.Tests/Fixtures/po-2026-10-25.html --dry-run
+dotnet run --project collector/DepoDolu.Collector -- --data .local-data --dry-run
 ```
 
 Uygulama kontrolleri, `app/` klasöründen:
@@ -153,7 +153,7 @@ npm run build
 
 ```mermaid
 flowchart LR
-    PO[Petrol Ofisi il listesi] --> C[.NET toplayıcı / GitHub Actions]
+    EPDK[EPDK web servisi] --> C[.NET toplayıcı / GitHub Actions]
     C --> D[Açık JSON ve fiyat geçmişi]
     C --> Q[Kalıcı bildirim kuyruğu]
     D --> W[Angular / Ionic web uygulaması]
@@ -179,4 +179,4 @@ Uygulamayı dene, bir ilin fiyat bağlantısını paylaş, tekrarlanabilir bir h
 
 ---
 
-Veri, Petrol Ofisi il liste fiyatlarıdır; tüm istasyonların piyasa ortalaması değildir. Pompa fiyatları farklı olabilir. Proje Petrol Ofisi ile bağlantılı değildir. Kod lisansı: [MIT](LICENSE). Geliştiren: [Ömer Özkurt](https://github.com/ozkurtomer).
+Veri, EPDK'dan alınan Petrol Ofisi il fiyatlarıdır; tüm istasyonların piyasa ortalaması değildir. Pompa fiyatları farklı olabilir. Proje Petrol Ofisi ile bağlantılı değildir. Kod lisansı: [MIT](LICENSE). Geliştiren: [Ömer Özkurt](https://github.com/ozkurtomer).
