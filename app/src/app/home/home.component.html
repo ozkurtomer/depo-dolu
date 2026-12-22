@@ -18,11 +18,7 @@
       <span class="top-right">
         <span class="logo" aria-hidden="true">Depo Dolu</span>
         <button type="button" class="gear" (click)="openSettings.emit()" [attr.aria-label]="t('settings.title')">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
-            <circle cx="16" cy="7" r="2" />
-            <circle cx="10" cy="17" r="2" />
-          </svg>
+          <span aria-hidden="true">⚙️</span>
         </button>
       </span>
     </header>
@@ -206,6 +202,10 @@
     <button class="share-btn" type="button" [disabled]="price() == null" (click)="sharePrice()">{{ t('home.share') }}</button>
     <button class="copy-btn" type="button" [disabled]="price() == null" (click)="sharePrice(true)">{{ t('home.copy') }}</button>
     @if (shareMessage(); as message) { <p class="share-status" role="status">{{ t(message) }}</p> }
+
+    <button class="settings-btn" type="button" (click)="openSettings.emit()">
+      <span aria-hidden="true">⚙️</span> {{ t('settings.title') }}
+    </button>
 
     <dd-install-card />
 

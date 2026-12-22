@@ -66,14 +66,18 @@ ion-content {
   border-radius: 50%;
   background: none;
 
-  svg {
-    width: 1.35rem;
-    height: 1.35rem;
-    fill: none;
-    stroke: var(--dd-brand-text);
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
+  font-size: 1.35rem;
+}
+
+.settings-btn {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  border: 1.5px solid var(--dd-brand-text);
+  border-radius: 0.875rem;
+  background: var(--dd-surface);
+  color: var(--dd-brand-text);
+  font: 600 1rem var(--dd-body);
 }
 
 .logo {
