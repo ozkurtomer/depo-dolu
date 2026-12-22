@@ -1,8 +1,9 @@
 <ion-content>
   <main class="page">
     <header>
-      <button type="button" class="back" (click)="done.emit()">{{ t('setup.back') }}</button>
+      @if (!first()) { <button type="button" class="back" (click)="done.emit()">{{ t('setup.back') }}</button> }
       <h1>{{ t('settings.title') }}</h1>
+      @if (first()) { <p class="intro">{{ t('settings.intro') }}</p> }
     </header>
 
     <section class="card">
@@ -68,5 +69,9 @@
     <a class="row link" [href]="privacyUrl" target="_blank" rel="noopener">
       <span>{{ t('home.linkPrivacy') }}</span><span aria-hidden="true">›</span>
     </a>
+
+    @if (first()) {
+    <button type="button" class="confirm" (click)="done.emit()">{{ t('settings.confirm') }}</button>
+    }
   </main>
 </ion-content>

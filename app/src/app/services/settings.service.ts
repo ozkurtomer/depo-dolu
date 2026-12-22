@@ -8,7 +8,7 @@ const KEY = 'depodolu.settings.v1';
 
 const DEFAULTS: Settings = {
   city: null, fuel: 'benzin', notify: false, liters: 50, consumption: 7, monthlyKm: 1200, alarm: null,
-  favorites: [], theme: 'system',
+  favorites: [], theme: 'system', prefsDone: false,
 };
 
 /** Kullanıcının seçimleri. Cihazda saklanır; sunucuya hiçbir şey gönderilmez. */

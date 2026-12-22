@@ -62,6 +62,8 @@ export interface Settings {
   /** Favori il anahtarları, eklenme sırasıyla. */
   favorites: string[];
   theme: Theme;
+  /** Kullanıcı tercihleri ekranı bir kez onaylandı mı? Onaylanmadıysa uygulama açılınca oraya gider. */
+  prefsDone: boolean;
 }
 
 export type Theme = 'system' | 'light' | 'dark';
