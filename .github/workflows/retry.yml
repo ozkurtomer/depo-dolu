@@ -1,0 +1,37 @@
+name: Otomatik tekrar
+
+# main'de başarısız olan bir iş akışını kendiliğinden yeniden dener; elle "Re-run" gerekmesin.
+# - CI, Web demo, CodeQL, Veri sağlığı: yalnızca başarısız işler yeniden çalışır (en fazla 3 deneme).
+# - Fiyatları topla: "Re-run" eski commit'i kullanır ve aynı bildirimi iki kez gönderebilir.
+#   Bunun yerine 10 dakika sonra güncel main üzerinde YENİ bir çalıştırma başlatılır.
+#   Yalnızca zamanlanmış çalıştırmalar için; yeni çalıştırma da düşerse döngüye girmez.
+on:
+  workflow_run:
+    workflows: ['CI', 'Web demo', 'CodeQL', 'Veri sağlığı', 'Fiyatları topla']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - name: Başarısız işleri yeniden çalıştır
+        if: github.event.workflow_run.name != 'Fiyatları topla' && github.event.workflow_run.run_attempt < 3
+        run: |
+          sleep 120
+          gh api -X POST "repos/$GH_REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+
+      - name: Toplayıcıyı yeniden başlat
+        if: github.event.workflow_run.name == 'Fiyatları topla' && github.event.workflow_run.event == 'schedule'
+        run: |
+          sleep 600
+          gh api -X POST "repos/$GH_REPO/actions/workflows/collect.yml/dispatches" -f ref=main
