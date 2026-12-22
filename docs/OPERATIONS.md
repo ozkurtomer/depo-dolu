@@ -1,6 +1,6 @@
 # Collection and notifications
 
-The collector is scheduled every 15 minutes. It is a best-effort service: source failures, hosting delays and delivery providers can delay an alert. It observes published prices; it does not predict future price changes.
+The collector is scheduled twice a day (00:17 and 12:17 Turkey time). It is a best-effort service: source failures, hosting delays and delivery providers can delay an alert. It observes published prices; it does not predict future price changes.
 
 ## Data checks
 
@@ -41,7 +41,7 @@ Optional visit counter: create a free site on [GoatCounter](https://www.goatcoun
 
 ## Data health
 
-`.github/workflows/health.yml` runs `tools/health_check.mjs` hourly. It opens one issue labelled `veri-sagligi` when the collector has not succeeded for three hours, failed three times in a row, or no price has changed for seven days (a likely source-page change), and closes it when things recover. The GitHub mobile app notifies you about the issue. For a Telegram message as well, set the repository variable `TELEGRAM_ADMIN_CHAT_ID` to your own chat ID; it reuses `TELEGRAM_BOT_TOKEN`.
+`.github/workflows/health.yml` runs `tools/health_check.mjs` hourly. It opens one issue labelled `veri-sagligi` when the collector has not succeeded for 27 hours, failed three times in a row, or no price has changed for seven days (a likely source-page change), and closes it when things recover. The GitHub mobile app notifies you about the issue. For a Telegram message as well, set the repository variable `TELEGRAM_ADMIN_CHAT_ID` to your own chat ID; it reuses `TELEGRAM_BOT_TOKEN`.
 
 ## Android widget and price alarm
 

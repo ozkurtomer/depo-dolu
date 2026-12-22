@@ -20,12 +20,12 @@ const HOUR = 3600_000;
  * @param runs   collect.yml çalıştırmaları, yeniden eskiye: { status, conclusion, updated_at, html_url }
  * @param latestUpdatedAt  latest.json'daki updatedAt (son fiyat değişikliği yazımı)
  */
-export function assess({ runs, latestUpdatedAt, now = new Date(), quietHours = 3, failStreak = 3, staleDays = 7 }) {
+export function assess({ runs, latestUpdatedAt, now = new Date(), quietHours = 27, failStreak = 3, staleDays = 7 }) {
   const problems = [];
   const done = runs.filter(r => r.status === 'completed');
   const lastSuccess = done.find(r => r.conclusion === 'success');
 
-  // Toplayıcı 15 dakikada bir çalışır; GitHub zamanlamayı bazen bir saate kadar geciktirir.
+  // Toplayıcı günde iki kez çalışır; 27 saat, art arda iki turun kaçması demek (GitHub gecikmesi dahil).
   if (!lastSuccess) {
     problems.push(`Son ${done.length} toplayıcı çalıştırmasının hiçbiri başarılı değil.`);
   } else {

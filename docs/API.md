@@ -4,7 +4,7 @@ English reference. Türkçe: [data/README.md](../data/README.md).
 
 Base URL: `https://raw.githubusercontent.com/ozkurtomer/depo-dolu/main/data/`
 
-No API key or account is required. These are static JSON files hosted by GitHub, subject to GitHub availability, caching and usage limits. There is no uptime or latency guarantee. Checks are scheduled every 15 minutes and may be delayed.
+No API key or account is required. These are static JSON files hosted by GitHub, subject to GitHub availability, caching and usage limits. There is no uptime or latency guarantee. Checks are scheduled twice a day and may be delayed.
 
 | File | Shape | Meaning |
 | --- | --- | --- |

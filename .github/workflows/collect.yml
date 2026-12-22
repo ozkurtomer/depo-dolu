@@ -1,11 +1,12 @@
 name: Fiyatları topla
 
-# Her 15 dakikada bir Petrol Ofisi'nin 81 il fiyat tablosunu okur.
+# Günde iki kez (Türkiye saatiyle 00:17 ve 12:17) Petrol Ofisi'nin 81 il fiyat tablosunu okur.
 # Fiyat değiştiyse: data/ ve README'deki canlı tabloyu commit'ler, SONRA bildirim gönderir.
 # (Önce commit: push başarısız olursa bir sonraki çalıştırmada aynı bildirim tekrar gitmesin.)
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # UTC 21:17 ve 09:17. Zamlar çoğunlukla gece yarısı yürürlüğe girer.
+    - cron: '17 9,21 * * *'
   workflow_dispatch:
     inputs:
       force_readme:
