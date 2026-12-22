@@ -1,0 +1,70 @@
+name: Android yayın paketi
+
+# Google Play'e yüklenecek imzalı AAB üretir. Actions → Android yayın paketi → Run workflow.
+# Gerekli sırlar (bkz. store/README.md): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD, GOOGLE_SERVICES_JSON
+on:
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: 'Deneme: geçici anahtarla derle (Play''e YÜKLENEMEZ, sadece derlemeyi sınar)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    env:
+      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: İmza anahtarı ve Firebase dosyası
+        run: |
+          if [ "${{ inputs.deneme }}" = "true" ]; then
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storepass deneme123 -keypass deneme123 \
+              -alias deneme -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Deneme"
+            { echo "STORE_PASSWORD=deneme123"; echo "KEY_ALIAS=deneme"; echo "KEY_PASSWORD=deneme123"; } >> "$GITHUB_ENV"
+          else
+            for name in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD GOOGLE_SERVICES_JSON; do
+              [ -n "${!name}" ] || { echo "::error::Eksik sır: $name (bkz. store/README.md)"; exit 1; }
+            done
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          fi
+      - run: npm ci --no-audit --no-fund
+      - run: npm run cap:sync
+      - name: İmzalı AAB derle
+        working-directory: app/android
+        run: >
+          bash ./gradlew bundleRelease --no-daemon
+          -PversionCode=${{ github.run_number }}
+          -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release.jks"
+          -Pandroid.injected.signing.store.password="$STORE_PASSWORD"
+          -Pandroid.injected.signing.key.alias="$KEY_ALIAS"
+          -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.deneme && 'DENEME-yuklenemez' || 'depo-dolu-play' }}
+          path: app/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
