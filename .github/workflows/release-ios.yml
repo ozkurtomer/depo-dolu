@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   testflight:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 45
     defaults:
       run:
@@ -23,6 +23,10 @@ jobs:
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
     steps:
+      # macos-26 makineleri sık sık bulunamıyor; macos-15 üzerinde Xcode 26 seçilir.
+      - name: Xcode 26 seç
+        working-directory: ${{ github.workspace }}
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" && xcodebuild -version
       - uses: actions/checkout@v7
       - name: Sırları kontrol et
         run: |
