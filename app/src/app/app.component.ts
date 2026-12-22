@@ -1,4 +1,6 @@
-import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { App } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
 import { IonApp } from '@ionic/angular/standalone';
 import { HomeComponent } from './home/home.component';
 import { InstallService } from './services/install.service';
@@ -33,12 +35,22 @@ export class AppComponent implements OnInit {
   private lang = inject(LangService);
 
   readonly pickingCity = signal(false);
+  private setup = viewChild(SetupComponent);
   readonly showSetup = computed(() => this.pickingCity() || !this.settings.settings().city);
 
   /** Statik il sayfasından (bursa/motorin/) açıldıysa adres seçimle birlikte değişir. */
   private onCityPage = signal(false);
 
   constructor() {
+    // Android geri tuşu: önce bir önceki ekrana döner, ana ekranda uygulamayı arka plana alır.
+    if (Capacitor.getPlatform() === 'android') {
+      App.addListener('backButton', () => {
+        const setup = this.setup();
+        if (setup?.step() === 'fuel') setup.step.set('city');
+        else if (this.pickingCity()) this.pickingCity.set(false);
+        else App.minimizeApp();
+      });
+    }
     effect(() => {
       const { city, fuel } = this.settings.settings();
       if (!this.onCityPage() || !city) return;

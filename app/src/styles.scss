@@ -130,3 +130,28 @@ input[type='checkbox'][role='switch'] {
 
   small { font-size: 1.25rem; color: var(--dd-soft); }
 }
+
+/* Dokunmatik ekranda her düğme ve bağlantı parmakla rahat basılacak büyüklükte (Android 48dp, iOS 44pt). */
+@media (pointer: coarse) {
+  app-root button,
+  app-root select,
+  app-root input:not([type='checkbox']),
+  app-root a.notify-btn,
+  app-root footer a {
+    min-height: 48px;
+  }
+
+  app-root button.lang {
+    min-width: 48px;
+  }
+
+  app-root a.notify-btn,
+  app-root footer a {
+    display: flex;
+    align-items: center;
+  }
+
+  app-root footer a {
+    margin-top: 0;
+  }
+}

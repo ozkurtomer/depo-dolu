@@ -51,6 +51,7 @@ export class HomeComponent {
     return s.city ? `${TELEGRAM_BOT_URL}?start=${s.city}_${s.fuel}` : TELEGRAM_BOT_URL;
   });
   readonly repoUrl = REPO_URL;
+  readonly privacyUrl = `${REPO_URL}/blob/main/docs/PRIVACY.md`;
   readonly allPricesUrl = `${WEB_URL}fiyatlar/`;
   readonly mapUrl = `${WEB_URL}harita/`;
   readonly tl = tl;

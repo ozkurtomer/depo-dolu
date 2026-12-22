@@ -73,6 +73,7 @@ const tr: Dict = {
   'home.dataDate': 'Verinin son güncellenmesi: {ago}. Bu tarih son başarılı kontrolü göstermez.',
   'home.linkTable': '81 ilin fiyat tablosu', 'home.linkMap': 'Türkiye fiyat haritası',
   'home.linkSource': 'Fiyat kaynağını gör', 'home.linkRepo': "Açık kaynak, GitHub'da",
+  'home.linkPrivacy': 'Gizlilik politikası', 'home.disclaimer': 'Depo Dolu bağımsız bir uygulamadır; Petrol Ofisi ile bağlantısı yoktur.',
 
   // İl ve yakıt seçimi
   'setup.back': '‹ Geri', 'setup.change': 'İlini değiştir', 'setup.hello': 'Merhaba 👋',
@@ -210,6 +211,7 @@ const en: Dict = {
   'home.dataDate': 'Data last updated: {ago}. This is not the time of the last successful check.',
   'home.linkTable': 'Price table for all 81 provinces', 'home.linkMap': 'Turkey price map',
   'home.linkSource': 'View price source', 'home.linkRepo': 'Open source on GitHub',
+  'home.linkPrivacy': 'Privacy policy', 'home.disclaimer': 'Depo Dolu is an independent app, not affiliated with Petrol Ofisi.',
 
   'setup.back': '‹ Back', 'setup.change': 'Change your province', 'setup.hello': 'Hello 👋',
   'setup.which': 'Which province do you fill up in?',
