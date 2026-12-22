@@ -200,13 +200,14 @@
     <dd-install-card />
 
     <footer>
-      {{ t('home.footer') }}
+      {{ t('home.footer') }} {{ t('home.disclaimer') }}
       @if (prices.latest(); as latest) {
       <span class="data-date">{{ t('home.dataDate', { ago: ago(latest.updatedAt) }) }}</span>
       }
       <a [href]="allPricesUrl" target="_blank" rel="noopener">{{ t('home.linkTable') }}</a>
       <a [href]="mapUrl" target="_blank" rel="noopener">{{ t('home.linkMap') }}</a>
       <a [href]="sourceUrl()" target="_blank" rel="noopener">{{ t('home.linkSource') }}</a>
+      <a [href]="privacyUrl" target="_blank" rel="noopener">{{ t('home.linkPrivacy') }}</a>
       <a [href]="repoUrl" target="_blank" rel="noopener">{{ t('home.linkRepo') }}</a>
     </footer>
   </main>

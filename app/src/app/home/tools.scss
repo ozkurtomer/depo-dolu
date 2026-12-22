@@ -237,7 +237,7 @@ select {
 
   li {
     display: grid;
-    grid-template-columns: 3.5rem 1fr auto auto 1.75rem;
+    grid-template-columns: 3.5rem 1fr auto auto minmax(1.75rem, max-content);
     align-items: center;
     gap: 0.5rem;
     padding: 0.35rem 0;
