@@ -76,3 +76,5 @@ For this fix, the original failure was reproduced on Linux with Node 22.23.3/npm
 ## Refreshing the README demo GIF
 
 `docs/demo.gif` shows the live web app, so prices in it age. After a UI change or a big price move, regenerate it with `pip install pillow` and `python3 tools/make_demo_gif.py` (needs Google Chrome). Use `--lang en-US --out docs/demo-en.gif` for an English version.
+
+`.github/workflows/retry.yml` retries failed runs on `main` by itself: up to three attempts for CI, the web demo, CodeQL and the health check, and one fresh collector run ten minutes after a failed scheduled one.
