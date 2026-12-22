@@ -52,7 +52,7 @@ const tr: Dict = {
   'home.cheapest': 'En ucuz', 'home.average': 'Ortalama', 'home.priciest': 'En pahalı', 'home.regions': '{n} bölge',
   'home.notifyOn': 'Bildirimler açık', 'home.notifyAsk': 'Zam gelince haber verelim mi?',
   'home.notifyOnText': '{city} {fuel} fiyatındaki zam ve indirimleri takip ediyorsun.',
-  'home.notifyOffText': 'Fiyatlar 15 dakikalık aralıklarla kontrol edilir.',
+  'home.notifyOffText': 'Fiyatlar günde iki kez kontrol edilir.',
   'home.turnOff': 'Kapat', 'home.turnOn': 'Aç',
   'home.getNotified': 'Zam gelince haber al',
   'home.botText': "{city} {fuel} fiyatı değişince Telegram'dan sana yazalım. Sadece senin ilin.",
@@ -91,7 +91,7 @@ const tr: Dict = {
   'setup.notFound': '"{q}" diye bir il bulamadık. Yazımı kontrol eder misin?',
   'setup.whatFuel': 'Aracın ne yakıyor?', 'setup.todayPrices': '{city} için bugünkü litre fiyatları.',
   'setup.fuelType': 'Yakıt tipi',
-  'setup.notify': 'Fiyat değişince haber ver', 'setup.notifySub': 'Zam ve indirimler, 15 dakikalık kontrollerle.',
+  'setup.notify': 'Fiyat değişince haber ver', 'setup.notifySub': 'Zam ve indirimler, günde iki kontrolle.',
   'setup.start': 'Başla', 'setup.preparing': 'Hazırlanıyor…',
 
   // Yolculuk
@@ -197,7 +197,7 @@ const en: Dict = {
   'home.cheapest': 'Cheapest', 'home.average': 'Average', 'home.priciest': 'Most expensive', 'home.regions': '{n} regions',
   'home.notifyOn': 'Notifications are on', 'home.notifyAsk': 'Want to hear about price hikes?',
   'home.notifyOnText': 'You are following price hikes and cuts for {city} {fuel}.',
-  'home.notifyOffText': 'Prices are checked every 15 minutes.',
+  'home.notifyOffText': 'Prices are checked twice a day.',
   'home.turnOff': 'Turn off', 'home.turnOn': 'Turn on',
   'home.getNotified': 'Get notified of price hikes',
   'home.botText': 'We will message you on Telegram when the {city} {fuel} price changes. Only your province.',
@@ -235,7 +235,7 @@ const en: Dict = {
   'setup.notFound': 'We could not find a province called "{q}". Check the spelling?',
   'setup.whatFuel': 'What does your car run on?', 'setup.todayPrices': "Today's per-litre prices for {city}.",
   'setup.fuelType': 'Fuel type',
-  'setup.notify': 'Notify me when prices change', 'setup.notifySub': 'Hikes and cuts, checked every 15 minutes.',
+  'setup.notify': 'Notify me when prices change', 'setup.notifySub': 'Hikes and cuts, checked twice a day.',
   'setup.start': 'Start', 'setup.preparing': 'Getting ready…',
 
   'trip.title': 'What does a trip cost?', 'trip.where': 'Where to?', 'trip.optional': 'Choose a province (optional)',

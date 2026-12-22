@@ -48,7 +48,7 @@ Litre fiyatının kendi depomuz için ne anlama geldiğini görmek daha faydalı
 | Fiyat alarmı ve Android ana ekran kutusu | Saatlik veri sağlığı kontrolü, isteğe bağlı çerezsiz ziyaret sayacı |
 | İline özel Telegram bildirimi ([@depodolu_bot](https://t.me/depodolu_bot)); gruplarda `/fiyat izmir` | FCM konuları, Cloudflare Workers + D1 üzerinde Telegram botu ([bot/](bot/README.md)), kalıcı kuyruk ve testler |
 
-**Mevcut kapsam:** fiyatlar Petrol Ofisi'nin il listesinden alınır. Kontroller 15 dakikalık aralıklarla planlanır; gecikebilir, anlık bildirim garantisi yoktur. [Chrome eklentisi](#chrome-eklentisi) Chrome Web Store'a hazır. [Android uygulaması](#android-uygulaması) bu repodan derlenir; Google Play yayını hazırlanıyor. Web sürümü push bildirimi almaz.
+**Mevcut kapsam:** fiyatlar Petrol Ofisi'nin il listesinden alınır. Kontroller günde iki kez planlanır; gecikebilir, anlık bildirim garantisi yoktur. [Chrome eklentisi](#chrome-eklentisi) Chrome Web Store'a hazır. [Android uygulaması](#android-uygulaması) bu repodan derlenir; Google Play yayını hazırlanıyor. Web sürümü push bildirimi almaz.
 
 ## Android uygulaması
 

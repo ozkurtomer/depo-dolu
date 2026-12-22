@@ -48,7 +48,7 @@ Example: [Bursa · diesel](https://ozkurtomer.github.io/depo-dolu/bursa/motorin/
 | Price alarm and an Android home screen widget | Hourly data health check, optional cookie-free visit counter |
 | Personal Telegram alerts for your province ([@depodolu_bot](https://t.me/depodolu_bot)); `/fiyat izmir` in groups | FCM topics, Telegram bot on Cloudflare Workers + D1 ([bot/](bot/README.md)), retry queue and tests |
 
-**Current scope:** prices come from Petrol Ofisi province lists. Checks are scheduled every 15 minutes, can be delayed, and do not guarantee instant alerts. The [Chrome extension](#chrome-extension) is ready for the Chrome Web Store. The [Android app](#android-app) builds from this repository; Google Play release is in progress. The web app does not receive push alerts.
+**Current scope:** prices come from Petrol Ofisi province lists. Checks are scheduled twice a day, can be delayed, and do not guarantee instant alerts. The [Chrome extension](#chrome-extension) is ready for the Chrome Web Store. The [Android app](#android-app) builds from this repository; Google Play release is in progress. The web app does not receive push alerts.
 
 ## Android app
 

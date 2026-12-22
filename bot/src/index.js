@@ -321,7 +321,7 @@ async function onHelp(chatId, env) {
   return send(
     env,
     chatId,
-    'Petrol Ofisi\'nin 81 il fiyatlarını 15 dakikada bir kontrol ediyorum. ' +
+    'Petrol Ofisi\'nin 81 il fiyatlarını günde iki kez kontrol ediyorum. ' +
       'Senin ilinde, senin yakıtında fiyat değiştiği an sana yazıyorum. Başka illerle seni yormuyorum.\n\n' +
       '/start il ve yakıt seç\n/fiyat güncel fiyatlar (başka il: /fiyat izmir)\n/degistir ili ya da yakıtı değiştir\n/test örnek bildirim\n/durdur bildirimleri kapat\n\n' +
       'Gruba ekleyip /fiyat izmir yazabilir ya da herhangi bir sohbette @depodolu_bot izmir yazarak fiyatı paylaşabilirsin.\n\n' +

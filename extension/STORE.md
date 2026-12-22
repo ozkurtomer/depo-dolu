@@ -76,7 +76,7 @@ Depo Dolu açık kaynaklıdır (MIT lisansı). Kod, veri ve fiyat API'si GitHub'
 
 BİLMEN GEREKENLER
 • Fiyatlar Petrol Ofisi'nin il liste fiyatlarıdır; istasyondaki fiyat farklı olabilir.
-• Fiyatlar 15 dakikada bir kontrol edilir. Chrome kapalıyken kontrol yapılmaz, bildirim gecikebilir.
+• Fiyatlar günde iki kez güncellenir. Chrome kapalıyken kontrol yapılmaz, bildirim gecikebilir.
 • Depo Dolu bağımsız bir projedir; Petrol Ofisi ile bir bağlantısı yoktur.
 ```
 

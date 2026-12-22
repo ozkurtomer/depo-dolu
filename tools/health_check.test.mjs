@@ -21,7 +21,7 @@ test('tek tük başarısızlık alarm değil, üst üste üç başarısızlık a
 });
 
 test('uzun sessizlik ve hiç başarı olmaması yakalanır', () => {
-  assert.match(assess({ runs: [run(300, 'success')], latestUpdatedAt: fresh, now }).problems[0], /5 saattir/);
+  assert.match(assess({ runs: [run(30 * 60, 'success')], latestUpdatedAt: fresh, now }).problems[0], /30 saattir/);
   assert.match(assess({ runs: [run(5, 'failure')], latestUpdatedAt: fresh, now }).problems[0], /hiçbiri başarılı değil/);
   // Süren çalıştırma sayılmaz.
   assert.equal(assess({ runs: [run(1, null, 'in_progress'), run(10, 'success')], latestUpdatedAt: fresh, now }).healthy, true);
