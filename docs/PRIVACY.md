@@ -1,6 +1,6 @@
 # Gizlilik / Privacy — Depo Dolu (web ve Android)
 
-Son güncelleme: 22 Aralık 2026
+Son güncelleme: 23 Aralık 2026
 
 ## Türkçe
 
@@ -8,6 +8,7 @@ Depo Dolu hesap ve reklam kullanmaz. Android uygulamasında analiz/telemetri yok
 
 - **Seçimlerin cihazında kalır.** İl, yakıt, depo büyüklüğü, bildirim tercihi, fiyat alarmı, araçların ve yakıt defterindeki dolumlar cihazın yerel depolamasında saklanır; geliştiriciye gönderilmez. Yakıt defterini "Dışa aktar" ile kendin paylaşabilirsin.
 - **Ana ekran kutusu ve fiyat alarmı (Android):** Kutu eklediysen ya da alarm kurduysan telefon saatte bir herkese açık fiyat dosyasını indirir ve karşılaştırmayı cihazda yapar. Alarm bildirimi telefonun kendisi tarafından gösterilir; hiçbir sunucuya alarm bilgisi gitmez.
+- **Bakım hatırlatıcısı:** Girdiğin muayene, sigorta, kasko ve yağ değişimi tarihleri yalnızca cihazında saklanır; bildirimleri telefonun kendisi kurar.
 - **Web ziyaret sayacı (sadece web sitesi):** Web sayfalarında [GoatCounter](https://www.goatcounter.com/help/privacy) ile çerezsiz, toplu ziyaret sayımı yapılabilir: hangi sayfanın açıldığı, yönlendiren site, tarayıcı türü ve ülke. Kişiyi tanımlayan veri ya da çerez tutulmaz. Android uygulamasında bu sayaç yoktur.
 - **Konum (isteğe bağlı):** "Konumumu kullan"a basarsan yaklaşık konumun bir kez okunur ve en yakın il cihazda bulunur. Konum saklanmaz ve gönderilmez. "Yakındaki istasyonlar" düğmesi telefonun harita uygulamasını açar; orada o uygulamanın gizlilik koşulları geçerlidir.
 - **Fiyat verisi:** Uygulama herkese açık fiyat dosyalarını `raw.githubusercontent.com/ozkurtomer/depo-dolu` adresinden indirir. GitHub, normal ağ bağlantısı bilgilerini (IP adresi gibi) kendi koşullarına göre işler.
@@ -23,6 +24,8 @@ Chrome eklentisinin gizlilik metni: [extension/PRIVACY.md](../extension/PRIVACY.
 ## English
 
 Depo Dolu has no accounts or ads, and the Android app has no analytics or telemetry. Your province, fuel, tank size, notification choice, price alarm, vehicles and fuel log stay in local storage on your device. With a home screen widget or price alarm, the Android app downloads the public price file hourly and compares on the device; alarm notifications are shown locally. The website may count visits with cookie-free, aggregate [GoatCounter](https://www.goatcounter.com/help/privacy) analytics (page, referrer, browser type, country); no cookies or personal identifiers are stored, and the Android app does not include it. Public price files are downloaded from `raw.githubusercontent.com/ozkurtomer/depo-dolu`; GitHub processes ordinary connection data under its own terms.
+
+Maintenance reminder dates (inspection, insurance, oil change) stay on your device and the notifications are scheduled locally.
 
 If you tap "Use my location", your approximate location is read once and matched to the nearest province on the device; it is not stored or sent. "Stations nearby" opens your maps app, under that app's privacy terms.
 

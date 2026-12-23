@@ -11,24 +11,41 @@ import { ThemeService } from './services/theme.service';
 import { SettingsService } from './services/settings.service';
 import { SetupComponent } from './setup/setup.component';
 import { SettingsComponent } from './settings/settings.component';
+import { CitiesComponent } from './cities/cities.component';
+import { RemindersService } from './services/reminders.service';
+import { Tab, TabBarComponent } from './tab-bar.component';
 import { cityPagePath, selectionFromUrl } from './share';
 import { CITY_COORDS } from './trip';
 
 @Component({
   selector: 'app-root',
-  imports: [IonApp, HomeComponent, SetupComponent, SettingsComponent],
+  imports: [IonApp, HomeComponent, SetupComponent, SettingsComponent, CitiesComponent, TabBarComponent],
   template: `
     <ion-app>
       @if (settings.loaded()) {
         @if (showSetup()) {
           <dd-setup [mode]="settings.settings().city ? 'city' : 'onboard'" (done)="pickingCity.set(false)" />
-        } @else if (firstRun() || showSettings()) {
-          <dd-settings [first]="firstRun()" (done)="closeSettings()" (pickCity)="pickingCity.set(true)" />
+        } @else if (firstRun()) {
+          <dd-settings [first]="true" (done)="finishFirstRun()" (pickCity)="pickingCity.set(true)" />
         } @else {
-          <dd-home (pickCity)="pickingCity.set(true)" (openSettings)="showSettings.set(true)" />
+          <div class="shell">
+            <div class="view">
+              @switch (tab()) {
+                @case ('cities') { <dd-cities (picked)="tab.set('price')" /> }
+                @case ('tools') { <dd-home view="tools" (pickCity)="pickingCity.set(true)" /> }
+                @case ('settings') { <dd-settings (pickCity)="pickingCity.set(true)" /> }
+                @default { <dd-home (pickCity)="pickingCity.set(true)" /> }
+              }
+            </div>
+            <dd-tab-bar [active]="tab()" (choose)="tab.set($event)" />
+          </div>
         }
       }
     </ion-app>
+  `,
+  styles: `
+    .shell { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .view { position: relative; flex: 1; min-height: 0; }
   `,
 })
 export class AppComponent implements OnInit {
@@ -40,9 +57,10 @@ export class AppComponent implements OnInit {
   private lang = inject(LangService);
   private theme = inject(ThemeService);
   private review = inject(ReviewService);
+  private reminders = inject(RemindersService);
 
   readonly pickingCity = signal(false);
-  readonly showSettings = signal(false);
+  readonly tab = signal<Tab>('price');
   /** Uygulamayı ilk kuran, il seçtikten sonra tercihlerini tamamlar. Web'de zorlanmaz. */
   readonly firstRun = computed(() => Capacitor.isNativePlatform() && !this.settings.settings().prefsDone);
   private setup = viewChild(SetupComponent);
@@ -58,7 +76,8 @@ export class AppComponent implements OnInit {
         const setup = this.setup();
         if (setup?.step() === 'fuel') setup.step.set('city');
         else if (this.pickingCity()) this.pickingCity.set(false);
-        else if (this.firstRun() || this.showSettings()) this.closeSettings();
+        else if (this.firstRun()) this.finishFirstRun();
+        else if (this.tab() !== 'price') this.tab.set('price');
         else App.minimizeApp();
       });
     }
@@ -70,9 +89,8 @@ export class AppComponent implements OnInit {
     });
   }
 
-  closeSettings() {
-    this.showSettings.set(false);
-    if (this.firstRun()) void this.settings.update({ prefsDone: true });
+  finishFirstRun() {
+    void this.settings.update({ prefsDone: true });
   }
 
   async ngOnInit() {
@@ -87,6 +105,7 @@ export class AppComponent implements OnInit {
       this.onCityPage.set(!url.searchParams.has('il'));
     }
     await pricesLoaded;
+    await this.reminders.load();
     await this.review.onAppOpen();
   }
 }
