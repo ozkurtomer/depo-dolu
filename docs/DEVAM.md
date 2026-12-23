@@ -1,35 +1,20 @@
-# Mağaza yayını: kaldığımız yer (23 Aralık 2026)
+# Mağaza yayını: kaldığımız yer (24 Aralık 2026)
 
-Hedef: hafta sonu yayın. Uygulama ücretsiz, reklamsız.
+Uygulama ücretsiz, reklamsız. Uygulama kimliği: **`com.depodolu.app`**. Commit'ler doğrudan `main`'e, ayrı dal yok.
 
-## Durum
-- Alt menü, il sıralaması, bakım hatırlatıcısı, kullanıcı tercihleri, iPhone ve Android ana ekran kutusu `main`'de.
-- CI (Android ve iOS simülatör derlemesi dahil) geçti. Android APK telefonda bir kez denendi (sonraki özelliklerden önce).
-- Mağaza metinleri, görseller ve form cevapları hazır: [store/](../store/KONTROL_LISTESI.md).
-- **Zam bildirimi henüz çalışmıyor:** `GOOGLE_SERVICES_JSON` eklenmedi.
-- iOS yükleme iş akışı gerçek Apple anahtarlarıyla denenmedi; iPhone'da cihaz denemesi yapılmadı.
+## Android: yapıldı
+- İmza anahtarı ve GitHub sırları eklendi (`~/depodolu.jks` yedeklenmeli).
+- Telefonda test APK'sında zam bildirimi çalıştı.
+- AAB, Play Console'da (yeni e-posta ile açılan hesap) **kapalı testte incelemeye gönderildi**.
+- Kalan: onaydan sonra katılım bağlantısını 12+ kişiye göndermek, 14 gün sonra üretim erişimi başvurusu.
 
-Commit'ler doğrudan `main`'e, ayrı dal açılmadan.
+## iOS: sırada (bu Mac'te, Xcode ile)
+1. Firebase'e iOS uygulaması ekle (`com.depodolu.app`) → `GoogleService-Info.plist` indir. APNs anahtarını (.p8) Firebase'e yükle.
+2. `cd app && npm ci && npm run ios` (Node 22, Xcode 26+).
+3. Plist'i Xcode'da `App` hedefine ekle. `App` ve `DepoDoluWidget` hedeflerinde Signing → Team seç.
+4. Gerçek iPhone'da dene: il seçimi, bildirim, ana ekran kutusu, bakım hatırlatıcısı.
+5. App Store Connect'te uygulamayı oluştur; Product → Archive → Distribute → yükle.
+6. Metin, görsel ve form cevapları: [store/KONTROL_LISTESI.md](../store/KONTROL_LISTESI.md). İncelemeye gönder.
 
-## Mac'te ilk kurulum
-Xcode 26+ (App Store'dan) ve [Homebrew](https://brew.sh) gerekir.
-```bash
-brew install node gh openjdk@21
-export PATH="$(brew --prefix openjdk@21)/bin:$PATH"   # keytool için
-gh auth login
-git clone https://github.com/ozkurtomer/depo-dolu.git && cd depo-dolu/app
-npm ci
-npm run ios        # derler, iOS projesine kopyalar ve Xcode'u açar
-```
-
-## Sırayla yapılacaklar
-1. Google Play ve Apple Developer hesapları.
-2. Firebase'de Android ve iOS uygulaması ekle (`com.depodolu.app`), iki yapılandırma dosyasını indir, APNs anahtarını yükle.
-3. Android sırları: `bash store/android-sirlar.sh ~/Downloads/google-services.json`
-4. iPhone'da dene ([IOS.md](IOS.md)), sonra App Store'a gönder.
-5. Actions → **Android yayın paketi** → Play Console'a yükle.
-
-Ayrıntılar ve form cevapları: [store/KONTROL_LISTESI.md](../store/KONTROL_LISTESI.md).
-
-## Yayından sonraya
-Angular 19 → 22 yükseltmesi (`npm audit` uyarıları), EPDK'ya veri kullanımı için e-posta, istenirse "Geliştirici" bölümü.
+iOS yeni kimlikle henüz derlenmedi (GitHub'da Mac makinesi bulunamadı) ve gerçek iPhone'da hiç denenmedi.
+App Group imza hatası olursa: kontrol listesindeki nota bak.
