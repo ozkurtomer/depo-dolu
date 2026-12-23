@@ -1,0 +1,34 @@
+<ion-content>
+  <main class="page">
+    <h1>{{ t('cities.title') }}</h1>
+
+    <div class="options" role="radiogroup" [attr.aria-label]="t('fuel.label')">
+      @for (f of fuels; track f.key) {
+      <button type="button" role="radio" [attr.aria-checked]="fuel() === f.key" [class.on]="fuel() === f.key"
+        (click)="fuel.set(f.key)">{{ f.label }}</button>
+      }
+    </div>
+    <div class="options" role="radiogroup" [attr.aria-label]="t('cities.order')">
+      <button type="button" role="radio" [attr.aria-checked]="!expensiveFirst()" [class.on]="!expensiveFirst()"
+        (click)="expensiveFirst.set(false)">{{ t('cities.cheapFirst') }}</button>
+      <button type="button" role="radio" [attr.aria-checked]="expensiveFirst()" [class.on]="expensiveFirst()"
+        (click)="expensiveFirst.set(true)">{{ t('cities.expensiveFirst') }}</button>
+    </div>
+    <input type="search" [value]="query()" (input)="query.set($any($event.target).value)"
+      [placeholder]="t('cities.search')" [attr.aria-label]="t('cities.search')" />
+
+    <p class="hint">{{ t('cities.hint') }}</p>
+    <ol>
+      @for (c of rows(); track c.slug) {
+      <li>
+        <button type="button" [class.on]="selected() === c.slug" [attr.aria-current]="selected() === c.slug ? 'true' : null"
+          (click)="choose(c.slug)">
+          <span class="rank">{{ c.rank }}</span><span class="name">{{ c.name }}</span><strong>{{ tl(c.price) }} ₺</strong>
+        </button>
+      </li>
+      } @empty {
+      <li class="hint">{{ t('cities.none') }}</li>
+      }
+    </ol>
+  </main>
+</ion-content>

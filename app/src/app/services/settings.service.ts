@@ -28,6 +28,8 @@ export class SettingsService {
       // Bozuk kayıt: varsayılanlarla devam et.
     }
     this.loaded.set(true);
+    // Kutu, güncellemeden sonra ilk açılışta da seçili ili görsün.
+    this.widget.refresh();
   }
 
   async update(patch: Partial<Settings>): Promise<Settings> {

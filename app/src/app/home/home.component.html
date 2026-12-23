@@ -15,12 +15,7 @@
           <path d="m7 10 5 5 5-5" />
         </svg>
       </button>
-      <span class="top-right">
-        <span class="logo" aria-hidden="true">Depo Dolu</span>
-        <button type="button" class="gear" (click)="openSettings.emit()" [attr.aria-label]="t('settings.title')">
-          <span aria-hidden="true">⚙️</span>
-        </button>
-      </span>
+      <span class="logo" aria-hidden="true">Depo Dolu</span>
     </header>
 
     @if (prices.offline()) {
@@ -30,195 +25,196 @@
     <p class="banner error" role="alert">{{ err }} <button type="button" (click)="prices.loadLatest()">{{ t('home.retry') }}</button></p>
     }
 
-    <div class="tabs" role="tablist" [attr.aria-label]="t('fuel.label')">
-      @for (f of fuels; track f.key) {
-      <button type="button" role="tab" [attr.aria-selected]="settings().fuel === f.key"
-        [class.on]="settings().fuel === f.key" (click)="chooseFuel(f.key)">{{ f.label }}</button>
-      }
-    </div>
-
-    <section class="price-card" aria-live="polite">
-      <p class="price-label">{{ t('home.priceLabel', { fuel: fuelLabel(settings().fuel) }) }}</p>
-      @if (digits(); as d) {
-      <p class="price" [attr.aria-label]="t('home.priceAria', { price: tl(price()!) })">
-        {{ d[0] }}<span class="dec">{{ decimalSeparator() }}{{ d[1] }}</span><span class="cur">₺</span>
-      </p>
-      } @else {
-      <p class="price muted">--{{ decimalSeparator() }}--</p>
-      }
-
-      @if (lastMove(); as m) {
-      <p class="pill" [class.up]="m.up" [class.down]="!m.up">
-        {{ m.up ? '▲' : '▼' }} {{ tl(m.delta) }} ₺ {{ t(m.up ? 'home.up' : 'home.down') }}, {{ ago(m.at) }}
-      </p>
-      } @else if (city()) {
-      <p class="pill">{{ t('home.tracking') }}</p>
-      }
-    </section>
-
-    <dd-announcement />
-
-    <dd-favorites />
-
-    <a class="outline-link" [href]="stationsUrl" target="_blank" rel="noopener">{{ t('home.stations') }}</a>
-
-    @if (country(); as c) {
-    <section class="card compare">
-      <p class="compare-main">
-        @if (c.diff <= -0.005) { <span class="good">{{ t('home.cheaper', { amount: tl(-c.diff) }) }}</span>
-          } @else if (c.diff >= 0.005) {
-          <span class="bad">{{ t('home.pricier', { amount: tl(c.diff) }) }}</span>
+    @if (view() === 'tools') {
+      <h1>{{ t('nav.tools') }}</h1>
+      <section class="card">
+        <h2>{{ t('home.tankTitle') }}</h2>
+        <div class="tank">
+          <div class="sizes" role="radiogroup" [attr.aria-label]="t('home.tankAria')">
+            @for (l of tanks; track l) {
+            <button type="button" role="radio" [attr.aria-checked]="settings().liters === l"
+              [class.on]="settings().liters === l" (click)="setLiters(l)">{{ l }} L</button>
+            }
+          </div>
+          @if (tank(); as total) {
+          <p class="total">{{ tlWhole(total) }} <small>₺</small></p>
           } @else {
-          {{ t('home.same') }}
+          <p class="hint">{{ t('home.needPrice') }}</p>
           }
-      </p>
-      <div class="compare-row">
-        <div>
-          <small>{{ t('home.cheapest') }}</small>
-          <strong>{{ c.cheapest.name }}</strong>
-          <span>{{ tl(c.cheapest.price) }} ₺</span>
         </div>
-        <div>
-          <small>{{ t('home.average') }}</small>
-          <strong>{{ t('home.regions', { n: c.total }) }}</strong>
-          <span>{{ tl(c.avg) }} ₺</span>
-        </div>
-        <div>
-          <small>{{ t('home.priciest') }}</small>
-          <strong>{{ c.priciest.name }}</strong>
-          <span>{{ tl(c.priciest.price) }} ₺</span>
-        </div>
-      </div>
-    </section>
-    }
+      </section>
 
-    <section class="card notify" [class.on]="settings().notify">
-      <div class="bell" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z" />
-          <path d="M10 20.5a2 2 0 0 0 4 0" />
-        </svg>
-      </div>
-      @if (push.supported) {
-      <div class="notify-text">
-        <strong>{{ settings().notify ? t('home.notifyOn') : t('home.notifyAsk') }}</strong>
-        <span>
-          @if (settings().notify) {
-          {{ t('home.notifyOnText', { city: city()?.name ?? '', fuel: fuelLower(settings().fuel) }) }}
-          } @else {
-          {{ t('home.notifyOffText') }}
-          }
-        </span>
-      </div>
-      <button type="button" class="notify-btn" [disabled]="busy()" (click)="toggleNotify()">
-        {{ settings().notify ? t('home.turnOff') : t('home.turnOn') }}
-      </button>
-      } @else {
-      <div class="notify-text">
-        <strong>{{ t('home.getNotified') }}</strong>
-        <span>
-          @if (hasBot) {
-          {{ t('home.botText', { city: city()?.name ?? '', fuel: fuelLower(settings().fuel) }) }}
-          } @else if (telegramUrl) {
-          {{ t('home.channelText') }}
-          } @else {
-          {{ t('home.soonText') }}
-          }
-        </span>
-      </div>
-      @if (hasBot || telegramUrl) {
-      <a class="notify-btn" [href]="telegramLink()" target="_blank" rel="noopener">Telegram</a>
-      }
-      }
-    </section>
-    @if (pushMessage(); as msg) {
-    <p class="hint" role="status">{{ t(msg) }}</p>
-    }
+      <dd-fuel-log />
 
-    <dd-alarm />
+      <dd-reminders />
 
-    <section class="card">
-      <h2>{{ t('home.tankTitle') }}</h2>
-      <div class="tank">
-        <div class="sizes" role="radiogroup" [attr.aria-label]="t('home.tankAria')">
-          @for (l of tanks; track l) {
-          <button type="button" role="radio" [attr.aria-checked]="settings().liters === l"
-            [class.on]="settings().liters === l" (click)="setLiters(l)">{{ l }} L</button>
-          }
-        </div>
-        @if (tank(); as total) {
-        <p class="total">{{ tlWhole(total) }} <small>₺</small></p>
+      <dd-trip />
+
+      <dd-budget />
+    } @else {
+      <div class="tabs" role="tablist" [attr.aria-label]="t('fuel.label')">
+        @for (f of fuels; track f.key) {
+        <button type="button" role="tab" [attr.aria-selected]="settings().fuel === f.key"
+          [class.on]="settings().fuel === f.key" (click)="chooseFuel(f.key)">{{ f.label }}</button>
+        }
+      </div>
+
+      <section class="price-card" aria-live="polite">
+        <p class="price-label">{{ t('home.priceLabel', { fuel: fuelLabel(settings().fuel) }) }}</p>
+        @if (digits(); as d) {
+        <p class="price" [attr.aria-label]="t('home.priceAria', { price: tl(price()!) })">
+          {{ d[0] }}<span class="dec">{{ decimalSeparator() }}{{ d[1] }}</span><span class="cur">₺</span>
+        </p>
         } @else {
-        <p class="hint">{{ t('home.needPrice') }}</p>
+        <p class="price muted">--{{ decimalSeparator() }}--</p>
         }
-      </div>
-    </section>
 
-    <dd-fuel-log />
-
-    <dd-trip />
-
-    <dd-budget />
-
-    <section class="card">
-      <h2>{{ t('home.history') }}</h2>
-      @if (ranges().length) {
-      <div class="sizes ranges" role="radiogroup" [attr.aria-label]="t('home.rangeAria')">
-        @for (r of ranges(); track r.key) {
-        <button type="button" role="radio" [attr.aria-checked]="range() === r.key" [class.on]="range() === r.key"
-          (click)="range.set(r.key)">{{ t('range.' + r.key) }}</button>
+        @if (lastMove(); as m) {
+        <p class="pill" [class.up]="m.up" [class.down]="!m.up">
+          {{ m.up ? '▲' : '▼' }} {{ tl(m.delta) }} ₺ {{ t(m.up ? 'home.up' : 'home.down') }}, {{ ago(m.at) }}
+        </p>
+        } @else if (city()) {
+        <p class="pill">{{ t('home.tracking') }}</p>
         }
-      </div>
-      }
-      <dd-price-chart [points]="visibleSeries()" />
-      @if (rangeChange(); as rc) {
-      <p class="range-change">
-        {{ t('home.inRange') }}
-        <span [class.up]="rc.delta > 0" [class.down]="rc.delta < 0">
-          {{ rc.delta > 0 ? '+' : rc.delta < 0 ? '−' : '' }}{{ tl(rc.delta < 0 ? -rc.delta : rc.delta) }} ₺
-          ({{ rc.delta > 0 ? '+' : rc.delta < 0 ? '−' : '' }}{{ pct(rc.percent < 0 ? -rc.percent : rc.percent) }})
-        </span>
-      </p>
-      }
-    </section>
+      </section>
 
-    @if (cityFeed().length) {
-    <section class="card">
-      <h2>{{ t('home.feed', { city: city()?.name ?? '' }) }}</h2>
-      <ul class="feed">
-        @for (c of cityFeed(); track c.at + c.fuel) {
-        <li>
-          <span class="feed-fuel">{{ fuelLabel(c.fuel) }}</span>
-          <span class="feed-delta" [class.up]="c.new > c.old" [class.down]="c.new < c.old">
-            {{ c.new > c.old ? '+' : '−' }}{{ tl(c.new > c.old ? c.new - c.old : c.old - c.new) }} ₺
+      <dd-announcement />
+
+      <dd-favorites />
+
+      <a class="outline-link" [href]="stationsUrl" target="_blank" rel="noopener">{{ t('home.stations') }}</a>
+
+      @if (country(); as c) {
+      <section class="card compare">
+        <p class="compare-main">
+          @if (c.diff <= -0.005) { <span class="good">{{ t('home.cheaper', { amount: tl(-c.diff) }) }}</span>
+            } @else if (c.diff >= 0.005) {
+            <span class="bad">{{ t('home.pricier', { amount: tl(c.diff) }) }}</span>
+            } @else {
+            {{ t('home.same') }}
+            }
+        </p>
+        <div class="compare-row">
+          <div>
+            <small>{{ t('home.cheapest') }}</small>
+            <strong>{{ c.cheapest.name }}</strong>
+            <span>{{ tl(c.cheapest.price) }} ₺</span>
+          </div>
+          <div>
+            <small>{{ t('home.average') }}</small>
+            <strong>{{ t('home.regions', { n: c.total }) }}</strong>
+            <span>{{ tl(c.avg) }} ₺</span>
+          </div>
+          <div>
+            <small>{{ t('home.priciest') }}</small>
+            <strong>{{ c.priciest.name }}</strong>
+            <span>{{ tl(c.priciest.price) }} ₺</span>
+          </div>
+        </div>
+      </section>
+      }
+
+      <section class="card notify" [class.on]="settings().notify">
+        <div class="bell" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z" />
+            <path d="M10 20.5a2 2 0 0 0 4 0" />
+          </svg>
+        </div>
+        @if (push.supported) {
+        <div class="notify-text">
+          <strong>{{ settings().notify ? t('home.notifyOn') : t('home.notifyAsk') }}</strong>
+          <span>
+            @if (settings().notify) {
+            {{ t('home.notifyOnText', { city: city()?.name ?? '', fuel: fuelLower(settings().fuel) }) }}
+            } @else {
+            {{ t('home.notifyOffText') }}
+            }
           </span>
-          <span class="feed-when">{{ ago(c.at) }}</span>
-        </li>
+        </div>
+        <button type="button" class="notify-btn" [disabled]="busy()" (click)="toggleNotify()">
+          {{ settings().notify ? t('home.turnOff') : t('home.turnOn') }}
+        </button>
+        } @else {
+        <div class="notify-text">
+          <strong>{{ t('home.getNotified') }}</strong>
+          <span>
+            @if (hasBot) {
+            {{ t('home.botText', { city: city()?.name ?? '', fuel: fuelLower(settings().fuel) }) }}
+            } @else if (telegramUrl) {
+            {{ t('home.channelText') }}
+            } @else {
+            {{ t('home.soonText') }}
+            }
+          </span>
+        </div>
+        @if (hasBot || telegramUrl) {
+        <a class="notify-btn" [href]="telegramLink()" target="_blank" rel="noopener">Telegram</a>
         }
-      </ul>
-    </section>
-    }
-
-    <button class="share-btn" type="button" [disabled]="price() == null" (click)="sharePrice()">{{ t('home.share') }}</button>
-    <button class="copy-btn" type="button" [disabled]="price() == null" (click)="sharePrice(true)">{{ t('home.copy') }}</button>
-    @if (shareMessage(); as message) { <p class="share-status" role="status">{{ t(message) }}</p> }
-
-    <button class="settings-btn" type="button" (click)="openSettings.emit()">
-      <span aria-hidden="true">⚙️</span> {{ t('settings.title') }}
-    </button>
-
-    <dd-install-card />
-
-    <footer>
-      {{ t('home.footer') }} {{ t('home.disclaimer') }}
-      @if (prices.latest(); as latest) {
-      <span class="data-date">{{ t('home.dataDate', { ago: ago(latest.updatedAt) }) }}</span>
+        }
+      </section>
+      @if (pushMessage(); as msg) {
+      <p class="hint" role="status">{{ t(msg) }}</p>
       }
-      <a [href]="allPricesUrl" target="_blank" rel="noopener">{{ t('home.linkTable') }}</a>
-      <a [href]="mapUrl" target="_blank" rel="noopener">{{ t('home.linkMap') }}</a>
-      <a [href]="sourceUrl()" target="_blank" rel="noopener">{{ t('home.linkSource') }}</a>
-      <a [href]="privacyUrl" target="_blank" rel="noopener">{{ t('home.linkPrivacy') }}</a>
-      <a [href]="repoUrl" target="_blank" rel="noopener">{{ t('home.linkRepo') }}</a>
-    </footer>
+
+      <dd-alarm />
+
+      <section class="card">
+        <h2>{{ t('home.history') }}</h2>
+        @if (ranges().length) {
+        <div class="sizes ranges" role="radiogroup" [attr.aria-label]="t('home.rangeAria')">
+          @for (r of ranges(); track r.key) {
+          <button type="button" role="radio" [attr.aria-checked]="range() === r.key" [class.on]="range() === r.key"
+            (click)="range.set(r.key)">{{ t('range.' + r.key) }}</button>
+          }
+        </div>
+        }
+        <dd-price-chart [points]="visibleSeries()" />
+        @if (rangeChange(); as rc) {
+        <p class="range-change">
+          {{ t('home.inRange') }}
+          <span [class.up]="rc.delta > 0" [class.down]="rc.delta < 0">
+            {{ rc.delta > 0 ? '+' : rc.delta < 0 ? '−' : '' }}{{ tl(rc.delta < 0 ? -rc.delta : rc.delta) }} ₺
+            ({{ rc.delta > 0 ? '+' : rc.delta < 0 ? '−' : '' }}{{ pct(rc.percent < 0 ? -rc.percent : rc.percent) }})
+          </span>
+        </p>
+        }
+      </section>
+
+      @if (cityFeed().length) {
+      <section class="card">
+        <h2>{{ t('home.feed', { city: city()?.name ?? '' }) }}</h2>
+        <ul class="feed">
+          @for (c of cityFeed(); track c.at + c.fuel) {
+          <li>
+            <span class="feed-fuel">{{ fuelLabel(c.fuel) }}</span>
+            <span class="feed-delta" [class.up]="c.new > c.old" [class.down]="c.new < c.old">
+              {{ c.new > c.old ? '+' : '−' }}{{ tl(c.new > c.old ? c.new - c.old : c.old - c.new) }} ₺
+            </span>
+            <span class="feed-when">{{ ago(c.at) }}</span>
+          </li>
+          }
+        </ul>
+      </section>
+      }
+
+      <button class="share-btn" type="button" [disabled]="price() == null" (click)="sharePrice()">{{ t('home.share') }}</button>
+      <button class="copy-btn" type="button" [disabled]="price() == null" (click)="sharePrice(true)">{{ t('home.copy') }}</button>
+      @if (shareMessage(); as message) { <p class="share-status" role="status">{{ t(message) }}</p> }
+
+      <dd-install-card />
+
+      <footer>
+        {{ t('home.footer') }} {{ t('home.disclaimer') }}
+        @if (prices.latest(); as latest) {
+        <span class="data-date">{{ t('home.dataDate', { ago: ago(latest.updatedAt) }) }}</span>
+        }
+        <a [href]="allPricesUrl" target="_blank" rel="noopener">{{ t('home.linkTable') }}</a>
+        <a [href]="mapUrl" target="_blank" rel="noopener">{{ t('home.linkMap') }}</a>
+        <a [href]="sourceUrl()" target="_blank" rel="noopener">{{ t('home.linkSource') }}</a>
+        <a [href]="privacyUrl" target="_blank" rel="noopener">{{ t('home.linkPrivacy') }}</a>
+        <a [href]="repoUrl" target="_blank" rel="noopener">{{ t('home.linkRepo') }}</a>
+      </footer>
+    }
   </main>
 </ion-content>

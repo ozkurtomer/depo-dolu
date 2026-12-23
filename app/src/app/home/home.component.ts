@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { IonContent, IonRefresher, IonRefresherContent } from '@ionic/angular/standalone';
 import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
@@ -21,13 +21,14 @@ import { FuelLogComponent } from './fuel-log.component';
 import { AlarmComponent } from './alarm.component';
 import { FavoritesComponent } from './favorites.component';
 import { stationsUrl } from '../location';
+import { RemindersComponent } from './reminders.component';
 
 const TANK_SIZES = [30, 40, 50, 60, 70];
 
 @Component({
   selector: 'dd-home',
   imports: [IonContent, IonRefresher, IonRefresherContent, PriceChartComponent, TripComponent, BudgetComponent,
-    AnnouncementComponent, InstallCardComponent, FuelLogComponent, AlarmComponent, FavoritesComponent],
+    AnnouncementComponent, InstallCardComponent, FuelLogComponent, AlarmComponent, FavoritesComponent, RemindersComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   host: { class: 'ion-page' },
@@ -39,7 +40,8 @@ export class HomeComponent {
   private lang = inject(LangService);
 
   readonly pickCity = output<void>();
-  readonly openSettings = output<void>();
+  /** Aynı bileşen iki sekmeyi çizer: fiyat ekranı ya da araçlar. */
+  readonly view = input<'price' | 'tools'>('price');
 
   readonly fuels = FUELS;
   readonly tanks = TANK_SIZES;

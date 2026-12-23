@@ -9,15 +9,6 @@ ion-content { --background: var(--dd-bg); }
   gap: 0.75rem;
 }
 
-.back {
-  appearance: none;
-  border: 0;
-  background: none;
-  padding: 0.5rem 0;
-  font: 600 1rem var(--dd-body);
-  color: var(--dd-brand-text);
-}
-
 h1 { margin: 0.25rem 0 0; font: 700 1.875rem/1.15 var(--dd-body); }
 
 .intro { margin: 0.375rem 0 0; color: var(--dd-soft); }

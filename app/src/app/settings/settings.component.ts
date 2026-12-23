@@ -22,7 +22,7 @@ export class SettingsComponent {
   readonly push = inject(PushService);
   readonly lang = inject(LangService);
 
-  /** İlk kurulumda geri yerine alttaki onay düğmesi gösterilir. */
+  /** İlk kurulumda alttaki onay düğmesi gösterilir; sekme olarak açılınca gerek yoktur. */
   readonly first = input(false);
   readonly done = output<void>();
   readonly pickCity = output<void>();

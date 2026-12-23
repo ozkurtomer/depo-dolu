@@ -1,7 +1,6 @@
 <ion-content>
   <main class="page">
     <header>
-      @if (!first()) { <button type="button" class="back" (click)="done.emit()">{{ t('setup.back') }}</button> }
       <h1>{{ t('settings.title') }}</h1>
       @if (first()) { <p class="intro">{{ t('settings.intro') }}</p> }
     </header>

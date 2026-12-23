@@ -10,12 +10,14 @@ const Native = registerPlugin<DepoDoluWidgetPlugin>('DepoDoluWidget');
 
 @Injectable({ providedIn: 'root' })
 export class WidgetService {
+  /** Arka planda fiyat alarmı yalnızca Android'de var; ana ekran kutusu ikisinde de. */
   readonly supported = Capacitor.getPlatform() === 'android';
+  private readonly hasWidget = Capacitor.isNativePlatform();
   private timer: ReturnType<typeof setTimeout> | null = null;
 
   /** Ayarlar art arda değişebilir (il + yakıt); son değişiklikten kısa süre sonra bir kez yenile. */
   refresh(): void {
-    if (!this.supported) return;
+    if (!this.hasWidget) return;
     if (this.timer) clearTimeout(this.timer);
     this.timer = setTimeout(() => {
       this.timer = null;
