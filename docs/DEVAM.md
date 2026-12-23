@@ -24,7 +24,7 @@ npm run ios        # derler, iOS projesine kopyalar ve Xcode'u açar
 
 ## Sırayla yapılacaklar
 1. Google Play ve Apple Developer hesapları.
-2. Firebase'de Android ve iOS uygulaması ekle (`com.omerozkurt.depodolu`), iki yapılandırma dosyasını indir, APNs anahtarını yükle.
+2. Firebase'de Android ve iOS uygulaması ekle (`com.depodolu.app`), iki yapılandırma dosyasını indir, APNs anahtarını yükle.
 3. Android sırları: `bash store/android-sirlar.sh ~/Downloads/google-services.json`
 4. iPhone'da dene ([IOS.md](IOS.md)), sonra App Store'a gönder.
 5. Actions → **Android yayın paketi** → Play Console'a yükle.

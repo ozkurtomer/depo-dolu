@@ -8,7 +8,7 @@ app/
 ├── android/              Android Studio projesi (Capacitor 8, hedef API 36)
 ├── assets/               Simge ve açılış ekranı kaynakları (1024 / 2732 px)
 ├── tools/generate_native_assets.py   Simge + bildirim simgesi üretici
-└── capacitor.config.ts   Uygulama kimliği: com.omerozkurt.depodolu
+└── capacitor.config.ts   Uygulama kimliği: com.depodolu.app
 ```
 
 ## Gerekenler
@@ -37,7 +37,7 @@ Toplayıcı (GitHub Actions) fiyat değişince `bursa_motorin` gibi bir konuya m
 
 1. [Firebase Console](https://console.firebase.google.com/) → Depo Dolu projesi (toplayıcının `FIREBASE_SERVICE_ACCOUNT` sırrı hangi projedense o).
 2. Proje özetinde **Add app** (Uygulama ekle) → **Android** simgesi.
-3. **Android package name:** `com.omerozkurt.depodolu` (birebir aynı olmalı). Takma ad: Depo Dolu. SHA-1 boş kalabilir.
+3. **Android package name:** `com.depodolu.app` (birebir aynı olmalı). Takma ad: Depo Dolu. SHA-1 boş kalabilir.
 4. **Register app** → `google-services.json` dosyasını indir.
 5. Dosyayı şuraya koy: `app/android/app/google-services.json`
 6. Android Studio'da **File → Sync Project with Gradle Files**, sonra tekrar **Run ▶**.
@@ -85,6 +85,6 @@ Simgeyi değiştirmek için `tools/generate_native_assets.py` içindeki çizimi 
 |---|---|
 | Android Studio "SDK location not found" | Android Studio'yu bir kez normal açıp SDK kurulumunu tamamla, sonra projeyi yeniden aç. |
 | Gradle "Unsupported class file major version" | **Settings → Build Tools → Gradle → Gradle JDK**: Android Studio'nun kendi JDK'sını (jbr-21) seç. |
-| Bildirim düğmesi hata veriyor | `google-services.json` yok ya da paket adı `com.omerozkurt.depodolu` değil. |
+| Bildirim düğmesi hata veriyor | `google-services.json` yok ya da paket adı `com.depodolu.app` değil. |
 | Bildirim gelmiyor | Uygulama açıkken Android bildirimi göstermez; uygulamayı arka plana al. Telefon ayarlarında Depo Dolu bildirimleri açık mı kontrol et. |
 | Web değişikliği telefonda görünmüyor | `npm run cap:sync` çalıştır, sonra tekrar **Run ▶**. |

@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-private let appGroup = "group.com.omerozkurt.depodolu"
+private let appGroup = "group.com.depodolu.app"
 private let dataURL = "https://raw.githubusercontent.com/ozkurtomer/depo-dolu/main/data/latest.json"
 
 struct PriceEntry: TimelineEntry {

@@ -3,7 +3,7 @@
 ## Önceden (çarşamba–cuma)
 - [ ] Google Play Console hesabı (25 $) ve kimlik doğrulaması
 - [ ] Apple Developer üyeliği (99 $/yıl). Onay 1–2 gün sürebilir.
-- [ ] Firebase: Android ve iOS uygulaması ekle (`com.omerozkurt.depodolu`), iki yapılandırma dosyasını indir
+- [ ] Firebase: Android ve iOS uygulaması ekle (`com.depodolu.app`), iki yapılandırma dosyasını indir
 - [ ] iOS bildirimi için APNs anahtarını Firebase'e yükle ([docs/IOS.md](../docs/IOS.md))
 - [ ] Android sırları: `bash store/android-sirlar.sh google-services.json`
 - [ ] iOS sırları (aşağıda)
@@ -16,12 +16,12 @@
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | App Store Connect → Users and Access → Integrations → yeni API anahtarı (Admin); `.p8` dosyasının tüm içeriği |
 | `GOOGLE_SERVICE_INFO_PLIST` | Firebase'den indirdiğin dosyanın tüm içeriği |
 
-Önce App Store Connect'te uygulamayı oluştur (bundle ID `com.omerozkurt.depodolu`), sonra
+Önce App Store Connect'te uygulamayı oluştur (bundle ID `com.depodolu.app`), sonra
 Actions → **iOS yayın paketi**. Bu iş akışı gerçek anahtarlarla henüz denenmedi; ilk çalıştırmayı hafta sonundan önce yap.
 
 iPhone ana ekran kutusu için App Group gerekir. İlk yükleme imzalama hatası verirse developer.apple.com →
-Identifiers → App Groups altında `group.com.omerozkurt.depodolu` oluştur, `com.omerozkurt.depodolu` ve
-`com.omerozkurt.depodolu.widget` kimliklerine bağla, iş akışını yeniden çalıştır.
+Identifiers → App Groups altında `group.com.depodolu.app` oluştur, `com.depodolu.app` ve
+`com.depodolu.app.widget` kimliklerine bağla, iş akışını yeniden çalıştır.
 
 ## Google Play
 - [ ] Actions → **Android yayın paketi** → AAB'yi indir
