@@ -1,4 +1,4 @@
-package com.omerozkurt.depodolu;
+package com.depodolu.app;
 
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;

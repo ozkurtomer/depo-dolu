@@ -21,7 +21,7 @@ public class DepoDoluWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func refresh(_ call: CAPPluginCall) {
         // Capacitor Preferences kaydı; anahtar web tarafındaki settings.service.ts ile aynı.
         let settings = UserDefaults.standard.string(forKey: "CapacitorStorage.depodolu.settings.v1")
-        UserDefaults(suiteName: "group.com.omerozkurt.depodolu")?.set(settings, forKey: "settings")
+        UserDefaults(suiteName: "group.com.depodolu.app")?.set(settings, forKey: "settings")
         WidgetCenter.shared.reloadAllTimelines()
         call.resolve()
     }

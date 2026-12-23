@@ -1,4 +1,4 @@
-package com.omerozkurt.depodolu;
+package com.depodolu.app;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;

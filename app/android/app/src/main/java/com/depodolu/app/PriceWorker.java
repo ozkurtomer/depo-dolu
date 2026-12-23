@@ -1,4 +1,4 @@
-package com.omerozkurt.depodolu;
+package com.depodolu.app;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;

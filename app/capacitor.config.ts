@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.omerozkurt.depodolu',
+  appId: 'com.depodolu.app',
   appName: 'Depo Dolu',
   webDir: 'dist/browser',
   // Firebase iOS SDK ile paket adı çakışmasını önler (@capacitor-firebase/messaging kurulum notu).
