@@ -19,6 +19,10 @@
 Önce App Store Connect'te uygulamayı oluştur (bundle ID `com.omerozkurt.depodolu`), sonra
 Actions → **iOS yayın paketi**. Bu iş akışı gerçek anahtarlarla henüz denenmedi; ilk çalıştırmayı hafta sonundan önce yap.
 
+iPhone ana ekran kutusu için App Group gerekir. İlk yükleme imzalama hatası verirse developer.apple.com →
+Identifiers → App Groups altında `group.com.omerozkurt.depodolu` oluştur, `com.omerozkurt.depodolu` ve
+`com.omerozkurt.depodolu.widget` kimliklerine bağla, iş akışını yeniden çalıştır.
+
 ## Google Play
 - [ ] Actions → **Android yayın paketi** → AAB'yi indir
 - [ ] Mağaza girişi: [listing.md](listing.md), `screenshots/play/`, `icon-512.png`, `feature-graphic.png`
