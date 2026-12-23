@@ -1,5 +1,7 @@
 # Mağaza yayını
 
+Sırayla yapılacaklar ve form cevapları: [KONTROL_LISTESI.md](KONTROL_LISTESI.md).
+
 ## Android (Google Play)
 
 1. **İmza anahtarı** (bir kez, kendi bilgisayarında). Dosyayı ve şifreyi yedekle, repoya koyma:
@@ -18,6 +20,5 @@
 
 ## iOS (App Store)
 
-Mac ve Apple Developer hesabıyla [docs/IOS.md](../docs/IOS.md) adımları. Görseller: `screenshots/ios/` (6,9 inç).
-App Privacy formu: veri toplanmıyor / izleme yok (bildirim için Firebase kimliği kullanılır; formdaki güncel
-soruları Firebase'in yönergesine göre yanıtla).
+Mac gerekmez: Actions → **iOS yayın paketi**. Gerekli sırlar ve form cevapları
+[KONTROL_LISTESI.md](KONTROL_LISTESI.md) içinde. Görseller: `screenshots/ios/` (6,9 inç).

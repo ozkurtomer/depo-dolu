@@ -7,7 +7,7 @@
 - [ ] iOS bildirimi için APNs anahtarını Firebase'e yükle ([docs/IOS.md](../docs/IOS.md))
 - [ ] Android sırları: `bash store/android-sirlar.sh google-services.json`
 - [ ] iOS sırları (aşağıda)
-- [ ] CI'daki test APK'sını telefona kur ve dene: il seçimi, konum, bildirim, ayarlar, koyu tema, geri tuşu, paylaşım
+- [ ] CI'daki test APK'sını telefona kur ve dene: il seçimi, konum, bildirim, dört sekme, bakım hatırlatıcısı, ana ekran kutusu, koyu tema, geri tuşu, paylaşım
 
 ## iOS sırları (GitHub → Settings → Secrets and variables → Actions)
 | Sır | Nereden |
@@ -45,7 +45,8 @@ Identifiers → App Groups altında `group.com.omerozkurt.depodolu` oluştur, `c
 - [ ] TestFlight'ta telefonda dene, sonra **Submit for Review**
 
 ## Sürüm notu
-İlk sürüm: 81 ilde benzin, motorin ve LPG fiyatları, fiyat bildirimi, depo ve yolculuk hesabı.
+İlk sürüm: 81 ilde benzin, motorin ve LPG fiyatları, fiyat bildirimi, il sıralaması, ana ekran kutusu,
+bakım hatırlatıcısı, depo ve yolculuk hesabı.
 
 ## Test kullanıcısı daveti (kopyala-gönder)
 > Depo Dolu diye bir akaryakıt fiyatı uygulaması yaptım. Google Play yayını için 14 gün test edecek kişilere

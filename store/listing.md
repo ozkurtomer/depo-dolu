@@ -18,8 +18,11 @@
 
 • 81 ilde benzin, motorin ve LPG fiyatı
 • Fiyat değişince bildirim
+• En ucuzdan en pahalıya il sıralaması
+• Ana ekran kutusu
 • Depoyu doldurmanın ve yolculuğun maliyeti
 • Aylık yakıt bütçesi ve yakıt defteri
+• Muayene, sigorta, kasko ve yağ değişimi hatırlatıcısı
 • Favori iller, fiyat geçmişi, koyu tema
 • Hesap yok, reklam yok
 
@@ -33,7 +36,8 @@ Kaynak: https://www.epdk.gov.tr
 
 **Description**
 Pick your province and fuel and see the price per litre at a glance: gasoline, diesel and LPG, change alerts,
-tank and trip cost, monthly budget, fuel log, favourites and dark theme. No account, no ads.
+province ranking, home screen widget, tank and trip cost, monthly budget, fuel log, maintenance reminders,
+favourites and dark theme. No account, no ads.
 
 Prices are Petrol Ofisi's province prices as reported to EPDK, checked twice a day; station prices may differ.
 Depo Dolu is independent and does not represent EPDK, Petrol Ofisi or any government body. Source: https://www.epdk.gov.tr
