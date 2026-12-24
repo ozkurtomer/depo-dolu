@@ -77,26 +77,26 @@ This table is maintained by the collector. Its date is the last stored update, n
 <!-- FIYATLAR:BASLA -->
 | Province | Gasoline | Diesel | LPG |
 |:---|---:|---:|---:|
-| **İstanbul (Avrupa)** | 75.00 | 🔺 89.20 | 46.50 |
-| **İstanbul (Anadolu)** | 74.80 | 🔺 89.00 | 45.90 |
-| **Ankara** | 76.00 | 🔺 90.30 | 46.59 |
-| **İzmir** | 🔺 76.30 | 🔺 90.50 | 46.50 |
-| **Bursa** | 76.10 | 🔺 90.20 | 45.90 |
-| **Antalya** | 77.20 | 🔺 91.60 | 46.70 |
-| **Adana** | 76.80 | 🔺 91.10 | 46.91 |
-| **Konya** | 77.00 | 🔺 91.40 | 46.59 |
-| **Gaziantep** | 76.90 | 🔺 91.20 | 46.71 |
-| **Kocaeli** | 75.40 | 🔺 89.50 | 45.70 |
+| **İstanbul (Avrupa)** | 🔺 77.40 | 89.20 | 46.50 |
+| **İstanbul (Anadolu)** | 🔺 77.20 | 🔺 89.10 | 45.90 |
+| **Ankara** | 🔺 78.40 | 90.30 | 46.59 |
+| **İzmir** | 🔺 78.70 | 🔺 90.60 | 46.50 |
+| **Bursa** | 🔺 78.50 | 90.20 | 45.90 |
+| **Antalya** | 🔺 79.60 | 91.60 | 46.70 |
+| **Adana** | 🔺 79.20 | 91.10 | 46.91 |
+| **Konya** | 🔺 79.40 | 91.40 | 46.59 |
+| **Gaziantep** | 🔺 79.30 | 91.20 | 46.71 |
+| **Kocaeli** | 🔺 77.80 | 89.50 | 45.70 |
 
-<sub>Price per liter in Turkish lira (₺), VAT included. 🔺 increase / 🔻 decrease in the last 36 hours. Last update: Dec 22, 2026, 01:48 (Turkey time). [All 81 provinces](data/latest.json)</sub>
+<sub>Price per liter in Turkish lira (₺), VAT included. 🔺 increase / 🔻 decrease in the last 36 hours. Last update: Dec 24, 2026, 04:34 (Turkey time). [All 81 provinces](data/latest.json)</sub>
 
 **Latest price changes**
 
-- 🔺 Dec 22, 2026, 01:48: **İstanbul (Avrupa)** diesel 86.00 → 89.20 ₺ (+3.20)
-- 🔺 Dec 22, 2026, 01:48: **İstanbul (Anadolu)** diesel 85.80 → 89.00 ₺ (+3.20)
-- 🔺 Dec 22, 2026, 01:48: **Ankara** diesel 87.10 → 90.30 ₺ (+3.20)
-- 🔺 Dec 22, 2026, 01:48: **İzmir** gasoline 76.20 → 76.30 ₺ (+0.10)
-- 🔺 Dec 22, 2026, 01:48: **İzmir** diesel 87.30 → 90.50 ₺ (+3.20)
+- 🔺 Dec 24, 2026, 04:34: **Adana** gasoline 76.80 → 79.20 ₺ (+2.40)
+- 🔺 Dec 24, 2026, 04:34: **Adıyaman** gasoline 77.20 → 79.60 ₺ (+2.40)
+- 🔺 Dec 24, 2026, 04:34: **Afyonkarahisar** gasoline 77.10 → 79.50 ₺ (+2.40)
+- 🔺 Dec 24, 2026, 04:34: **Ağrı** gasoline 77.60 → 80.00 ₺ (+2.40)
+- 🔺 Dec 24, 2026, 04:34: **Amasya** gasoline 76.60 → 79.00 ₺ (+2.40)
 <!-- FIYATLAR:BITIR -->
 
 ## Build with the data
