@@ -28,3 +28,19 @@ Depoyu doldurmak kaça patlar? 🧮
 Dolum ve yol maliyetini hesapla; muayene, trafik sigortası ve kasko günü gelmeden hatırlatma al.
 
 #araba #araçbakımı #muayene #kasko #trafiksigortası
+
+## 6-tum-ozellikler.png (tüm özellikler; profile sabitle)
+Depo Dolu'da neler var? 👇⛽
+⛽ 81 ilde benzin, motorin, LPG fiyatı
+🔔 Zam bildirimi
+🏆 En ucuzdan en pahalıya il sıralaması
+📈 Fiyat geçmişi
+📱 Ana ekran kutusu
+🧮 Depo ve yol maliyeti hesabı
+📒 Yakıt defteri ve 💰 aylık bütçe
+🔧 Muayene, sigorta, kasko ve yağ değişimi hatırlatıcısı
+📍 Yakındaki istasyonlar
+⭐ Favori iller, 🌙 koyu tema
+Ücretsiz, reklamsız, hesap yok. Kaydet, lazım olur 📌
+
+#depodolu #akaryakıt #benzin #motorin #lpg #araba #şoför #mobiluygulama
