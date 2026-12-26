@@ -116,6 +116,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Web kodunu derle ve iOS projesine kopyala
         run: npm run build && npx cap sync ios
+      # Gerçek dosya depoda yok; derleme için boş bir plist yeterli.
+      - name: Boş Firebase dosyası
+        run: |
+          echo '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict/></plist>' > ios/App/App/GoogleService-Info.plist
       - name: İmzasız derle
         run: >
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug
