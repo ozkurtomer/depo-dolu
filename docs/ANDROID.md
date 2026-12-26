@@ -66,7 +66,14 @@ Bu APK'da bildirimlerin çalışması için `google-services.json` içeriğini G
 5. Yeni kişisel geliştirici hesaplarında üretime çıkmadan önce **en az 12 test kullanıcısının 14 gün kesintisiz** kapalı testte kalması gerekiyor. Arkadaş ve aileni test listesine ekle, Telegram kanalından da gönüllü toplayabilirsin.
 6. Mağaza sayfası için uygulama simgesi `app/assets/icon-only.png` (512 px'e küçült), açıklamalar için `extension/STORE.md` içindeki metinler uyarlanabilir. Gizlilik politikası adresi: `https://github.com/ozkurtomer/depo-dolu/blob/main/docs/PRIVACY.md`. Play Console'daki **Veri güvenliği** formunda: veri toplanmıyor; Firebase bildirim kimliği yalnızca bildirim için ve Google tarafından işleniyor.
 
-Her yeni sürümde `app/android/app/build.gradle` içindeki `versionCode` değerini 1 artır, `versionName`'i güncelle.
+### Sürümleme
+
+`ANA.ALT.YAMA+DERLEME` (örnek `1.0.1+4`); Android ve iOS aynı numarayı kullanır.
+
+- **ANA:** büyük değişiklik. **ALT:** yeni özellik. **YAMA:** hata düzeltme.
+- **DERLEME:** mağazaya her yüklemede 1 artar, asla sıfırlanmaz (Google Play şartı).
+
+Yeni sürümde güncellenecek yerler: `app/android/app/build.gradle` (`versionName`, `versionCode`), `app/ios/App/App.xcodeproj` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`, uygulama ve widget), `app/package.json`.
 
 ## Günlük geliştirme
 
