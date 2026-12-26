@@ -18,7 +18,7 @@ npm run ios
 
 ## Bildirimler
 1. Firebase Console → aynı proje → **iOS uygulaması ekle**, bundle ID `com.depodolu.app`.
-2. İndirdiğin `GoogleService-Info.plist` dosyasını Xcode'da `App` klasörüne sürükle ("Add to target: App" işaretli). Dosya `.gitignore` içinde.
+2. İndirdiğin `GoogleService-Info.plist` dosyasını Xcode'da `App` klasörüne sürükle ("Add to target: App" işaretli). Dosya `.gitignore` içinde; proje onu beklediği için bu dosya olmadan derlenmez. Depoyu yeni klonladıysan önce `cd app && npm ci && npm run build && npx cap sync ios` çalıştır.
 3. Apple Developer → **Keys** → APNs anahtarı (.p8) oluştur, Firebase → Project settings → Cloud Messaging'e yükle.
 4. Xcode → **Signing & Capabilities**: `App` ve `DepoDoluWidget` hedeflerinin ikisinde de ekibini seç. Bildirim ve App Group
    ayarları projede hazır.

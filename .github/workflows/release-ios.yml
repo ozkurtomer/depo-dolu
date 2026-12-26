@@ -36,15 +36,9 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npm run build && npx cap sync ios
-      - name: Firebase dosyasını projeye ekle
+      - name: Firebase dosyasını yaz
         run: |
           printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > ios/App/App/GoogleService-Info.plist
-          ruby -e '
-            require "xcodeproj"
-            project = Xcodeproj::Project.open("ios/App/App.xcodeproj")
-            file = project.main_group.find_subpath("App").new_file("GoogleService-Info.plist")
-            project.targets.first.resources_build_phase.add_file_reference(file)
-            project.save'
       - name: Arşivle ve yükle
         run: |
           printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc.p8"
