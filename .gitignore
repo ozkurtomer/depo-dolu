@@ -16,6 +16,10 @@ GoogleService-Info.plist
 # Sırlar
 *.serviceaccount.json
 .env
+secrets/
+*.p8
+*.jks
+*.keystore
 
 # Editör / işletim sistemi
 .vscode/
