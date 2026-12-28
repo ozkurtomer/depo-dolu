@@ -1,6 +1,6 @@
 # Mağaza metinleri
 
-**Ad:** Depo Dolu
+**Ad:** Depo Dolu (App Store, 1.0.2'den itibaren: Depo Dolu: Akaryakıt Fiyatları)
 **Kategori:** Araçlar ve otomobil (Play: "Auto & Vehicles"; App Store: "Utilities")
 **Gizlilik politikası:** https://github.com/ozkurtomer/depo-dolu/blob/main/docs/PRIVACY.md
 **Destek adresi:** https://github.com/ozkurtomer/depo-dolu/issues
@@ -9,22 +9,33 @@
 
 **Kısa açıklama / alt başlık**
 - Play (≤80): 81 ilde benzin, motorin, LPG fiyatı; zam bildirimi ve depo hesabı.
-- App Store alt başlık (≤30): Akaryakıt fiyatı ve takibi
+- App Store alt başlık (≤30): Benzin, motorin ve LPG takibi
 
-**Anahtar kelimeler (App Store, ≤100):** benzin,motorin,mazot,lpg,akaryakıt,yakıt,zam,fiyat,depo,otogaz
+**Anahtar kelimeler (App Store, ≤100):** mazot,otogaz,yakıt,zam,indirim,petrol,dizel,pompa,litre,muayene,sigorta,kasko,araç,tüketim,yol
 
 **Açıklama**
-İlini ve yakıtını seç, litre fiyatını tek bakışta gör.
+Benzin kaç lira oldu? Depo Dolu ile ilindeki akaryakıt fiyatını tek bakışta gör.
 
+İlini ve yakıtını bir kez seç; benzin, motorin ya da LPG litre fiyatı her açışta karşında.
+
+FİYATI TAKİP ET
 • 81 ilde benzin, motorin ve LPG fiyatı
 • Fiyat değişince bildirim
 • En ucuzdan en pahalıya il sıralaması
+• Favori iller ve fiyat geçmişi
 • Ana ekran kutusu
-• Depoyu doldurmanın ve yolculuğun maliyeti
-• Aylık yakıt bütçesi ve yakıt defteri
-• Muayene, sigorta, kasko ve yağ değişimi hatırlatıcısı
-• Favori iller, fiyat geçmişi, koyu tema
-• Hesap yok, reklam yok
+
+MASRAFINI BİL
+• Depoyu doldurmak kaça?
+• Yolculuk maliyeti hesabı
+• Aylık yakıt bütçesi
+• Yakıt defteri: dolumlarını kaydet, gerçek tüketimini gör
+
+ARACINI UNUTMA
+• Muayene, trafik sigortası, kasko ve yağ değişimi hatırlatıcısı
+• Ne kadar önce hatırlatılacağını sen seç
+
+Hesap yok, reklam yok. Koyu tema, Türkçe ve İngilizce.
 
 Fiyatlar Petrol Ofisi'nin EPDK'ya bildirdiği il fiyatlarıdır ve günde iki kez kontrol edilir; istasyondaki fiyat
 farklı olabilir. Depo Dolu bağımsız bir uygulamadır; EPDK, Petrol Ofisi ya da herhangi bir kamu kurumunu temsil etmez.
