@@ -33,6 +33,45 @@ if (sendFile is not null)
         c => x.SendAsync(c)) ? 0 : 1;
 }
 
+// Haberlerden yaklaşan zam/indirim: en az iki yayın aynı şeyi söylerse data/announcements.json'a eklenir.
+if (args.Contains("--detect"))
+{
+    var at = DateTimeOffset.UtcNow;
+    var items = await NewsDetector.FetchAsync(http);
+    if (items.Count == 0)
+    {
+        Console.Error.WriteLine("✗ Hiçbir haber akışı okunamadı.");
+        return 3;
+    }
+    var found = NewsDetector.Detect(items, at);
+    Console.WriteLine($"✓ {items.Count} haber okundu, doğrulanan beklenti: {found.Count}.");
+    foreach (var a in found)
+        Console.WriteLine($"  {a.Fuel} {a.Change:+0.00;-0.00} ₺, {a.EffectiveAt.ToOffset(TimeSpan.FromHours(3)):yyyy-MM-dd HH:mm} ({a.Source})");
+    var added = dryRun ? [] : AnnouncementStore.AddNew(Path.Combine(dataDir, "announcements.json"), found, at);
+    if (added.Count > 0 && pendingFile is not null) AnnouncementStore.Enqueue(pendingFile, added);
+    if (Environment.GetEnvironmentVariable("GITHUB_OUTPUT") is { } detectOutput)
+        await File.AppendAllTextAsync(detectOutput, $"added={added.Count}\n");
+    return 0;
+}
+
+if (Arg("--send-announcements") is { } announcementFile)
+{
+    var at = DateTimeOffset.UtcNow;
+    var latest = new PriceStore(dataDir).LoadLatest();
+    if (latest is null) return 1;
+    var topics = latest.Prices.Keys.SelectMany(city => Enum.GetValues<Fuel>().Select(f => $"{city}_{f.Key()}")).ToList();
+    var announcer = CreateNotifier();
+    if (announcer.IsDryRun)
+    {
+        // Deneme: her duyurudan bir örnek yazılır, bekleyenler tüketilmez.
+        foreach (var p in AnnouncementStore.LoadPending(announcementFile))
+            await announcer.SendAnnouncementAsync(p.Announcement, $"bursa_{p.Announcement.Fuel}", at);
+        return 0;
+    }
+    return await AnnouncementStore.DispatchAsync(announcementFile, topics, at,
+        (a, topic) => announcer.SendAnnouncementAsync(a, topic, at)) ? 0 : 1;
+}
+
 if (args.Contains("--test"))
 {
     var testCity = Arg("--city") ?? "bursa";

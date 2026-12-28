@@ -49,6 +49,53 @@ public sealed class FcmNotifier
             throw new HttpRequestException($"FCM gönderilemedi: {string.Join(", ", failures)}");
     }
 
+    /// <summary>Yaklaşan zam/indirim bildirimi. Konu başına bir mesaj.</summary>
+    public async Task SendAnnouncementAsync(Announcement a, string topic, DateTimeOffset now, CancellationToken ct = default)
+    {
+        var (title, body) = BuildAnnouncementMessage(a, now);
+        Console.WriteLine($"  → [{topic}] {title} — {body}");
+        if (IsDryRun) return;
+
+        var token = await _token!.GetAsync(ct);
+        using var req = new HttpRequestMessage(HttpMethod.Post,
+            $"https://fcm.googleapis.com/v1/projects/{_token.ProjectId}/messages:send")
+        {
+            Content = JsonContent.Create(new
+            {
+                message = new
+                {
+                    topic,
+                    notification = new { title, body },
+                    data = new Dictionary<string, string> { ["fuel"] = a.Fuel, ["announcement"] = a.Id },
+                    android = new { priority = "high", notification = new { channel_id = "fiyat", icon = "ic_stat_fuel" } },
+                    apns = new { payload = new { aps = new { sound = "default" } } }
+                }
+            })
+        };
+        req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+        using var res = await _http.SendAsync(req, ct);
+        if (!res.IsSuccessStatusCode)
+            throw new HttpRequestException($"FCM {(int)res.StatusCode}: {await res.Content.ReadAsStringAsync(ct)}");
+    }
+
+    public static (string Title, string Body) BuildAnnouncementMessage(Announcement a, DateTimeOffset now)
+    {
+        var fuel = Enum.GetValues<Fuel>().First(f => f.Key() == a.Fuel);
+        var turkey = TimeSpan.FromHours(3);
+        var effective = a.EffectiveAt.ToOffset(turkey);
+        string[] months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+        var when = effective.TimeOfDay == TimeSpan.Zero && effective.Date == now.ToOffset(turkey).Date.AddDays(1)
+            ? "Bu gece yarısından itibaren"
+            : $"{effective.Day} {months[effective.Month - 1]} itibarıyla";
+        var delta = Money(Math.Abs(a.Change));
+        var tank = Money(Math.Abs(a.Change) * 50m, decimals: 0);
+
+        return a.Change > 0
+            ? ($"⏰ {fuel.Dative()} zam bekleniyor", $"{when} litreye +{delta} ₺. 50 litrelik depoda {tank} ₺ fark eder.")
+            : ($"⏳ {fuel.Locative()} indirim bekleniyor", $"{when} litreye −{delta} ₺. 50 litrelik depoda {tank} ₺ fark eder.");
+    }
+
     public static (string Title, string Body) BuildMessage(PriceChange c)
     {
         string oldP = Money(c.OldPrice), newP = Money(c.NewPrice), delta = Money(Math.Abs(c.Delta));

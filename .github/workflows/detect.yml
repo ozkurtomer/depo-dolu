@@ -1,0 +1,63 @@
+name: Zam haberlerini tara
+
+# Günde bir kez ekonomi haber akışlarını okur. En az iki yayın aynı yakıt, tutar ve tarih için
+# zam/indirim beklentisi yazdıysa data/announcements.json'a ekler, SONRA bildirim gönderir.
+# Türkiye saatiyle 18:07: zam haberleri gün içinde yayımlanır, yürürlük çoğunlukla gece yarısıdır.
+on:
+  schedule:
+    - cron: '7 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Haberleri tara
+        id: detect
+        run: >
+          dotnet run --project collector/DepoDolu.Collector -c Release --
+          --detect --data data --pending data/announcements.pending.json
+
+      - name: Duyuruyu kaydet
+        if: steps.detect.outputs.added != '' && steps.detect.outputs.added != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/announcements.json data/announcements.pending.json
+          git commit -m "📢 Haberlerden duyuru: ${{ steps.detect.outputs.added }} yeni"
+          git push
+
+      - name: Bildirimleri gönder
+        id: send
+        if: hashFiles('data/announcements.pending.json') != ''
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        # Günde bir çalıştığı için başarısız konular hemen bir kez daha denenir (teslim edilenler tekrar gitmez).
+        run: |
+          send() { dotnet run --project collector/DepoDolu.Collector -c Release --no-build -- --data data --send-announcements data/announcements.pending.json; }
+          send || { sleep 60; send; }
+
+      - name: Teslim durumunu kaydet
+        if: always() && (steps.send.outcome == 'success' || steps.send.outcome == 'failure')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/announcements.pending.json
+          if ! git diff --cached --quiet; then
+            git commit -m "🔔 Duyuru teslim durumunu kaydet"
+            git push
+          fi
