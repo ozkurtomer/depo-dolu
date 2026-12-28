@@ -152,6 +152,7 @@ export function allPricesPage(latest, baseUrl) {
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E3B4A">
+<meta name="apple-itunes-app" content="app-id=6852191825">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <style>
@@ -176,6 +177,7 @@ export function allPricesPage(latest, baseUrl) {
   <p>Litre fiyatı, KDV dahil, ₺. Kaynak: Petrol Ofisi il fiyatı, kaynak: EPDK; pompa fiyatları farklı olabilir.
   Son veri güncellemesi: ${formatDateTime(latest.updatedAt)}.</p>
   <a class="app" href="../">Depo Dolu uygulamasını aç</a>
+  <p><a href="https://apps.apple.com/tr/app/depo-dolu/id6852191825">iPhone uygulamasını App Store'dan indir</a></p>
   <table>
     <thead><tr><th>İl</th>${FUELS.map(f => `<th>${f.label}</th>`).join('')}</tr></thead>
     <tbody>
@@ -256,6 +258,7 @@ export function mapPage(latest, baseUrl, coords) {
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E3B4A">
+<meta name="apple-itunes-app" content="app-id=6852191825">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <style>
@@ -291,6 +294,7 @@ export function mapPage(latest, baseUrl, coords) {
   <p>Yeşil ucuz, kırmızı pahalı. Bir ile dokununca o ilin sayfası açılır. Petrol Ofisi il fiyatı, kaynak: EPDK, KDV dahil.
   Son veri güncellemesi: ${formatDateTime(latest.updatedAt)}.</p>
   <a class="app" href="../">Depo Dolu uygulamasını aç</a>
+  <p><a href="https://apps.apple.com/tr/app/depo-dolu/id6852191825">iPhone uygulamasını App Store'dan indir</a></p>
   ${FUELS.map(f => `<input type="radio" name="fuel" id="f-${f.key}"${f.key === 'motorin' ? ' checked' : ''}>`).join('')}
   <div class="tabs">${FUELS.map(f => `<label for="f-${f.key}">${f.label}</label>`).join('')}</div>
   ${panels}

@@ -202,6 +202,10 @@
       <button class="copy-btn" type="button" [disabled]="price() == null" (click)="sharePrice(true)">{{ t('home.copy') }}</button>
       @if (shareMessage(); as message) { <p class="share-status" role="status">{{ t(message) }}</p> }
 
+      @if (appStoreUrl) {
+      <a class="store-btn" [href]="appStoreUrl" target="_blank" rel="noopener">{{ t('home.appStore') }}</a>
+      }
+
       <dd-install-card />
 
       <footer>

@@ -407,6 +407,16 @@ h2 {
 
 .share-status { margin: 0 0.5rem; color: var(--dd-brand-text); font-size: 0.9rem; }
 .copy-btn { border: 0; padding: 0.4rem; background: none; color: var(--dd-brand-text); text-decoration: underline; }
+.store-btn {
+  display: block;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background: var(--dd-brand);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
 .data-date { display: block; margin-top: 0.5rem; }
 
 footer {

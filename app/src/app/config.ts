@@ -24,3 +24,6 @@ export const TELEGRAM_BOT_URL = 'https://t.me/depodolu_bot';
 
 export const REPO_URL = 'https://github.com/ozkurtomer/depo-dolu';
 export const WEB_URL = 'https://ozkurtomer.github.io/depo-dolu/';
+
+/** iPhone uygulamasının App Store sayfası. Web sürümünde bağlantı olarak gösterilir. */
+export const APP_STORE_URL = 'https://apps.apple.com/tr/app/depo-dolu/id6852191825';

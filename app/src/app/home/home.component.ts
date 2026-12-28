@@ -6,7 +6,7 @@ import { ChangeEntry, FUELS, FuelKey, HistoryEntry, fuelLabel } from '../models'
 import { PricesService } from '../services/prices.service';
 import { PushService } from '../services/push.service';
 import { SettingsService } from '../services/settings.service';
-import { REPO_URL, TELEGRAM_BOT_URL, TELEGRAM_URL, WEB_URL } from '../config';
+import { APP_STORE_URL, REPO_URL, TELEGRAM_BOT_URL, TELEGRAM_URL, WEB_URL } from '../config';
 import { ago, decimalSeparator, pct, tl, tlWhole } from '../format';
 import { locale, t } from '../i18n';
 import { LangService } from '../services/lang.service';
@@ -56,6 +56,8 @@ export class HomeComponent {
     return s.city ? `${TELEGRAM_BOT_URL}?start=${s.city}_${s.fuel}` : TELEGRAM_BOT_URL;
   });
   readonly repoUrl = REPO_URL;
+  /** Mağaza bağlantısı yalnız web'de; telefon uygulamasında gösterilmez. */
+  readonly appStoreUrl = Capacitor.isNativePlatform() ? '' : APP_STORE_URL;
   readonly privacyUrl = `${REPO_URL}/blob/main/docs/PRIVACY.md`;
   readonly allPricesUrl = `${WEB_URL}fiyatlar/`;
   readonly mapUrl = `${WEB_URL}harita/`;
