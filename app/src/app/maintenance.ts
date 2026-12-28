@@ -3,8 +3,16 @@ export const REMINDER_KEYS = ['muayene', 'sigorta', 'kasko', 'yag'] as const;
 export type ReminderKey = (typeof REMINDER_KEYS)[number];
 export type Reminders = Partial<Record<ReminderKey, string>>;
 
-/** Bildirim tarihten bu kadar gün önce gelir. */
-export const NOTICE_DAYS = [7, 1] as const;
+/** Kullanıcının seçebildiği "kaç gün önce" değerleri. Tarihten 1 gün önceki bildirim her zaman gelir. */
+export const LEAD_OPTIONS = [1, 3, 7, 14, 30] as const;
+export type LeadDays = (typeof LEAD_OPTIONS)[number];
+export const DEFAULT_LEAD: LeadDays = 7;
+
+/** Kayıtlı değer tanınmıyorsa varsayılana döner. */
+export const parseLead = (value: unknown): LeadDays =>
+  LEAD_OPTIONS.includes(value as LeadDays) ? (value as LeadDays) : DEFAULT_LEAD;
+
+export const noticeDays = (lead: LeadDays): number[] => (lead === 1 ? [1] : [lead, 1]);
 const NOTICE_HOUR = 10;
 
 function parts(date: string): [number, number, number] | null {
@@ -37,16 +45,16 @@ export interface Notice { id: number; key: ReminderKey; daysBefore: number; at: 
 
 /** Her bildirimin sabit bir numarası vardır; yeniden kurmadan önce hepsi iptal edilir. */
 export const noticeId = (key: ReminderKey, daysBefore: number) =>
-  7000 + REMINDER_KEYS.indexOf(key) * 10 + NOTICE_DAYS.indexOf(daysBefore as 7 | 1);
+  7000 + REMINDER_KEYS.indexOf(key) * 10 + (daysBefore === 1 ? 1 : 0);
 
-export const ALL_NOTICE_IDS = REMINDER_KEYS.flatMap(k => NOTICE_DAYS.map(d => noticeId(k, d)));
+export const ALL_NOTICE_IDS = REMINDER_KEYS.flatMap(k => [noticeId(k, DEFAULT_LEAD), noticeId(k, 1)]);
 
 /** Yalnızca gelecekteki bildirimler: geçmişe bildirim kurulursa telefon hemen gösterir. */
-export function noticePlan(reminders: Reminders, now = new Date()): Notice[] {
+export function noticePlan(reminders: Reminders, now = new Date(), lead: LeadDays = DEFAULT_LEAD): Notice[] {
   return REMINDER_KEYS.flatMap(key => {
     const p = reminders[key] ? parts(reminders[key]!) : null;
     if (!p) return [];
-    return NOTICE_DAYS
+    return noticeDays(lead)
       .map(daysBefore => ({ id: noticeId(key, daysBefore), key, daysBefore, at: new Date(p[0], p[1] - 1, p[2] - daysBefore, NOTICE_HOUR) }))
       .filter(n => n.at.getTime() > now.getTime());
   });

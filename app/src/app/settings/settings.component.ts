@@ -1,6 +1,7 @@
+import { Capacitor } from '@capacitor/core';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular/standalone';
-import { REPO_URL } from '../config';
+import { APP_STORE_URL, REPO_URL } from '../config';
 import { t } from '../i18n';
 import { FUELS, FuelKey, Theme } from '../models';
 import { LangService } from '../services/lang.service';
@@ -33,6 +34,9 @@ export class SettingsComponent {
   readonly tanks = [30, 40, 50, 60, 70];
   readonly themes: Theme[] = ['system', 'light', 'dark'];
   readonly privacyUrl = `${REPO_URL}/blob/main/docs/PRIVACY.md`;
+  /** Mağazadaki puan ve yorum sayfası; web'de gösterilmez. */
+  readonly rateUrl = Capacitor.getPlatform() === 'ios' ? `${APP_STORE_URL}?action=write-review`
+    : Capacitor.getPlatform() === 'android' ? 'https://play.google.com/store/apps/details?id=com.depodolu.app' : '';
   readonly message = signal<string | null>(null);
   readonly busy = signal(false);
 

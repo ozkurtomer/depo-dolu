@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { tl } from '../format';
 import { t } from '../i18n';
+import { CityChangeService } from '../services/city-change.service';
 import { PricesService } from '../services/prices.service';
 import { SettingsService } from '../services/settings.service';
 
@@ -33,6 +34,7 @@ import { SettingsService } from '../services/settings.service';
 export class FavoritesComponent {
   private prices = inject(PricesService);
   private settingsService = inject(SettingsService);
+  private cityChange = inject(CityChangeService);
   readonly settings = this.settingsService.settings;
   readonly t = t;
   readonly tl = tl;
@@ -55,7 +57,8 @@ export class FavoritesComponent {
     });
   }
 
-  open(slug: string) {
-    this.settingsService.select(slug, this.settings().fuel);
+  async open(slug: string) {
+    if (!(await this.cityChange.confirm(slug))) return;
+    await this.settingsService.select(slug, this.settings().fuel);
   }
 }

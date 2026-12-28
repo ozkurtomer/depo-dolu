@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular/standalone';
 import { FUELS, FuelKey } from '../models';
+import { CityChangeService } from '../services/city-change.service';
 import { LocationService } from '../services/location.service';
 import { PricesService } from '../services/prices.service';
 import { PushService } from '../services/push.service';
@@ -27,6 +28,7 @@ export class SetupComponent {
   private settings = inject(SettingsService);
   readonly push = inject(PushService);
   private location = inject(LocationService);
+  private cityChange = inject(CityChangeService);
   readonly locating = signal(false);
   readonly locationError = signal<string | null>(null);
 
@@ -68,6 +70,7 @@ export class SetupComponent {
   });
 
   async pickCity(slug: string) {
+    if (!(await this.cityChange.confirm(slug))) return;
     this.city.set(slug);
     if (this.mode() === 'city') {
       await this.settings.select(slug, this.settings.settings().fuel);

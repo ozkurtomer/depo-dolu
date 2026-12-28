@@ -65,6 +65,12 @@
     </section>
     }
 
+    @if (rateUrl && !first()) {
+    <a class="row link" [href]="rateUrl" target="_blank" rel="noopener">
+      <span>⭐ {{ t('settings.rate') }}</span><span aria-hidden="true">›</span>
+    </a>
+    }
+
     <a class="row link" [href]="privacyUrl" target="_blank" rel="noopener">
       <span>{{ t('home.linkPrivacy') }}</span><span aria-hidden="true">›</span>
     </a>

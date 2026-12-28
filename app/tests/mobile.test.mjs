@@ -15,13 +15,13 @@ test('istasyon araması platforma göre harita açar', () => {
   assert.match(stationsUrl('android'), /^https:\/\/www\.google\.com\/maps/);
 });
 
-test('puan isteği: 5 açılış ve 3 günden sonra, bir kez', () => {
+test('puan isteği: 3 açılış ve 1 günden sonra, bir kez', () => {
   const day = 86400000;
   let state = null;
-  const asks = [0, 0, 0, 0, 0, 4, 5].map(d => {
+  const asks = [0, 0, 0, 2, 3].map(d => {
     const r = recordOpen(state, d * day);
     state = r.state;
     return r.ask;
   });
-  assert.deepEqual(asks, [false, false, false, false, false, true, false]);
+  assert.deepEqual(asks, [false, false, false, true, false]);
 });

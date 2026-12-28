@@ -4,8 +4,8 @@ export interface ReviewState {
   asked: boolean;
 }
 
-const MIN_OPENS = 5;
-const MIN_AGE_MS = 3 * 24 * 60 * 60 * 1000;
+const MIN_OPENS = 3;
+const MIN_AGE_MS = 24 * 60 * 60 * 1000;
 
 /** Bir açılışı kaydeder; puan istemenin zamanı geldiyse `ask` doğru döner (ömür boyu bir kez). */
 export function recordOpen(state: ReviewState | null, now: number): { state: ReviewState; ask: boolean } {

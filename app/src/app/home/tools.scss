@@ -24,6 +24,7 @@ h2 {
 
 label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   min-width: 0;
   font-size: 0.8125rem;
@@ -49,6 +50,21 @@ select {
   &:focus-visible {
     outline: 3px solid var(--dd-accent);
     outline-offset: 1px;
+  }
+}
+
+// iOS'un yerel tarih kutusu kendi genişliğini dayatıp karttan taşıyor; görünümü sıfırlanır.
+input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  max-width: 100%;
+  min-height: 2.75rem;
+  text-align: left;
+
+  &::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
   }
 }
 

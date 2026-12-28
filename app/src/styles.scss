@@ -183,3 +183,17 @@ input[type='checkbox'][role='switch'] {
   --ion-text-color: #e8eef0;
   color-scheme: dark;
 }
+
+/* Onay penceresi: iki temada da yazı ve düğmeler okunur kalsın. */
+ion-alert {
+  --background: var(--dd-surface);
+}
+
+ion-alert .alert-message {
+  color: var(--dd-ink) !important;
+  font-size: 1rem !important;
+}
+
+ion-alert .alert-button {
+  color: var(--dd-brand-text) !important;
+}

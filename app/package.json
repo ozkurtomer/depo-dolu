@@ -1,6 +1,6 @@
 {
   "name": "depo-dolu",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "scripts": {
     "test": "node --experimental-strip-types --import ./tests/register.mjs --test tests/*.test.mjs",
     "start": "ng serve",

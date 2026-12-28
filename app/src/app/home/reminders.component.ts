@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { t } from '../i18n';
-import { REMINDER_KEYS, ReminderKey, addYear, daysLeft } from '../maintenance';
+import { LEAD_OPTIONS, REMINDER_KEYS, ReminderKey, addYear, daysLeft } from '../maintenance';
 import { RemindersService } from '../services/reminders.service';
 
 @Component({
@@ -9,6 +9,15 @@ import { RemindersService } from '../services/reminders.service';
     <section class="card">
       <h2>{{ t('care.title') }}</h2>
       <div class="fields">
+        @if (service.supported) {
+        <label class="wide">{{ t('care.lead') }}
+          <select (change)="setLead($any($event.target).value)">
+            @for (days of leadOptions; track days) {
+            <option [value]="days" [selected]="days === service.lead()">{{ t('care.lead' + days) }}</option>
+            }
+          </select>
+        </label>
+        }
         @for (key of keys; track key) {
         <label class="wide">{{ t('care.' + key) }}
           <input type="date" min="2000-01-01" max="2100-12-31" [value]="service.reminders()[key] ?? ''"
@@ -32,6 +41,7 @@ import { RemindersService } from '../services/reminders.service';
 export class RemindersComponent {
   readonly service = inject(RemindersService);
   readonly keys = REMINDER_KEYS;
+  readonly leadOptions = LEAD_OPTIONS;
   readonly t = t;
   readonly message = signal<string | null>(null);
 
@@ -49,6 +59,11 @@ export class RemindersComponent {
 
   async set(key: ReminderKey, date: string) {
     const result = await this.service.set(key, date);
+    this.message.set(result === 'denied' ? 'care.denied' : result === 'error' ? 'care.error' : null);
+  }
+
+  async setLead(value: string) {
+    const result = await this.service.setLead(Number(value));
     this.message.set(result === 'denied' ? 'care.denied' : result === 'error' ? 'care.error' : null);
   }
 

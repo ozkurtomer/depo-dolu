@@ -4,6 +4,7 @@ import { tl } from '../format';
 import { t } from '../i18n';
 import { FUELS, FuelKey } from '../models';
 import { rankCities } from '../ranking';
+import { CityChangeService } from '../services/city-change.service';
 import { LangService } from '../services/lang.service';
 import { PricesService } from '../services/prices.service';
 import { SettingsService } from '../services/settings.service';
@@ -20,6 +21,7 @@ export class CitiesComponent {
   private prices = inject(PricesService);
   private settingsService = inject(SettingsService);
   private lang = inject(LangService);
+  private cityChange = inject(CityChangeService);
 
   readonly picked = output<void>();
 
@@ -38,6 +40,7 @@ export class CitiesComponent {
   });
 
   async choose(slug: string) {
+    if (!(await this.cityChange.confirm(slug))) return;
     await this.settingsService.select(slug, this.fuel());
     this.picked.emit();
   }

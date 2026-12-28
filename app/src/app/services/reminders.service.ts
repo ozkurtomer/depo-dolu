@@ -3,10 +3,13 @@ import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Preferences } from '@capacitor/preferences';
 import { t } from '../i18n';
-import { ALL_NOTICE_IDS, ReminderKey, Reminders, noticePlan, parseReminders } from '../maintenance';
+import {
+  ALL_NOTICE_IDS, DEFAULT_LEAD, LeadDays, ReminderKey, Reminders, noticePlan, parseLead, parseReminders,
+} from '../maintenance';
 import { LangService } from './lang.service';
 
 const KEY = 'depodolu.reminders.v1';
+const LEAD_KEY = 'depodolu.reminders.lead.v1';
 
 export type ScheduleResult = 'ok' | 'denied' | 'error';
 
@@ -15,6 +18,8 @@ export type ScheduleResult = 'ok' | 'denied' | 'error';
 export class RemindersService {
   private lang = inject(LangService);
   readonly reminders = signal<Reminders>({});
+  /** Tarihten kaç gün önce ilk bildirim gelsin. */
+  readonly lead = signal<LeadDays>(DEFAULT_LEAD);
   readonly supported = Capacitor.isNativePlatform();
   private loading: Promise<void> | null = null;
   private queue: Promise<unknown> = Promise.resolve();
@@ -24,6 +29,8 @@ export class RemindersService {
       try {
         const { value } = await Preferences.get({ key: KEY });
         if (value) this.reminders.set(parseReminders(JSON.parse(value)));
+        const lead = await Preferences.get({ key: LEAD_KEY });
+        if (lead.value) this.lead.set(parseLead(Number(lead.value)));
       } catch {
         // Bozuk kayıt: boş listeyle devam et.
       }
@@ -39,13 +46,22 @@ export class RemindersService {
     return this.schedule(!!date);
   }
 
+  /** Seçilen süre kaydedilir ve kurulu bildirimler yeni süreye göre yeniden kurulur. */
+  async setLead(days: number): Promise<ScheduleResult> {
+    await this.load();
+    const lead = parseLead(days);
+    this.lead.set(lead);
+    await Preferences.set({ key: LEAD_KEY, value: String(lead) });
+    return this.schedule(true);
+  }
+
   /** Art arda değişiklikler sırayla kurulur; eski liste yenisinin üstüne yazamaz. */
   private schedule(ask: boolean): Promise<ScheduleResult> {
     const run = async (): Promise<ScheduleResult> => {
       if (!this.supported) return 'ok';
       try {
         await LocalNotifications.cancel({ notifications: ALL_NOTICE_IDS.map(id => ({ id })) });
-        const plan = noticePlan(this.reminders());
+        const plan = noticePlan(this.reminders(), new Date(), this.lead());
         if (!plan.length) return 'ok';
         let { display } = await LocalNotifications.checkPermissions();
         if (ask && display !== 'granted') ({ display } = await LocalNotifications.requestPermissions());

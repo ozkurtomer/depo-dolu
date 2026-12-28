@@ -66,3 +66,12 @@ test('yeni metinler iki dilde de var', () => {
     for (const key of ['nav.price', 'nav.cities', 'nav.tools', 'nav.settings', 'care.muayene', 'care.sigorta', 'care.kasko', 'care.yag'])
       assert.notEqual(t(key, {}, lang), key);
 });
+
+test('Hatırlatma süresi seçilebilir; 1 gün önceki bildirim her zaman kalır', () => {
+  const now = new Date(2027, 0, 1);
+  const days = lead => noticePlan({ kasko: '2027-03-15' }, now, lead).map(n => n.daysBefore);
+  assert.deepEqual(days(30), [30, 1]);
+  assert.deepEqual(days(1), [1]);
+  assert.deepEqual(noticePlan({ kasko: '2027-03-15' }, now).map(n => n.daysBefore), [7, 1]);
+  for (const n of noticePlan({ kasko: '2027-03-15' }, now, 14)) assert.ok(ALL_NOTICE_IDS.includes(n.id));
+});
