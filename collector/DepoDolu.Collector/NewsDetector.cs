@@ -30,6 +30,12 @@ public static partial class NewsDetector
         ("Sabah", "https://www.sabah.com.tr/rss/ekonomi.xml"),
         ("Bloomberg HT", "https://www.bloomberght.com/rss"),
         ("Dünya", "https://www.dunya.com/rss"),
+        ("A Haber", "https://www.ahaber.com.tr/rss/ekonomi.xml"),
+        ("Takvim", "https://www.takvim.com.tr/rss/ekonomi.xml"),
+        ("BirGün", "https://www.birgun.net/rss/home"),
+        ("Yeni Şafak", "https://www.yenisafak.com/rss?xml=ekonomi"),
+        ("Gazete Duvar", "https://www.gazeteduvar.com.tr/export/rss"),
+        ("CNN Türk", "https://www.cnnturk.com/feed/rss/ekonomi/news"),
     ];
 
     /// <summary>Ulaşılamayan ya da bozuk akış atlanır; diğerleri okunur.</summary>

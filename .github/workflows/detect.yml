@@ -2,10 +2,11 @@ name: Zam haberlerini tara
 
 # Günde bir kez ekonomi haber akışlarını okur. En az iki yayın aynı yakıt, tutar ve tarih için
 # zam/indirim beklentisi yazdıysa data/announcements.json'a ekler, SONRA bildirim gönderir.
-# Türkiye saatiyle 18:07: zam haberleri gün içinde yayımlanır, yürürlük çoğunlukla gece yarısıdır.
+# Türkiye saatiyle 15:07: haberler gün içinde yayımlanır, yürürlük çoğunlukla gece yarısıdır. GitHub zamanlanmış
+# çalıştırmaları saatlerce geciktirebildiği için (7 saate yakın gecikme görüldü) gece yarısına pay bırakılır.
 on:
   schedule:
-    - cron: '7 15 * * *'
+    - cron: '7 12 * * *'
   workflow_dispatch:
 
 permissions:
