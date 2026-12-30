@@ -2,11 +2,12 @@ name: Zam haberlerini tara
 
 # Günde bir kez ekonomi haber akışlarını okur. En az iki yayın aynı yakıt, tutar ve tarih için
 # zam/indirim beklentisi yazdıysa data/announcements.json'a ekler, SONRA bildirim gönderir.
-# Türkiye saatiyle 15:07: haberler gün içinde yayımlanır, yürürlük çoğunlukla gece yarısıdır. GitHub zamanlanmış
-# çalıştırmaları saatlerce geciktirebildiği için (7 saate yakın gecikme görüldü) gece yarısına pay bırakılır.
+# Yalnız akşam tarar (Türkiye saatiyle 18:00-23:59). GitHub zamanlanmış çalıştırmaları saatlerce geciktirebildiği
+# için (7 saate yakın gecikme görüldü) gün içinden birkaç tetik var; akşama denk gelmeyen tetik hiçbir şey yapmaz.
+# Aynı yakıt ve saat için ikinci duyuru eklenmez, yani ikinci bildirim gitmez.
 on:
   schedule:
-    - cron: '7 12 * * *'
+    - cron: '7 9,11,13,15,17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,14 +22,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Akşam mı?
+        id: gate
+        run: |
+          hour=$(TZ=Europe/Istanbul date +%H)
+          if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$((10#$hour))" -ge 18 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v7
+        if: steps.gate.outputs.run == 'true'
 
       - uses: actions/setup-dotnet@v6
+        if: steps.gate.outputs.run == 'true'
         with:
           dotnet-version: '8.0.x'
 
       - name: Haberleri tara
         id: detect
+        if: steps.gate.outputs.run == 'true'
         run: >
           dotnet run --project collector/DepoDolu.Collector -c Release --
           --detect --data data --pending data/announcements.pending.json
@@ -44,7 +56,7 @@ jobs:
 
       - name: Bildirimleri gönder
         id: send
-        if: hashFiles('data/announcements.pending.json') != ''
+        if: steps.gate.outputs.run == 'true' && hashFiles('data/announcements.pending.json') != ''
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         # Günde bir çalıştığı için başarısız konular hemen bir kez daha denenir (teslim edilenler tekrar gitmez).
