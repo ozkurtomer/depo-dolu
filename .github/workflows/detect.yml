@@ -1,6 +1,6 @@
 name: Zam haberlerini tara
 
-# Günde bir kez ekonomi haber akışlarını okur. En az iki yayın aynı yakıt, tutar ve tarih için
+# Akşamları ekonomi haber akışlarını okur. En az iki yayın aynı yakıt, tutar ve tarih için
 # zam/indirim beklentisi yazdıysa data/announcements.json'a ekler, SONRA bildirim gönderir.
 # Yalnız akşam tarar (Türkiye saatiyle 18:00-23:59). GitHub zamanlanmış çalıştırmaları saatlerce geciktirebildiği
 # için (7 saate yakın gecikme görüldü) gün içinden birkaç tetik var; akşama denk gelmeyen tetik hiçbir şey yapmaz.
@@ -59,7 +59,7 @@ jobs:
         if: steps.gate.outputs.run == 'true' && hashFiles('data/announcements.pending.json') != ''
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        # Günde bir çalıştığı için başarısız konular hemen bir kez daha denenir (teslim edilenler tekrar gitmez).
+        # Sonraki tetik geç kalabildiği için başarısız konular hemen bir kez daha denenir (teslim edilenler tekrar gitmez).
         run: |
           send() { dotnet run --project collector/DepoDolu.Collector -c Release --no-build -- --data data --send-announcements data/announcements.pending.json; }
           send || { sleep 60; send; }
