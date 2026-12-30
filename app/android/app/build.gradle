@@ -7,8 +7,8 @@ android {
         applicationId "com.depodolu.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode((project.findProperty("versionCode") ?: "5").toString().toInteger())
-        versionName "1.0.2"
+        versionCode((project.findProperty("versionCode") ?: "6").toString().toInteger())
+        versionName "1.0.3"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -37,6 +37,8 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     // Ana ekran kutusu ve fiyat alarmı için saatlik arka plan kontrolü.
     implementation "androidx.work:work-runtime:$androidxWorkVersion"
+    // Analytics'in getirdiği Guava çalışma anında var; derlemede de görünsün (PriceWorker ListenableFuture ister).
+    compileOnly "com.google.guava:guava:31.1-android"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"

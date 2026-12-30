@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- Mobile apps count anonymous usage (Google Analytics for Firebase, no advertising ID); it can be turned off in Settings.
+- Mobile apps: a link in Settings to subscribe to the Telegram bot with the selected province and fuel.
 - Maintenance reminders: choose how long before the date to be notified (1, 3, 7, 14 or 30 days).
 - Changing the selected province now asks for confirmation.
 - Rate the app: the system rating prompt now appears after 3 opens and 1 day; Settings has a link to the store review page.

@@ -40,6 +40,8 @@ Identifiers → App Groups altında `group.com.depodolu.app` oluştur, `com.depo
 ## App Store
 - [ ] Metinler [listing.md](listing.md), görseller `screenshots/ios/` (yalnızca iPhone)
 - [ ] App Privacy: **Identifiers → Device ID**, amaç App Functionality, kimlikle ilişkilendirilmiyor, izleme yok
+- [ ] App Privacy (1.0.3 ile): **Identifiers → Device ID**, **Usage Data → Product Interaction** ve **Location → Coarse Location**, amaç Analytics, kimlikle ilişkilendirilmiyor, izleme yok
+- [ ] Play Veri güvenliği (1.0.3 ile): uygulama etkinliği, cihaz kimliği ve yaklaşık konum toplanıyor, amaç analiz; reklam kimliği kullanılmıyor
 - [ ] Yaş derecelendirme: tüm sorular hayır. Fiyat: ücretsiz.
 - [ ] Review notu: "No account needed. Pick any province on first launch."
 - [ ] TestFlight'ta telefonda dene, sonra **Submit for Review**

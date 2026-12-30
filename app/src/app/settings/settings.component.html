@@ -62,6 +62,18 @@
           (change)="setNotify($any($event.target).checked)" />
       </label>
       @if (message(); as msg) { <p class="note" role="status">{{ t(msg) }}</p> }
+      <a class="row link" [href]="telegramLink()" target="_blank" rel="noopener">
+        <span>{{ t('settings.telegram') }}</span><span aria-hidden="true">›</span>
+      </a>
+      <p class="desc">{{ t('settings.telegramNote') }}</p>
+    </section>
+    <section class="card">
+      <label class="switch">
+        <span>{{ t('settings.analytics') }}</span>
+        <input type="checkbox" role="switch" [checked]="settings().analytics"
+          (change)="setAnalytics($any($event.target).checked)" />
+      </label>
+      <p class="desc">{{ t('settings.analyticsNote') }}</p>
     </section>
     }
 

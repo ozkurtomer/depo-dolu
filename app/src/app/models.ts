@@ -64,6 +64,8 @@ export interface Settings {
   theme: Theme;
   /** Kullanıcı tercihleri ekranı bir kez onaylandı mı? Onaylanmadıysa uygulama açılınca oraya gider. */
   prefsDone: boolean;
+  /** İsimsiz kullanım istatistiği gönderilsin mi? Ayarlar'dan kapatılır. */
+  analytics: boolean;
 }
 
 export type Theme = 'system' | 'light' | 'dark';

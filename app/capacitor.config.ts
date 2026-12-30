@@ -6,7 +6,17 @@ const config: CapacitorConfig = {
   webDir: 'dist/browser',
   // Firebase iOS SDK ile paket adı çakışmasını önler (@capacitor-firebase/messaging kurulum notu).
   experimental: {
-    ios: { spm: { packageOptions: { '@capacitor-firebase/messaging': { symlink: true } } } },
+    ios: {
+      spm: {
+        swiftToolsVersion: '6.1',
+        packageOptions: {
+          '@capacitor-firebase/messaging': { symlink: true },
+          '@capacitor-firebase/analytics': { symlink: true },
+        },
+        // Reklam kimliği (IDFA) toplanmaz; izleme izni penceresi de gerekmez.
+        packageTraits: { '@capacitor-firebase/analytics': ['AnalyticsWithoutAdIdSupport'] },
+      },
+    },
   },
   plugins: {
     // Uygulama zemini açık renk: durum çubuğu ve alt çubuk ikonları koyu olsun (telefon karanlık modda olsa da).

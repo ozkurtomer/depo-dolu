@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular/standalone';
-import { APP_STORE_URL, REPO_URL } from '../config';
+import { APP_STORE_URL, REPO_URL, TELEGRAM_BOT_URL } from '../config';
 import { t } from '../i18n';
 import { FUELS, FuelKey, Theme } from '../models';
 import { LangService } from '../services/lang.service';
@@ -37,6 +37,11 @@ export class SettingsComponent {
   /** Mağazadaki puan ve yorum sayfası; web'de gösterilmez. */
   readonly rateUrl = Capacitor.getPlatform() === 'ios' ? `${APP_STORE_URL}?action=write-review`
     : Capacitor.getPlatform() === 'android' ? 'https://play.google.com/store/apps/details?id=com.depodolu.app' : '';
+  /** Seçili il ve yakıtı bota taşır; botta yeniden seçmek gerekmez. */
+  readonly telegramLink = computed(() => {
+    const s = this.settings();
+    return s.city ? `${TELEGRAM_BOT_URL}?start=${s.city}_${s.fuel}` : TELEGRAM_BOT_URL;
+  });
   readonly message = signal<string | null>(null);
   readonly busy = signal(false);
 
@@ -68,6 +73,10 @@ export class SettingsComponent {
     const max = key === 'consumption' ? 50 : 20000;
     if (Number.isFinite(value) && value > 0 && value <= max) this.service.update({ [key]: value });
     else input.value = String(this.settings()[key]);
+  }
+
+  setAnalytics(on: boolean) {
+    this.service.update({ analytics: on });
   }
 
   async setNotify(on: boolean) {

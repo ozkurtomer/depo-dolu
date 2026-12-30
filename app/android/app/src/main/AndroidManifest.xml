@@ -32,6 +32,10 @@
         />
         <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="fiyat" />
 
+        <!-- Kullanım sayacı reklam kimliği toplamaz, reklam kişiselleştirmesi kapalıdır. -->
+        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
+
         <!-- Ana ekran kutusu. Fiyatı PriceWorker (WorkManager) saatte bir getirir. -->
         <receiver
             android:name=".PriceWidget"
@@ -61,4 +65,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Bakım hatırlatıcısı dakikasında gelmek zorunda değil; kesin alarm izni istenmez. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
 </manifest>

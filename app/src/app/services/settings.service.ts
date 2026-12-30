@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
 import { FuelKey, Settings, topicFor } from '../models';
+import { AnalyticsService } from './analytics.service';
 import { PushResult, PushService } from './push.service';
 import { WidgetService } from './widget.service';
 
@@ -8,7 +9,7 @@ const KEY = 'depodolu.settings.v1';
 
 const DEFAULTS: Settings = {
   city: null, fuel: 'benzin', notify: false, liters: 50, consumption: 7, monthlyKm: 1200, alarm: null,
-  favorites: [], theme: 'system', prefsDone: false,
+  favorites: [], theme: 'system', prefsDone: false, analytics: true,
 };
 
 /** Kullanıcının seçimleri. Cihazda saklanır; sunucuya hiçbir şey gönderilmez. */
@@ -16,6 +17,7 @@ const DEFAULTS: Settings = {
 export class SettingsService {
   private push = inject(PushService);
   private widget = inject(WidgetService);
+  private analytics = inject(AnalyticsService);
 
   readonly settings = signal<Settings>(DEFAULTS);
   readonly loaded = signal(false);
@@ -30,6 +32,7 @@ export class SettingsService {
     this.loaded.set(true);
     // Kutu, güncellemeden sonra ilk açılışta da seçili ili görsün.
     this.widget.refresh();
+    this.analytics.apply(this.settings());
   }
 
   async update(patch: Partial<Settings>): Promise<Settings> {
@@ -38,6 +41,7 @@ export class SettingsService {
     await Preferences.set({ key: KEY, value: JSON.stringify(next) });
     // Android ana ekran kutusu ve alarm aynı kaydı okur; değişikliği hemen görsünler.
     this.widget.refresh();
+    if ('analytics' in patch || 'city' in patch || 'fuel' in patch) this.analytics.apply(next);
     return next;
   }
 

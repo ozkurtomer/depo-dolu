@@ -1,6 +1,6 @@
 {
   "name": "depo-dolu",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "scripts": {
     "test": "node --experimental-strip-types --import ./tests/register.mjs --test tests/*.test.mjs",
     "start": "ng serve",
@@ -26,6 +26,7 @@
     "@angular/platform-browser-dynamic": "^19.2.0",
     "@angular/router": "^19.2.0",
     "@capacitor-community/in-app-review": "^8.0.0",
+    "@capacitor-firebase/analytics": "^8.7.0",
     "@capacitor-firebase/messaging": "^8.6.0",
     "@capacitor/android": "^8.6.2",
     "@capacitor/app": "^8.1.2",
