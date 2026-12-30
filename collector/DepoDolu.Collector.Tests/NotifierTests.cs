@@ -14,7 +14,7 @@ public class NotifierTests
         var (title, body) = FcmNotifier.BuildMessage(new PriceChange("bursa", "Bursa", Fuel.Motorin, 97.80m, 99.10m));
 
         Assert.Equal("⛽ Bursa: Motorine zam", title);
-        Assert.Equal("Litre 97,80 → 99,10 ₺ (+1,30 ₺). 50 litrelik depo artık 4.955 ₺.", body);
+        Assert.Equal("Litre 97,80 → 99,10 ₺ (1,30 ₺ zam). 50 litrelik depo artık 4.955 ₺.", body);
     }
 
     [Fact]
@@ -23,7 +23,7 @@ public class NotifierTests
         var (title, body) = FcmNotifier.BuildMessage(new PriceChange("van", "Van", Fuel.Lpg, 42.31m, 41.81m));
 
         Assert.Equal("🟢 Van: LPG'de indirim", title);
-        Assert.StartsWith("Litre 42,31 → 41,81 ₺ (−0,50 ₺).", body);
+        Assert.StartsWith("Litre 42,31 → 41,81 ₺ (0,50 ₺ indirim).", body);
     }
 
     [Theory]

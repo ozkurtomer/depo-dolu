@@ -19,7 +19,7 @@ import { locale, t } from '../i18n';
         <h2>{{ a.change > 0 ? t('ann.up') : t('ann.down') }}</h2>
         <p class="sub">
           <strong>{{ fuel(a) }}</strong> {{ t('ann.perLitre') }}
-          <strong [class.bad]="a.change > 0" [class.good]="a.change < 0">{{ a.change > 0 ? '+' : '−' }}{{ tl(abs(a.change)) }} ₺</strong>,
+          <strong [class.bad]="a.change > 0" [class.good]="a.change < 0">{{ tl(abs(a.change)) }} ₺ {{ t(a.change > 0 ? 'home.up' : 'home.down') }}</strong>,
           {{ t('ann.effective', { when: format(a.effectiveAt) }) }}
         </p>
         @if (estimate(a); as e) {

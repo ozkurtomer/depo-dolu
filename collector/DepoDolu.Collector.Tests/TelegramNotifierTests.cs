@@ -28,7 +28,7 @@ public class TelegramNotifierTests
 
         var msg = TelegramNotifier.BuildMessage(changes);
 
-        Assert.StartsWith("<b>⛽ Benzine zam</b>, tüm Türkiye'de, litre başına ortalama +1,30 ₺\n• Ankara:", msg);
+        Assert.StartsWith("<b>⛽ Benzine zam</b>, tüm Türkiye'de, litre başına ortalama 1,30 ₺\n• Ankara:", msg);
         Assert.Contains("• ve 76 il daha", msg);
     }
 

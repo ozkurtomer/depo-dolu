@@ -126,7 +126,7 @@ test('/test gerçek bildirim biçiminde örnek gönderir', async () => {
   await tap('f:bursa:motorin');
   await say('/test');
   assert.match(last().text, /Deneme bildirimi/);
-  assert.ok(last().text.includes(`⛽ <b>Bursa: Motorine zam</b>\nLitre ${tr(P.bursa.motorin - 1)} → <b>${tr(P.bursa.motorin)} ₺</b> (+1,00 ₺)`));
+  assert.ok(last().text.includes(`⛽ <b>Bursa: Motorine zam</b>\nLitre ${tr(P.bursa.motorin - 1)} → <b>${tr(P.bursa.motorin)} ₺</b> (1,00 ₺ zam)`));
 });
 
 test('grup sohbetleri yok sayılır', async () => {
@@ -192,7 +192,7 @@ test('yardımcılar', () => {
   assert.equal(fold('  İSTANBUL  (Avrupa) '), 'istanbul (avrupa)');
   assert.equal(fold('Çanakkale'), 'canakkale');
   assert.equal(changeMessage('Van', 'lpg', 42.31, 41.81),
-    '🟢 <b>Van: LPG\'de indirim</b>\nLitre 42,31 → <b>41,81 ₺</b> (−0,50 ₺)\nDepoyu doldurmanın tam zamanı.\n\n<i>/fiyat tüm fiyatlar · /durdur bildirimleri kapat</i>');
+    '🟢 <b>Van: LPG\'de indirim</b>\nLitre 42,31 → <b>41,81 ₺</b> (0,50 ₺ indirim)\nDepoyu doldurmanın tam zamanı.\n\n<i>/fiyat tüm fiyatlar · /durdur bildirimleri kapat</i>');
   assert.equal(changeMessage('Bursa', 'motorin', 97.8, 99.1),
-    '⛽ <b>Bursa: Motorine zam</b>\nLitre 97,80 → <b>99,10 ₺</b> (+1,30 ₺)\n50 litrelik depo artık 4.955 ₺.\n\n<i>/fiyat tüm fiyatlar · /durdur bildirimleri kapat</i>');
+    '⛽ <b>Bursa: Motorine zam</b>\nLitre 97,80 → <b>99,10 ₺</b> (1,30 ₺ zam)\n50 litrelik depo artık 4.955 ₺.\n\n<i>/fiyat tüm fiyatlar · /durdur bildirimleri kapat</i>');
 });

@@ -140,6 +140,6 @@ public class NewsDetectorTests
         var (title, body) = FcmNotifier.BuildAnnouncementMessage(a, Now);
 
         Assert.Equal("⏰ Motorine zam bekleniyor", title);
-        Assert.Equal("Bu gece yarısından itibaren litreye +3,15 ₺. 50 litrelik depoda 158 ₺ fark eder.", body);
+        Assert.Equal("Bu gece yarısından itibaren litreye 3,15 ₺ zam. 50 litrelik depoda 158 ₺ fark eder.", body);
     }
 }

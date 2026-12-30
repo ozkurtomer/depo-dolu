@@ -38,11 +38,11 @@ public sealed class BotNotifierTests
     public void Mesaj_bicimi()
     {
         Assert.Equal(
-            "⛽ <b>Bursa: Motorine zam</b>\nLitre 97,80 → <b>99,10 ₺</b> (+1,30 ₺)\n50 litrelik depo artık 4.955 ₺." +
+            "⛽ <b>Bursa: Motorine zam</b>\nLitre 97,80 → <b>99,10 ₺</b> (1,30 ₺ zam)\n50 litrelik depo artık 4.955 ₺." +
             "\n\n<i>/fiyat tüm fiyatlar · /durdur bildirimleri kapat</i>",
             BotNotifier.BuildMessage([BursaMotorin]));
 
-        Assert.StartsWith("🟢 <b>Bursa: Benzinde indirim</b>\nLitre 77,40 → <b>77,10 ₺</b> (−0,30 ₺)\nDepoyu doldurmanın tam zamanı.",
+        Assert.StartsWith("🟢 <b>Bursa: Benzinde indirim</b>\nLitre 77,40 → <b>77,10 ₺</b> (0,30 ₺ indirim)\nDepoyu doldurmanın tam zamanı.",
             BotNotifier.BuildMessage([BursaBenzin]));
     }
 

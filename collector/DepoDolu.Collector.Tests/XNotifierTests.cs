@@ -39,7 +39,7 @@ public class XNotifierTests
 
         var msg = XNotifier.BuildMessage(changes);
 
-        Assert.StartsWith("⛽ Motorine zam, tüm Türkiye'de: +1,20 ₺/L\nİstanbul (Avrupa) motorin: 98,10 ₺", msg);
+        Assert.StartsWith("⛽ Motorine zam, tüm Türkiye'de: 1,20 ₺/L\nİstanbul (Avrupa) motorin: 98,10 ₺", msg);
         Assert.EndsWith("İlini seç: https://ozkurtomer.github.io/depo-dolu/", msg);
         Assert.True(msg.Length <= XNotifier.MaxLength);
     }
@@ -48,7 +48,7 @@ public class XNotifierTests
     public void Tek_il_degisikligi_il_adini_yazar()
     {
         var msg = XNotifier.BuildMessage([new PriceChange("van", "Van", Fuel.Lpg, 42.31m, 41.81m)]);
-        Assert.StartsWith("🟢 LPG'de indirim, Van: −0,50 ₺/L\n", msg);
+        Assert.StartsWith("🟢 LPG'de indirim, Van: 0,50 ₺/L\n", msg);
     }
 
     [Fact]

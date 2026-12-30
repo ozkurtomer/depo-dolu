@@ -56,7 +56,7 @@ public sealed class XNotifier(HttpClient http, string? apiKey, string? apiSecret
             var avg = list.Average(c => Math.Abs(c.Delta));
             var head = g.Key.Up ? $"⛽ {g.Key.Fuel.Dative()} zam" : $"🟢 {g.Key.Fuel.Locative()} indirim";
             var scope = list.Count >= 70 ? "tüm Türkiye'de" : list.Count == 1 ? list[0].CityName : $"{list.Count} ilde";
-            lines.Add($"{head}, {scope}: {(g.Key.Up ? "+" : "−")}{FcmNotifier.Money(avg)} ₺/L");
+            lines.Add($"{head}, {scope}: {FcmNotifier.Money(avg)} ₺/L");
         }
 
         var featured = changes.FirstOrDefault(c => c.Slug == "istanbul-avrupa") ?? changes.FirstOrDefault(c => c.Slug == "ankara");

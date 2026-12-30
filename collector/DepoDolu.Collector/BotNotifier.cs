@@ -117,13 +117,13 @@ public sealed class BotNotifier(HttpClient http, string? botToken, string? apiUr
             if (c.IsIncrease)
             {
                 sb.Append($"⛽ <b>{city}: {c.Fuel.Dative()} zam</b>\n");
-                sb.Append($"Litre {FcmNotifier.Money(c.OldPrice)} → <b>{FcmNotifier.Money(c.NewPrice)} ₺</b> (+{delta} ₺)\n");
+                sb.Append($"Litre {FcmNotifier.Money(c.OldPrice)} → <b>{FcmNotifier.Money(c.NewPrice)} ₺</b> ({delta} ₺ zam)\n");
                 sb.Append($"50 litrelik depo artık {FcmNotifier.Money(c.NewPrice * 50m, 0)} ₺.");
             }
             else
             {
                 sb.Append($"🟢 <b>{city}: {c.Fuel.Locative()} indirim</b>\n");
-                sb.Append($"Litre {FcmNotifier.Money(c.OldPrice)} → <b>{FcmNotifier.Money(c.NewPrice)} ₺</b> (−{delta} ₺)\n");
+                sb.Append($"Litre {FcmNotifier.Money(c.OldPrice)} → <b>{FcmNotifier.Money(c.NewPrice)} ₺</b> ({delta} ₺ indirim)\n");
                 sb.Append("Depoyu doldurmanın tam zamanı.");
             }
         }

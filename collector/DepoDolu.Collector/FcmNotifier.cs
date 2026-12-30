@@ -92,8 +92,8 @@ public sealed class FcmNotifier
         var tank = Money(Math.Abs(a.Change) * 50m, decimals: 0);
 
         return a.Change > 0
-            ? ($"⏰ {fuel.Dative()} zam bekleniyor", $"{when} litreye +{delta} ₺. 50 litrelik depoda {tank} ₺ fark eder.")
-            : ($"⏳ {fuel.Locative()} indirim bekleniyor", $"{when} litreye −{delta} ₺. 50 litrelik depoda {tank} ₺ fark eder.");
+            ? ($"⏰ {fuel.Dative()} zam bekleniyor", $"{when} litreye {delta} ₺ zam. 50 litrelik depoda {tank} ₺ fark eder.")
+            : ($"⏳ {fuel.Locative()} indirim bekleniyor", $"{when} litreye {delta} ₺ indirim. 50 litrelik depoda {tank} ₺ fark eder.");
     }
 
     public static (string Title, string Body) BuildMessage(PriceChange c)
@@ -104,11 +104,11 @@ public sealed class FcmNotifier
         {
             var tank = Money(c.NewPrice * 50m, decimals: 0);
             return ($"⛽ {c.CityName}: {c.Fuel.Dative()} zam",
-                    $"Litre {oldP} → {newP} ₺ (+{delta} ₺). 50 litrelik depo artık {tank} ₺.");
+                    $"Litre {oldP} → {newP} ₺ ({delta} ₺ zam). 50 litrelik depo artık {tank} ₺.");
         }
 
         return ($"🟢 {c.CityName}: {c.Fuel.Locative()} indirim",
-                $"Litre {oldP} → {newP} ₺ (−{delta} ₺). Depoyu doldurmanın tam zamanı.");
+                $"Litre {oldP} → {newP} ₺ ({delta} ₺ indirim). Depoyu doldurmanın tam zamanı.");
     }
 
     private static object BuildPayload(PriceChange c, string title, string body) => new

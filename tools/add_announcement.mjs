@@ -58,7 +58,7 @@ writeFileSync(file, JSON.stringify({ items }, null, 2) + '\n');
 const money = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const when = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const word = change > 0 ? 'zam' : 'indirim';
-const text = `📢 ${FUELS[fuel]} ${word} bekleniyor: litre başına ${change > 0 ? '+' : '−'}${money.format(Math.abs(change))} ₺, ` +
+const text = `📢 ${FUELS[fuel]} ${word} bekleniyor: litre başına ${money.format(Math.abs(change))} ₺, ` +
   `${when.format(effectiveAt)} itibarıyla.\nKaynak: ${source}${sourceUrl ? ` (${sourceUrl})` : ''}\n` +
   `Bu bir duyurudur; pompa fiyatına yansıyınca ayrıca bildirim gelir. İl bazında tutar farklı olabilir.`;
 console.log(`✓ Duyuru eklendi (${item.id}).\n${text}`);

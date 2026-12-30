@@ -354,7 +354,7 @@ export function changeMessage(cityName, fuel, oldPrice, newPrice) {
   const up = newPrice > oldPrice;
   const delta = Math.abs(newPrice - oldPrice);
   const head = up ? `⛽ <b>${escape(cityName)}: ${FUELS[fuel].dative} zam</b>` : `🟢 <b>${escape(cityName)}: ${FUELS[fuel].locative} indirim</b>`;
-  const line = `Litre ${money(oldPrice)} → <b>${money(newPrice)} ₺</b> (${up ? '+' : '−'}${money(delta)} ₺)`;
+  const line = `Litre ${money(oldPrice)} → <b>${money(newPrice)} ₺</b> (${money(delta)} ₺ ${up ? 'zam' : 'indirim'})`;
   const tail = up ? `50 litrelik depo artık ${whole(newPrice * 50)} ₺.` : 'Depoyu doldurmanın tam zamanı.';
   return `${head}\n${line}\n${tail}\n\n<i>/fiyat tüm fiyatlar · /durdur bildirimleri kapat</i>`;
 }

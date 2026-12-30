@@ -53,7 +53,7 @@ public sealed class TelegramNotifier(HttpClient http, string? botToken, string? 
             var scope = list.Count >= 70 ? "tüm Türkiye'de" : $"{list.Count} ilde";
             sb.Append($"<b>{head}</b>, {scope}");
             sb.AppendLine(list.Count > 1
-                ? $", litre başına ortalama {(g.Key.Up ? "+" : "−")}{FcmNotifier.Money(avg)} ₺"
+                ? $", litre başına ortalama {FcmNotifier.Money(avg)} ₺"
                 : "");
 
             var shown = list.OrderBy(c => Array.IndexOf(Featured, c.Slug) is var i && i >= 0 ? i : 99)
