@@ -77,26 +77,26 @@ Bu tabloyu toplayıcı günceller. Tarih, son veri güncellemesini gösterir; so
 <!-- FIYATLAR:BASLA -->
 | İl | Benzin | Motorin | LPG |
 |:---|---:|---:|---:|
-| **İstanbul (Avrupa)** | 🔺 77,40 | 89,20 | 46,50 |
-| **İstanbul (Anadolu)** | 🔺 77,20 | 🔺 89,10 | 45,90 |
-| **Ankara** | 🔺 78,40 | 90,30 | 46,59 |
-| **İzmir** | 🔺 78,70 | 🔺 90,60 | 46,50 |
-| **Bursa** | 🔺 78,50 | 90,20 | 45,90 |
-| **Antalya** | 🔺 79,60 | 91,60 | 46,70 |
-| **Adana** | 🔺 79,20 | 91,10 | 46,91 |
-| **Konya** | 🔺 79,40 | 91,40 | 46,59 |
-| **Gaziantep** | 🔺 79,30 | 91,20 | 46,71 |
-| **Kocaeli** | 🔺 77,80 | 89,50 | 45,70 |
+| **İstanbul (Avrupa)** | 🔺 77,50 | 🔻 86,10 | 46,50 |
+| **İstanbul (Anadolu)** | 🔺 77,30 | 🔻 86,00 | 45,90 |
+| **Ankara** | 🔺 78,50 | 🔻 87,20 | 46,59 |
+| **İzmir** | 🔺 78,80 | 🔻 87,50 | 46,50 |
+| **Bursa** | 🔺 78,70 | 🔻 87,20 | 45,90 |
+| **Antalya** | 🔺 79,70 | 🔻 88,50 | 46,70 |
+| **Adana** | 🔺 79,30 | 🔻 88,10 | 46,91 |
+| **Konya** | 🔺 79,60 | 🔻 88,40 | 46,59 |
+| **Gaziantep** | 🔺 79,40 | 🔻 88,20 | 46,71 |
+| **Kocaeli** | 🔺 78,00 | 🔻 86,50 | 45,70 |
 
-<sub>Litre fiyatı, KDV dahil, ₺. 🔺 zam / 🔻 indirim: son 36 saat. Son güncelleme: 24 Aralık 2026, 04:34. [81 ilin tamamı](data/latest.json)</sub>
+<sub>Litre fiyatı, KDV dahil, ₺. 🔺 zam / 🔻 indirim: son 36 saat. Son güncelleme: 31 Aralık 2026, 04:47. [81 ilin tamamı](data/latest.json)</sub>
 
 **Son fiyat değişiklikleri**
 
-- 🔺 24 Aralık 2026, 04:34: **Adana** benzin 76,80 → 79,20 ₺ (+2,40)
-- 🔺 24 Aralık 2026, 04:34: **Adıyaman** benzin 77,20 → 79,60 ₺ (+2,40)
-- 🔺 24 Aralık 2026, 04:34: **Afyonkarahisar** benzin 77,10 → 79,50 ₺ (+2,40)
-- 🔺 24 Aralık 2026, 04:34: **Ağrı** benzin 77,60 → 80,00 ₺ (+2,40)
-- 🔺 24 Aralık 2026, 04:34: **Amasya** benzin 76,60 → 79,00 ₺ (+2,40)
+- 🔺 31 Aralık 2026, 04:47: **Adana** benzin 79,20 → 79,30 ₺ (+0,10)
+- 🔻 31 Aralık 2026, 04:47: **Adana** motorin 91,10 → 88,10 ₺ (−3,00)
+- 🔺 31 Aralık 2026, 04:47: **Adıyaman** benzin 79,60 → 79,70 ₺ (+0,10)
+- 🔻 31 Aralık 2026, 04:47: **Adıyaman** motorin 91,50 → 88,50 ₺ (−3,00)
+- 🔺 31 Aralık 2026, 04:47: **Afyonkarahisar** benzin 79,50 → 79,60 ₺ (+0,10)
 <!-- FIYATLAR:BITIR -->
 
 ## Veriyi kendi projende kullan
