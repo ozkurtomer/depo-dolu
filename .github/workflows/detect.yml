@@ -1,13 +1,13 @@
 name: Zam haberlerini tara
 
-# Akşamları ekonomi haber akışlarını okur. En az iki yayın aynı yakıt, tutar ve tarih için
+# Öğlen ve akşam ekonomi haber akışlarını okur. En az iki yayın aynı yakıt, tutar ve tarih için
 # zam/indirim beklentisi yazdıysa data/announcements.json'a ekler, SONRA bildirim gönderir.
-# Yalnız akşam tarar (Türkiye saatiyle 18:00-23:59). GitHub zamanlanmış çalıştırmaları saatlerce geciktirebildiği
-# için (7 saate yakın gecikme görüldü) gün içinden birkaç tetik var; akşama denk gelmeyen tetik hiçbir şey yapmaz.
+# Türkiye saatiyle yalnız 12:00-15:59 ve 18:00-23:59 arasında tarar. GitHub zamanlanmış çalıştırmaları saatlerce geciktirebildiği
+# için (7 saate yakın gecikme görüldü) gün içinde birkaç tetik var; bu aralıklara denk gelmeyen tetik hiçbir şey yapmaz.
 # Aynı yakıt ve saat için ikinci duyuru eklenmez, yani ikinci bildirim gitmez.
 on:
   schedule:
-    - cron: '7 9,11,13,15,17 * * *'
+    - cron: '7 3,5,7,9,11,13,15,17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,11 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Akşam mı?
+      - name: Tarama saati mi?
         id: gate
         run: |
-          hour=$(TZ=Europe/Istanbul date +%H)
-          if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$((10#$hour))" -ge 18 ]; then
+          hour=$((10#$(TZ=Europe/Istanbul date +%H)))
+          if [ "$GITHUB_EVENT_NAME" != schedule ] || { [ "$hour" -ge 12 ] && [ "$hour" -lt 16 ]; } || [ "$hour" -ge 18 ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
