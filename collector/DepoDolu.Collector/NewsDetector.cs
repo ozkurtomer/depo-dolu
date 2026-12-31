@@ -5,7 +5,11 @@ using System.Xml.Linq;
 
 namespace DepoDolu.Collector;
 
-public sealed record NewsItem(string Publisher, string Title, string Description, string Link, DateTimeOffset PublishedAt);
+public sealed record NewsItem(string Publisher, string Title, string Description, string Link, DateTimeOffset PublishedAt)
+{
+    /// <summary>Haber sayfasının paragrafları; yalnız akış özetinde tutar olmayan akaryakıt haberlerinde doldurulur.</summary>
+    public string Body { get; init; } = "";
+}
 
 /// <summary>
 /// Haber akışlarından yaklaşan zam/indirimi çıkarır. Yanlış bildirim, kaçan bildirimden kötüdür:
@@ -36,6 +40,7 @@ public static partial class NewsDetector
         ("Yeni Şafak", "https://www.yenisafak.com/rss?xml=ekonomi"),
         ("Gazete Duvar", "https://www.gazeteduvar.com.tr/export/rss"),
         ("CNN Türk", "https://www.cnnturk.com/feed/rss/ekonomi/news"),
+        ("Paratic", "https://paratic.com/feed/"),
     ];
 
     /// <summary>Ulaşılamayan ya da bozuk akış atlanır; diğerleri okunur.</summary>
@@ -53,7 +58,47 @@ public static partial class NewsDetector
                 return new List<NewsItem>();
             }
         });
-        return (await Task.WhenAll(tasks)).SelectMany(x => x).ToList();
+        var items = (await Task.WhenAll(tasks)).SelectMany(x => x).ToList();
+        return await ReadBodiesAsync(http, items, DateTimeOffset.UtcNow, ct);
+    }
+
+    private const int MaxBodies = 40;
+
+    /// <summary>Akış özeti çoğu zaman tutarı yazmadan kesilir; böyle akaryakıt haberlerinin sayfası da okunur.</summary>
+    private static async Task<List<NewsItem>> ReadBodiesAsync(HttpClient http, List<NewsItem> items, DateTimeOffset now, CancellationToken ct)
+    {
+        var wanted = items.Where(i => i.PublishedAt > now - MaxAge && NeedsBody(i))
+            .OrderByDescending(i => i.PublishedAt).Take(MaxBodies).ToHashSet();
+        var tasks = items.Select(async item =>
+        {
+            if (!wanted.Contains(item)) return item;
+            try
+            {
+                return item with { Body = Paragraphs(await http.GetStringAsync(item.Link, ct)) };
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException or UriFormatException)
+            {
+                Console.Error.WriteLine($"  ! {item.Publisher} sayfası: {ex.Message}");
+                return item;
+            }
+        });
+        return (await Task.WhenAll(tasks)).ToList();
+    }
+
+    internal static bool NeedsBody(NewsItem item)
+    {
+        var text = Lower($"{item.Title}. {item.Description}");
+        return item.Link.StartsWith("https://", StringComparison.Ordinal)
+            && (FuelsIn(text).Count > 0 || text.Contains("akaryakıt", StringComparison.Ordinal))
+            && (Up().IsMatch(text) || Down().IsMatch(text))
+            && Amounts(text).Count == 0;
+    }
+
+    internal static string Paragraphs(string html)
+    {
+        var text = string.Join("\n", Paragraph().Matches(Scripts().Replace(html, " ")).Select(m => Clean(m.Groups[1].Value))
+            .Where(p => p.Length > 0));
+        return text.Length > 4000 ? text[..4000] : text;
     }
 
     public static List<NewsItem> ParseRss(string xml, string publisher)
@@ -85,12 +130,15 @@ public static partial class NewsDetector
         foreach (var item in items.Where(i => i.PublishedAt > now - MaxAge && i.PublishedAt <= now.AddMinutes(15)))
         {
             var whole = Lower($"{item.Title}. {item.Description}");
-            foreach (var sentence in Sentences().Split(whole))
+            // Sayfa metninde eski haberlerin kalıntıları olabilir: iddia üretir ama iptal (susturma) sayılmaz.
+            var sentences = Sentences().Split(whole).Select(s => (Text: s, FromBody: false))
+                .Concat(Sentences().Split(Lower(item.Body)).Select(s => (Text: s, FromBody: true)));
+            foreach (var (sentence, fromBody) in sentences)
             {
                 var fuels = FuelsIn(sentence);
                 if (Negation().IsMatch(sentence))
                 {
-                    foreach (var f in fuels) vetoes.Add((f, item.PublishedAt));
+                    if (!fromBody) foreach (var f in fuels) vetoes.Add((f, item.PublishedAt));
                     continue;
                 }
                 if (Past().IsMatch(sentence) || !Expectation().IsMatch(sentence)) continue;
@@ -190,6 +238,7 @@ public static partial class NewsDetector
             if (latest is null || date > latest) latest = date;
         }
         if (latest > local.Date) return Midnight(latest.Value);
+        if (local.Month == 12 && FirstDayOfYear().IsMatch(s)) return Midnight(new DateTime(local.Year + 1, 1, 1));
 
         if (TomorrowNight().IsMatch(s)) return Midnight(local.Date.AddDays(2));
         // Gece yarısından sonra yazılan "bu gece" hangi geceyi kastettiği belirsiz.
@@ -207,6 +256,9 @@ public static partial class NewsDetector
     }
 
     [GeneratedRegex("<[^>]+>")] private static partial Regex Tags();
+    [GeneratedRegex(@"<(script|style)\b.*?</\1>", RegexOptions.Singleline | RegexOptions.IgnoreCase)] private static partial Regex Scripts();
+    [GeneratedRegex(@"<p\b[^>]*>(.*?)</p>", RegexOptions.Singleline | RegexOptions.IgnoreCase)] private static partial Regex Paragraph();
+    [GeneratedRegex(@"\b(yılın|yılbaşının) ilk (günü|gününde|gününden)")] private static partial Regex FirstDayOfYear();
     [GeneratedRegex(@"(?<=[.!?…])\s+|[\r\n]+")] private static partial Regex Sentences();
     [GeneratedRegex(@", |; | ise | ancak | ama | fakat ")] private static partial Regex Clauses();
     [GeneratedRegex(@"\bbenzin(?!lik|ci)")] private static partial Regex Benzin();
@@ -214,7 +266,7 @@ public static partial class NewsDetector
     [GeneratedRegex(@"\b(lpg|otogaz)")] private static partial Regex Lpg();
     [GeneratedRegex(@"\b(zam(?!an)|artış)")] private static partial Regex Up();
     [GeneratedRegex(@"\b(indirim|düşüş)")] private static partial Regex Down();
-    [GeneratedRegex(@"\b(bekleniyor|beklentisi|beklenen|gelecek|geliyor|yansıyacak|yapılacak|uygulanacak|olacak|zamlanacak|zamlanıyor|yolda)")]
+    [GeneratedRegex(@"\b(bekleniyor|beklentisi|beklenen|gelecek|geliyor|yansıyacak|yapılacak|yapılacağ|geleceğ|öngörül|uygulanacak|olacak|zamlanacak|zamlanıyor|yolda)")]
     private static partial Regex Expectation();
     [GeneratedRegex(@"beklentisi (yok|bulunmuyor)|beklenmiyor|iptal|ertelen|gelmeyecek|yapılmayacak|yansımayacak|yansıtılmayacak|rafa kalk|vazgeç")]
     private static partial Regex Negation();

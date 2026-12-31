@@ -29,6 +29,29 @@ public class NewsDetectorTests
     }
 
     [Fact]
+    public void Yilin_ilk_gunu_1_ocak_sayilir()
+    {
+        var found = Detect(
+            Item("A", "Tabelalar yılın ilk günü yine değişecek", "Motorine yapılacak 1,80 liralık indirim bekleniyor."),
+            Item("B", "Motorine 1 Ocak'tan itibaren 1,80 TL indirim bekleniyor"));
+
+        var a = Assert.Single(found);
+        Assert.Equal(-1.80m, a.Change);
+        Assert.Equal(new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.FromHours(3)), a.EffectiveAt);
+    }
+
+    [Fact]
+    public void Tutar_haber_metninde_yaziyorsa_okunur()
+    {
+        var short_ = Item("A", "Motorinde yeni indirim", "Bu gece tabelalar değişecek...");
+        var body = NewsDetector.Paragraphs("<script>x</script><p>Motorine bu gece 1,80 TL indirim bekleniyor.</p><p>Benzin zammı iptal.</p>");
+
+        Assert.True(NewsDetector.NeedsBody(short_));
+        var found = Detect(short_ with { Body = body }, Item("B", "Motorine bu gece 1,80 TL indirim bekleniyor"));
+        Assert.Equal(-1.80m, Assert.Single(found).Change);
+    }
+
+    [Fact]
     public void Tek_yayin_yetmez()
     {
         Assert.Empty(Detect(
